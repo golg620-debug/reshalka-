@@ -24,6 +24,7 @@
       --ok-border: #a9e9cb;
       --warn: #d46b14;
       --warn-soft: #fff4e5;
+      --warn-border: #fbd5a5;
       --err: #d93848;
       --err-soft: #fef1f2;
       --err-border: #fecad0;
@@ -261,6 +262,7 @@
     }
     .hw-pill.live { background: var(--warn-soft); color: var(--warn); }
     .hw-pill.done { background: var(--ok-soft); color: var(--ok); }
+    .hw-pill.bad { background: var(--err-soft); color: var(--err); }
     .hw-sub { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
     .hw-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .bar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--ice); overflow: hidden; }
@@ -416,326 +418,272 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* === ЭКРАН ПРОБНИКА (ЭКЗАМЕН) === */
-    .exam-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    /* === ЭКРАН ПРОБНИКА === */
+    .exam-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); color: var(--text);
+      font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums;
       box-shadow: var(--shadow-sm);
     }
     .timer-pill.low { background: var(--err-soft); color: var(--err); }
     .map-pill-btn {
-      border: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--ice);
-      color: var(--accent-dark);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
+      border: none; padding: 8px 14px; border-radius: 999px;
+      background: var(--ice); color: var(--accent-dark);
+      font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
-    /* Лента быстрого перехода по 40 номерам */
     .q-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 2px 6px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .q-strip::-webkit-scrollbar { display: none; }
     .q-chip {
-      border: 1.5px solid transparent;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 7px 11px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(46, 86, 148, 0.04);
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      border: 1.5px solid transparent; background: var(--surface); color: var(--muted);
+      font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px;
+      flex-shrink: 0; cursor: pointer; box-shadow: 0 3px 10px rgba(46, 86, 148, 0.04);
     }
     .q-chip.answered { background: var(--ice); color: var(--accent-dark); }
     .q-chip.current { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
-    /* Текст к заданиям А17-В9 */
     .passage-box {
-      background: var(--surface);
-      border: 1.5px solid var(--ice-deep);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1.5px solid var(--ice-deep);
+      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm);
     }
     .passage-toggle {
-      width: 100%;
-      border: none;
-      background: var(--ice);
-      color: var(--accent-dark);
-      padding: 12px 16px;
-      font-size: 13.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+      width: 100%; border: none; background: var(--ice); color: var(--accent-dark);
+      padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
     .passage-body {
-      display: none;
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.55;
-      color: #253247;
-      max-height: 290px;
-      overflow-y: auto;
+      display: none; padding: 14px 16px; font-size: 14px; font-weight: 600;
+      line-height: 1.55; color: #253247; max-height: 290px; overflow-y: auto;
     }
     .passage-body.open { display: block; }
     .passage-body p { margin: 0 0 10px; }
     .passage-body p:last-child { margin-bottom: 0; }
 
-    /* Варианты выбора в части А */
     .opt-card {
-      width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid transparent;
-      border-radius: 20px;
-      padding: 13px 15px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      width: 100%; text-align: left; background: var(--surface);
+      border: 1.5px solid transparent; border-radius: 20px; padding: 13px 15px;
+      box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text); cursor: pointer;
     }
-    .opt-card.selected {
-      background: #edf5ff;
-      border-color: var(--accent);
-    }
+    .opt-card.selected { background: #edf5ff; border-color: var(--accent); }
     .opt-num {
-      width: 26px; height: 26px; border-radius: 50%;
-      background: var(--ice); color: var(--accent-dark);
-      font-size: 13px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--ice); color: var(--accent-dark);
+      font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .opt-card.selected .opt-num { background: var(--accent); color: #ffffff; }
 
-    /* Соответствие В19–В22 */
     .match-legend {
-      background: var(--ice);
-      border-radius: 18px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: var(--ice); border-radius: 18px; padding: 12px 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--text); display: flex; flex-direction: column; gap: 6px;
     }
     .match-row {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 13px 14px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface); border-radius: 20px; padding: 13px 14px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px;
     }
-    .match-row-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
+    .match-row-head { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
     .match-letter {
-      width: 26px; height: 26px; border-radius: 9px;
-      background: var(--ice); color: var(--accent-dark);
-      font-size: 13px; font-weight: 900;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 9px; background: var(--ice); color: var(--accent-dark);
+      font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .match-btns { display: flex; gap: 8px; }
     .match-btn {
-      flex: 1;
-      padding: 9px 6px;
-      border-radius: 12px;
-      border: 1.5px solid var(--ice-deep);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
+      flex: 1; padding: 9px 6px; border-radius: 12px; border: 1.5px solid var(--ice-deep);
+      background: var(--bg); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .match-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .match-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     .context-quote {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--bg);
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: #243146;
+      margin-top: 10px; padding: 12px 14px; border-radius: 16px;
+      background: var(--bg); font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #243146;
     }
-    .input-hint {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      padding-left: 6px;
-    }
+    .input-hint { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-left: 6px; }
 
-    /* Модалка карты заданий */
+    /* === МОДАЛКИ (КАРТА, УЧЕНИК, ЗАДАНИЕ) === */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 35, 54, 0.42);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(24, 35, 54, 0.42);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 200; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: var(--bg);
-      border-radius: 28px 28px 0 0;
+      width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto;
+      background: var(--bg); border-radius: 28px 28px 0 0;
       padding: 18px 16px calc(22px + var(--safe-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      animation: fbPop 0.24s ease;
+      display: flex; flex-direction: column; gap: 14px; animation: fbPop 0.24s ease;
     }
-    .map-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
+    .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .map-cell {
-      padding: 10px 4px;
-      border-radius: 14px;
-      border: 1.5px solid transparent;
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
+      padding: 10px 4px; border-radius: 14px; border: 1.5px solid transparent;
+      background: var(--surface); color: var(--muted);
+      font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm);
+      text-align: center;
     }
     .map-cell.answered { background: var(--ice); color: var(--accent-dark); }
     .map-cell.current { background: var(--accent); color: #ffffff; }
+    .map-cell.p2 { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+    .map-cell.p1 { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+    .map-cell.p0 { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
 
-    /* === РАЗБОР ПРОБНИКА И ПРОФИЛЬ === */
-    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-    .f-pill {
-      border: none;
-      padding: 8px 14px;
-      border-radius: 999px;
+    /* === РЕЙТИНГ И АНАЛИЗ === */
+    .seg-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
       background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
+      padding: 5px;
+      border-radius: 999px;
       box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
     }
-    .f-pill.active { background: var(--accent); color: #ffffff; }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #5d97eb 0%, #447bd0 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(74, 129, 214, 0.24);
+    }
 
-    .rev-item {
+    .lb-row {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: transform 0.12s ease;
+    }
+    .lb-row:active { transform: scale(0.985); }
+    .lb-row.me { border-color: var(--accent); background: #f5f9ff; }
+    .lb-rank {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: var(--ice); color: var(--accent-dark);
+      font-size: 15px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .lb-rank.r1 { background: #fff3c4; color: #b7791f; }
+    .lb-rank.r2 { background: #edf2f7; color: #4a5568; }
+    .lb-rank.r3 { background: #feebc8; color: #c05621; }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-name {
+      font-size: 15.5px; font-weight: 900;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lb-meta { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .lb-score {
+      font-size: 20px; font-weight: 900; color: var(--accent-dark);
+      flex-shrink: 0; text-align: right;
+    }
+    .lb-score span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    .an-card {
+      width: 100%;
+      border: none;
       background: var(--surface);
       border-radius: 22px;
       padding: 14px 16px;
       box-shadow: var(--shadow-sm);
-      border-left: 4px solid var(--ice-deep);
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 9px;
+    }
+    .an-card:active { transform: scale(0.99); }
+    .an-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .an-left { display: flex; align-items: center; gap: 9px; }
+    .an-pos {
+      min-width: 28px; height: 26px; padding: 0 7px; border-radius: 10px;
+      background: var(--ice); color: var(--accent-dark);
+      font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .an-pos.hot { background: var(--err-soft); color: var(--err); }
+    .an-code { font-size: 16px; font-weight: 900; }
+    .an-pct { font-size: 13.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+    .an-pct.hot { background: var(--err-soft); color: var(--err); }
+    .an-pct.mid { background: var(--warn-soft); color: var(--warn); }
+    .an-pct.ok { background: var(--ok-soft); color: var(--ok); }
+
+    .stack-bar {
+      width: 100%; height: 9px; border-radius: 999px;
+      background: var(--ice); overflow: hidden; display: flex;
+    }
+    .sb-0 { background: #ef5361; height: 100%; }
+    .sb-1 { background: #f4a23e; height: 100%; }
+    .sb-2 { background: #26b879; height: 100%; }
+    .an-sub { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .name-chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .name-chip.p0 { background: var(--err-soft); color: var(--err); }
+    .name-chip.p1 { background: var(--warn-soft); color: var(--warn); }
+    .name-chip.p2 { background: var(--ok-soft); color: var(--ok); }
+
+    /* === РАЗБОР ПРОБНИКА И ПРОФИЛЬ === */
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .f-pill {
+      border: none; padding: 8px 14px; border-radius: 999px;
+      background: var(--surface); color: var(--muted);
+      font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm); flex-shrink: 0;
+    }
+    .f-pill.active { background: var(--accent); color: #ffffff; }
+
+    .rev-item {
+      background: var(--surface); border-radius: 22px; padding: 14px 16px;
+      box-shadow: var(--shadow-sm); border-left: 4px solid var(--ice-deep);
+      display: flex; flex-direction: column; gap: 6px;
     }
     .rev-item.pts-2 { border-left-color: var(--ok); }
     .rev-item.pts-1 { border-left-color: var(--warn); }
     .rev-item.pts-0 { border-left-color: var(--err); }
     .rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .rev-code { font-size: 15px; font-weight: 900; }
-    .rev-pts {
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
-    }
+    .rev-pts { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .pts-2 .rev-pts { background: var(--ok-soft); color: var(--ok); }
     .pts-1 .rev-pts { background: var(--warn-soft); color: var(--warn); }
     .pts-0 .rev-pts { background: var(--err-soft); color: var(--err); }
     .rev-line { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .rev-exp { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
 
-    /* Блок «Мои пробники» в Профиле */
-    .profile-mock-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .profile-mock-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .delta-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: var(--ok-soft);
-      color: var(--ok);
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; background: var(--ok-soft); color: var(--ok);
     }
     .delta-pill.down { background: var(--err-soft); color: var(--err); }
     .mock-hist-row {
-      width: 100%;
-      border: none;
-      background: var(--bg);
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
+      width: 100%; border: none; background: var(--bg); border-radius: 18px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; text-align: left; cursor: pointer; color: var(--text);
     }
 
     /* === РЕЗУЛЬТАТ === */
     .res-header { display: flex; align-items: center; justify-content: flex-end; }
     .res-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 0 4px; }
     .res-headline { font-size: 26px; font-weight: 900; letter-spacing: -0.4px; margin: 0 0 14px; }
-    .big-ring-wrap {
-      position: relative; width: 176px; height: 176px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .big-ring-wrap { position: relative; width: 176px; height: 176px; display: flex; align-items: center; justify-content: center; }
     .big-ring-wrap svg { transform: rotate(-90deg); width: 176px; height: 176px; }
     .big-track { fill: none; stroke: var(--ice-deep); stroke-width: 13; }
     .big-fill { fill: none; stroke: url(#skyGrad); stroke-width: 13; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -760,30 +708,42 @@
     }
     .g-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-    /* === ПАРЯЩИЙ ДОК === */
+    .name-edit-row { display: flex; gap: 8px; margin-top: 12px; }
+    .name-edit-row input {
+      flex: 1; padding: 11px 14px; border-radius: 999px;
+      border: 1.5px solid var(--ice-deep); background: var(--bg);
+      font-size: 14px; font-weight: 700; color: var(--text); outline: none;
+    }
+    .name-edit-row input:focus { border-color: var(--accent); background: var(--surface); }
+    .name-save-btn {
+      border: none; border-radius: 999px; padding: 11px 16px;
+      background: var(--accent); color: #ffffff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* === ПАРЯЩИЙ ДОК (4 ВКЛАДКИ) === */
     .dock-wrap {
-      position: fixed; left: 16px; right: 16px;
+      position: fixed; left: 12px; right: 12px;
       bottom: calc(14px + var(--safe-bottom));
       display: flex; justify-content: center; pointer-events: none; z-index: 50;
     }
     .dock-wrap.hidden { display: none; }
     .dock {
-      pointer-events: auto; width: 100%; max-width: 390px;
-      background: rgba(255, 255, 255, 0.90);
+      pointer-events: auto; width: 100%; max-width: 440px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 999px; padding: 6px;
-      box-shadow: 0 12px 32px rgba(46, 86, 148, 0.13);
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 999px; padding: 5px;
+      box-shadow: 0 12px 32px rgba(46, 86, 148, 0.14);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
     }
     .dock-btn {
-      border: none; background: transparent; border-radius: 999px; padding: 8px 6px;
+      border: none; background: transparent; border-radius: 999px; padding: 7px 4px;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer;
+      color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer;
       transition: background 0.22s ease, color 0.22s ease;
     }
     .dock-btn.active { background: var(--ice); color: var(--accent-dark); }
-    .dock-btn svg { width: 20px; height: 20px; stroke-width: 2.2; }
+    .dock-btn svg { width: 19px; height: 19px; stroke-width: 2.2; }
   </style>
 </head>
 <body>
@@ -864,18 +824,46 @@
       <button class="btn-primary" id="btn-start-train" style="margin-top:6px;">Начать тренировку</button>
     </section>
 
-    <!-- 03. ПРОФИЛЬ -->
+    <!-- 03. РЕЙТИНГ И АНАЛИЗ (ЖИВАЯ БАЗА FIREBASE) -->
+    <section class="view" id="view-rating">
+      <div class="top-header">
+        <h1 class="brand-title">Рейтинг</h1>
+        <button class="circle-btn" id="btn-refresh-rating" aria-label="Обновить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="filter-pills" id="rating-mock-pills"></div>
+
+      <div class="seg-switch">
+        <button class="seg-btn active" id="seg-top" data-sub="top">🏆 Топ учеников</button>
+        <button class="seg-btn" id="seg-analysis" data-sub="analysis">📊 Анализ заданий</button>
+      </div>
+
+      <div id="rating-summary"></div>
+      <div id="rating-content" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+
+    <!-- 04. ПРОФИЛЬ -->
     <section class="view" id="view-profile">
       <div class="top-header">
         <h1 class="brand-title">Профиль</h1>
         <div class="subj-pill">Русский</div>
       </div>
 
-      <div class="card prof-row">
-        <div class="prof-ava" id="prof-ava">У</div>
-        <div>
-          <div style="font-size:18px; font-weight:900;" id="prof-name">Ученик</div>
-          <div style="font-size:13px; font-weight:600; color:var(--muted); margin-top:2px;">Подготовка по русскому языку</div>
+      <div class="card">
+        <div class="prof-row">
+          <div class="prof-ava" id="prof-ava">У</div>
+          <div>
+            <div style="font-size:18px; font-weight:900;" id="prof-name">Ученик</div>
+            <div style="font-size:13px; font-weight:600; color:var(--muted); margin-top:2px;">Подготовка по русскому языку</div>
+          </div>
+        </div>
+        <div class="name-edit-row">
+          <input id="prof-name-input" type="text" maxlength="28" placeholder="Имя для рейтинга..." />
+          <button class="name-save-btn" id="btn-save-name">Сохранить</button>
         </div>
       </div>
 
@@ -915,10 +903,10 @@
         </div>
       </div>
 
-      <button class="btn-soft" id="btn-reset" style="background:var(--err-soft); color:var(--err);">Сбросить весь прогресс</button>
+      <button class="btn-soft" id="btn-reset" style="background:var(--err-soft); color:var(--err);">Сбросить локальный прогресс</button>
     </section>
 
-    <!-- 04. ДОМАШКА И ТРЕНИРОВКА -->
+    <!-- 05. ДОМАШКА И ТРЕНИРОВКА -->
     <section class="view no-nav" id="view-quiz">
       <div class="quiz-bar">
         <button class="circle-btn" id="btn-quiz-back" aria-label="Назад">
@@ -942,7 +930,7 @@
       <button class="btn-primary" id="btn-next" style="display:none;">Дальше →</button>
     </section>
 
-    <!-- 05. РЕЗУЛЬТАТ ДОМАШКИ -->
+    <!-- 06. РЕЗУЛЬТАТ ДОМАШКИ -->
     <section class="view no-nav" id="view-result">
       <div class="res-header">
         <button class="circle-btn" id="btn-res-close" aria-label="Закрыть">
@@ -974,7 +962,7 @@
       </div>
     </section>
 
-    <!-- 06. ЭКРАН ПРОБНИКА (ЭКЗАМЕН 40 ЗАДАНИЙ) -->
+    <!-- 07. ЭКРАН ПРОБНИКА (ЭКЗАМЕН 40 ЗАДАНИЙ) -->
     <section class="view no-nav" id="view-mock">
       <div class="exam-top">
         <button class="circle-btn" id="btn-mock-back" aria-label="Выйти">
@@ -1011,7 +999,7 @@
       </div>
     </section>
 
-    <!-- 07. РЕЗУЛЬТАТ И РАЗБОР ПРОБНИКА -->
+    <!-- 08. РЕЗУЛЬТАТ И РАЗБОР ПРОБНИКА -->
     <section class="view no-nav" id="view-mock-result">
       <div class="res-header">
         <button class="circle-btn" id="btn-mres-close" aria-label="Закрыть">
@@ -1043,7 +1031,7 @@
 
       <div class="btn-row">
         <button class="btn-soft" id="btn-mres-home" style="background:var(--surface);">На главную</button>
-        <button class="btn-primary" id="btn-mres-profile">В профиль</button>
+        <button class="btn-primary" id="btn-mres-rating">В рейтинг 🏆</button>
       </div>
 
       <div class="section-title">Разбор всех 40 заданий</div>
@@ -1057,7 +1045,7 @@
 
   </div>
 
-  <!-- МОДАЛКА КАРТЫ 40 ЗАДАНИЙ -->
+  <!-- МОДАЛКА: КАРТА 40 ЗАДАНИЙ ВО ВРЕМЯ ПРОБНИКА -->
   <div class="modal-backdrop" id="map-modal">
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -1070,7 +1058,51 @@
     </div>
   </div>
 
-  <!-- ПАРЯЩИЙ ДОК -->
+  <!-- МОДАЛКА: КАРТА ОТВЕТОВ УЧЕНИКА ИЗ РЕЙТИНГА -->
+  <div class="modal-backdrop" id="student-modal">
+    <div class="modal-sheet">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="font-size:19px; font-weight:900;" id="sm-name">Ученик</div>
+          <div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:2px;" id="sm-meta"></div>
+        </div>
+        <button class="circle-btn" id="btn-close-sm">✕</button>
+      </div>
+
+      <div class="bento-3">
+        <div class="bento-mini"><div class="bento-val ok" id="sm-full">0</div><div class="bento-lbl">Верно (2)</div></div>
+        <div class="bento-mini"><div class="bento-val warn" id="sm-part">0</div><div class="bento-lbl">Частично (1)</div></div>
+        <div class="bento-mini"><div class="bento-val err" id="sm-zero">0</div><div class="bento-lbl">Ошибки (0)</div></div>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:700; color:var(--muted);">
+        🟢 2 балла &nbsp;•&nbsp; 🟠 1 балл &nbsp;•&nbsp; 🔴 0 баллов (нажми на номер, чтобы увидеть задание)
+      </div>
+      <div class="map-grid" id="sm-grid"></div>
+      <div class="card" id="sm-q-preview" style="display:none; padding:14px;"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ПОДРОБНЫЙ АНАЛИЗ ОДНОГО ЗАДАНИЯ -->
+  <div class="modal-backdrop" id="task-stat-modal">
+    <div class="modal-sheet">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="tag-pill" id="ts-code" style="font-size:14px;">В13</span>
+          <span class="hw-pill bad" id="ts-pct">0% ошибок</span>
+        </div>
+        <button class="circle-btn" id="btn-close-ts">✕</button>
+      </div>
+      <div class="card" style="padding:14px;">
+        <div style="font-size:14px; font-weight:800; line-height:1.45;" id="ts-prompt"></div>
+        <div style="font-size:13px; font-weight:800; color:var(--ok); margin-top:8px;" id="ts-answer"></div>
+        <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px; line-height:1.45;" id="ts-explain"></div>
+      </div>
+      <div id="ts-groups" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ПАРЯЩИЙ ДОК (4 ВКЛАДКИ) -->
   <div class="dock-wrap" id="dock-wrap">
     <nav class="dock">
       <button class="dock-btn active" data-tab="view-home">
@@ -1086,6 +1118,12 @@
         </svg>
         Тренировка
       </button>
+      <button class="dock-btn" data-tab="view-rating">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 20V10M12 20V4M6 20v-6"/>
+        </svg>
+        Рейтинг
+      </button>
       <button class="dock-btn" data-tab="view-profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="8" r="4"/>
@@ -1097,6 +1135,9 @@
   </div>
 
   <script>
+    /* === АДРЕС ТВОЕЙ БАЗЫ FIREBASE REALTIME DATABASE === */
+    const DB_URL = "https://reshalka-fc391-default-rtdb.firebaseio.com";
+
     const tg = window.Telegram?.WebApp;
 
     function applySafeArea() {
@@ -1163,7 +1204,7 @@
     ];
 
     /* =======================================================
-       2. ЕЖЕМЕСЯЧНЫЕ ПРОБНИКИ ЦЭ / ЦТ (новые добавляй в массив)
+       2. ЕЖЕМЕСЯЧНЫЕ ПРОБНИКИ ЦЭ / ЦТ
        ======================================================= */
     const MOCKS = [
       {
@@ -1275,7 +1316,6 @@
       }
     ];
 
-    /* === ШКАЛА ПЕРЕВОДА ПЕРВИЧНЫХ БАЛЛОВ (0–80) В ТЕСТОВЫЕ (0–100) === */
     const SCALE_ANCHORS = [
       [0, 0], [5, 10], [10, 19], [15, 27], [20, 34], [25, 40], [30, 45], [35, 50],
       [40, 55], [45, 59], [50, 63], [55, 67], [60, 72], [65, 77], [70, 83], [74, 89],
@@ -1288,9 +1328,7 @@
       for (let i = 1; i < SCALE_ANCHORS.length; i++) {
         const [x0, y0] = SCALE_ANCHORS[i - 1];
         const [x1, y1] = SCALE_ANCHORS[i];
-        if (p <= x1) {
-          return Math.round(y0 + ((p - x0) / (x1 - x0)) * (y1 - y0));
-        }
+        if (p <= x1) return Math.round(y0 + ((p - x0) / (x1 - x0)) * (y1 - y0));
       }
       return 100;
     }
@@ -1310,9 +1348,11 @@
       mistakePool: [],
       hwSessions: {},
       lastOpenSession: null,
-      mockOfficial: {},    // первая зачётная попытка каждого пробника
-      mockSessions: {},    // сохранённые незавершённые пробники
-      lastOpenMockId: null // автовозврат в пробник при закрытии Telegram
+      mockOfficial: {},
+      mockSessions: {},
+      lastOpenMockId: null,
+      customName: "",
+      localUid: ""
     };
 
     let state = loadState();
@@ -1322,13 +1362,19 @@
     let lastWrongIds = [];
     let lastFinishedMeta = null;
 
-    // Активный пробник
     let activeMock = null;
     let mockSession = null;
     let mockTimerId = null;
     let passageOpen = false;
     let reviewData = null;
     let reviewFilter = "all";
+
+    // Состояние вкладки «Рейтинг»
+    let ratingMockId = MOCKS[0].id;
+    let ratingSub = "top";
+    let cloudCache = {}; // { mockId: [records...] }
+    let cloudLoading = false;
+    let cloudError = "";
 
     function loadState() {
       try {
@@ -1351,6 +1397,24 @@
 
     function saveState() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getUserIdentity() {
+      const u = tg?.initDataUnsafe?.user;
+      let uid = "";
+      if (u && u.id) {
+        uid = "tg_" + String(u.id);
+      } else {
+        if (!state.localUid) {
+          state.localUid = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+          saveState();
+        }
+        uid = state.localUid;
+      }
+      const tgName = u ? [u.first_name, u.last_name].filter(Boolean).join(" ").trim() : "";
+      const name = (state.customName || "").trim() || tgName || (u?.username ? "@" + u.username : "Ученик");
+      const username = u?.username ? "@" + u.username : "";
+      return { uid, name, username };
     }
 
     function shuffle(arr) {
@@ -1397,6 +1461,105 @@
 
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatRightAnswer(q) {
+      if (q.type === "multi") return q.answer.join("");
+      if (q.type === "match") return q.rows.map(r => `${r.key}${q.answer[r.key]}`).join(" ");
+      return String(q.answer);
+    }
+
+    /* =======================================================
+       4. ОБЛАКО FIREBASE (ОТПРАВКА И ЗАГРУЗКА РЕЙТИНГА)
+       ======================================================= */
+    async function uploadOfficialToCloud(mockId) {
+      const m = MOCKS.find(x => x.id === mockId);
+      const saved = state.mockOfficial[mockId];
+      if (!m || !saved || !DB_URL) return false;
+
+      const user = getUserIdentity();
+      const evalRes = evaluateMock(m, saved.answers || {}, saved.elapsedSec || 0, true, saved.date || "");
+      const ptsMap = {};
+      evalRes.items.forEach(it => { ptsMap[it.code] = it.pts; });
+
+      const payload = {
+        uid: user.uid,
+        name: user.name,
+        username: user.username,
+        score100: evalRes.score100,
+        primary: evalRes.primary,
+        maxPrimary: evalRes.maxPrimary,
+        full: evalRes.full,
+        part: evalRes.part,
+        zero: evalRes.zero,
+        elapsedSec: evalRes.elapsedSec,
+        date: saved.date || new Date().toLocaleDateString("ru-RU"),
+        ts: Date.now(),
+        ptsMap
+      };
+
+      try {
+        const res = await fetch(`${DB_URL}/mocks/${encodeURIComponent(mockId)}/${encodeURIComponent(user.uid)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function syncAllLocalMocksToCloud() {
+      for (const m of MOCKS) {
+        if (state.mockOfficial[m.id]) {
+          await uploadOfficialToCloud(m.id);
+        }
+      }
+    }
+
+    async function loadCloudRating(mockId) {
+      cloudLoading = true;
+      cloudError = "";
+      renderRatingUI();
+
+      try {
+        const res = await fetch(`${DB_URL}/mocks/${encodeURIComponent(mockId)}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const me = getUserIdentity();
+
+        // Если локально пробник уже пройден, а в облаке его ещё нет — тихо доотправляем
+        if (state.mockOfficial[mockId] && (!data || !data[me.uid])) {
+          const ok = await uploadOfficialToCloud(mockId);
+          if (ok) {
+            const res2 = await fetch(`${DB_URL}/mocks/${encodeURIComponent(mockId)}.json?t=${Date.now()}`);
+            const data2 = res2.ok ? await res2.json() : data;
+            cloudCache[mockId] = parseCloudList(data2);
+          } else {
+            cloudCache[mockId] = parseCloudList(data);
+          }
+        } else {
+          cloudCache[mockId] = parseCloudList(data);
+        }
+      } catch (e) {
+        cloudError = "Не удалось загрузить данные. Проверь интернет или ссылку Firebase.";
+      } finally {
+        cloudLoading = false;
+        renderRatingUI();
+      }
+    }
+
+    function parseCloudList(obj) {
+      if (!obj || typeof obj !== "object") return [];
+      return Object.entries(obj)
+        .filter(([, v]) => v && typeof v === "object" && typeof v.score100 === "number")
+        .map(([k, v]) => ({ uid: v.uid || k, ...v }))
+        .sort((a, b) =>
+          (b.score100 - a.score100) ||
+          ((b.primary || 0) - (a.primary || 0)) ||
+          ((a.elapsedSec || 99999) - (b.elapsedSec || 99999))
+        );
     }
 
     /* === ИСКРЫ И ПЛАВНОЕ «✨ ВЕРНО!» === */
@@ -1543,7 +1706,6 @@
       document.getElementById("home-acc").textContent = `${acc}%`;
       document.getElementById("home-solved").textContent = state.solvedTotal;
 
-      // Пробники на главной
       const mockWrap = document.getElementById("mock-list");
       mockWrap.innerHTML = "";
       MOCKS.forEach(m => {
@@ -1573,7 +1735,7 @@
               <h3 class="hw-title">${m.title} • ${m.monthLabel}</h3>
               <span class="hw-pill done">Зачёт: ${official.score100} / 100</span>
             </div>
-            <p class="hw-sub">Первая попытка сохранена в профиле (${official.primary}/${official.maxPrimary} перв. • ${official.date})</p>
+            <p class="hw-sub">Первая попытка в рейтинге и профиле (${official.primary}/${official.maxPrimary} перв. • ${official.date})</p>
             <div class="btn-row">
               <button class="btn-soft" data-act="rev">Разбор</button>
               <button class="btn-primary" data-act="retry">Тренироваться</button>
@@ -1587,7 +1749,7 @@
               <h3 class="hw-title">${m.title} • ${m.monthLabel}</h3>
               <span class="hw-pill">40 зад. • 120 мин</span>
             </div>
-            <p class="hw-sub">${m.subtitle}. В профиль пойдёт первая попытка.</p>
+            <p class="hw-sub">${m.subtitle}. Первая попытка пойдёт в рейтинг и анализ.</p>
             <button class="btn-primary">Начать пробник →</button>
           `;
           card.querySelector(".btn-primary").onclick = () => startMock(m.id, false);
@@ -1595,7 +1757,6 @@
         mockWrap.appendChild(card);
       });
 
-      // Домашки на главной
       const list = document.getElementById("hw-list");
       list.innerHTML = "";
       HOMEWORKS.forEach(hw => {
@@ -1666,18 +1827,235 @@
       });
     }
 
+    /* =======================================================
+       5. РЕЙТИНГ (ТОП + ПРОСМОТР УЧЕНИКА + ЖИВОЙ АНАЛИЗ)
+       ======================================================= */
+    function renderRatingUI() {
+      const pillsWrap = document.getElementById("rating-mock-pills");
+      pillsWrap.innerHTML = "";
+      MOCKS.forEach(m => {
+        const b = document.createElement("button");
+        b.className = "f-pill" + (ratingMockId === m.id ? " active" : "");
+        b.textContent = `${m.title} • ${m.monthLabel}`;
+        b.onclick = () => {
+          ratingMockId = m.id;
+          loadCloudRating(m.id);
+        };
+        pillsWrap.appendChild(b);
+      });
+
+      document.getElementById("seg-top").classList.toggle("active", ratingSub === "top");
+      document.getElementById("seg-analysis").classList.toggle("active", ratingSub === "analysis");
+
+      const sumEl = document.getElementById("rating-summary");
+      const contEl = document.getElementById("rating-content");
+      sumEl.innerHTML = "";
+      contEl.innerHTML = "";
+
+      if (cloudLoading) {
+        contEl.innerHTML = `<div class="card" style="text-align:center; font-weight:700; color:var(--muted);">Загружаем результаты в реальном времени...</div>`;
+        return;
+      }
+
+      if (cloudError) {
+        contEl.innerHTML = `<div class="card" style="text-align:center; font-weight:700; color:var(--err);">${escHtml(cloudError)}</div>`;
+        return;
+      }
+
+      const list = cloudCache[ratingMockId] || [];
+      const mockObj = MOCKS.find(m => m.id === ratingMockId);
+      const me = getUserIdentity();
+
+      if (list.length === 0) {
+        contEl.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <div style="font-size:16px; font-weight:900; margin-bottom:6px;">Пока никто не сдал этот пробник</div>
+            <div style="font-size:13.5px; font-weight:600; color:var(--muted);">Как только кто-то завершит «${escHtml(mockObj.title)}», его результат сразу появится здесь и попадёт в анализ.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const avg100 = Math.round(list.reduce((s, r) => s + r.score100, 0) / list.length);
+
+      if (ratingSub === "top") {
+        const myIdx = list.findIndex(r => r.uid === me.uid);
+        sumEl.innerHTML = `
+          <div class="bento-2">
+            <div class="bento-mini">
+              <div class="bento-val blue">${avg100}</div>
+              <div class="bento-lbl">Средний балл (${list.length} чел.)</div>
+            </div>
+            <div class="bento-mini">
+              <div class="bento-val">${myIdx >= 0 ? `#${myIdx + 1}` : "—"}</div>
+              <div class="bento-lbl">Твоё место</div>
+            </div>
+          </div>
+        `;
+
+        list.forEach((rec, i) => {
+          const isMe = rec.uid === me.uid;
+          const rankClass = i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : "";
+          const rankLabel = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+          const row = document.createElement("button");
+          row.className = "lb-row" + (isMe ? " me" : "");
+          row.innerHTML = `
+            <div class="lb-rank ${rankClass}">${rankLabel}</div>
+            <div class="lb-info">
+              <div class="lb-name">${escHtml(rec.name)}${isMe ? " (ты)" : ""}</div>
+              <div class="lb-meta">🟢 ${rec.full ?? 0} &nbsp;🟠 ${rec.part ?? 0} &nbsp;🔴 ${rec.zero ?? 0} &nbsp;•&nbsp; ⏱ ${formatTime(rec.elapsedSec || 0)}</div>
+            </div>
+            <div class="lb-score">${rec.score100}<span>${rec.primary}/${rec.maxPrimary || 80}</span></div>
+          `;
+          row.onclick = () => openStudentModal(rec, mockObj);
+          contEl.appendChild(row);
+        });
+      } else {
+        // РЕЖИМ «АНАЛИЗ» — сортировка от самого высокого % ошибок вниз
+        const stats = mockObj.questions.map(q => {
+          const g0 = [], g1 = [], g2 = [];
+          list.forEach(rec => {
+            const p = Number(rec.ptsMap?.[q.code] ?? 0);
+            if (p === 2) g2.push(rec.name);
+            else if (p === 1) g1.push(rec.name);
+            else g0.push(rec.name);
+          });
+          const total = list.length;
+          const failCount = g0.length + g1.length;
+          const failPct = Math.round((failCount / total) * 100);
+          const zeroPct = Math.round((g0.length / total) * 100);
+          return { q, g0, g1, g2, total, failCount, failPct, zeroPct };
+        }).sort((a, b) =>
+          (b.failPct - a.failPct) ||
+          (b.zeroPct - a.zeroPct) ||
+          (b.g0.length - a.g0.length)
+        );
+
+        const hardest = stats[0];
+        sumEl.innerHTML = `
+          <div class="card" style="padding:15px 17px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--muted);">Главный пробел группы (${list.length} сдавших)</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px;">
+              <div style="font-size:21px; font-weight:900;">1 место: ${hardest.q.code}</div>
+              <span class="an-pct ${hardest.failPct >= 50 ? "hot" : hardest.failPct > 0 ? "mid" : "ok"}">${hardest.failPct}% с ошибкой</span>
+            </div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px;">Нажми на любое задание ниже, чтобы увидеть, кто именно ошибся и какое правило повторить.</div>
+          </div>
+        `;
+
+        stats.forEach((st, idx) => {
+          const w0 = (st.g0.length / st.total) * 100;
+          const w1 = (st.g1.length / st.total) * 100;
+          const w2 = (st.g2.length / st.total) * 100;
+          const lvl = st.failPct >= 50 ? "hot" : st.failPct > 0 ? "mid" : "ok";
+
+          const card = document.createElement("button");
+          card.className = "an-card";
+          card.innerHTML = `
+            <div class="an-top">
+              <div class="an-left">
+                <span class="an-pos ${idx < 3 && st.failPct > 0 ? "hot" : ""}">${idx + 1}</span>
+                <span class="an-code">${st.q.code}</span>
+              </div>
+              <span class="an-pct ${lvl}">${st.failPct}% с ошибкой</span>
+            </div>
+            <div class="stack-bar">
+              <div class="sb-0" style="width:${w0}%"></div>
+              <div class="sb-1" style="width:${w1}%"></div>
+              <div class="sb-2" style="width:${w2}%"></div>
+            </div>
+            <div class="an-sub">
+              <span>🔴 0 б.: ${st.g0.length} &nbsp;•&nbsp; 🟠 1 б.: ${st.g1.length} &nbsp;•&nbsp; 🟢 2 б.: ${st.g2.length}</span>
+              <span>Подробнее ›</span>
+            </div>
+          `;
+          card.onclick = () => openTaskStatModal(st);
+          contEl.appendChild(card);
+        });
+      }
+    }
+
+    function openStudentModal(rec, mockObj) {
+      document.getElementById("sm-name").textContent = rec.name;
+      document.getElementById("sm-meta").textContent = `${rec.score100} / 100 б. • ${rec.primary}/${rec.maxPrimary || 80} перв. • ⏱ ${formatTime(rec.elapsedSec || 0)}`;
+      document.getElementById("sm-full").textContent = rec.full ?? 0;
+      document.getElementById("sm-part").textContent = rec.part ?? 0;
+      document.getElementById("sm-zero").textContent = rec.zero ?? 0;
+
+      const preview = document.getElementById("sm-q-preview");
+      preview.style.display = "none";
+
+      const grid = document.getElementById("sm-grid");
+      grid.innerHTML = "";
+      mockObj.questions.forEach(q => {
+        const pts = Number(rec.ptsMap?.[q.code] ?? 0);
+        const cell = document.createElement("button");
+        cell.className = `map-cell p${pts}`;
+        cell.textContent = q.code;
+        cell.onclick = () => {
+          preview.style.display = "block";
+          const status = pts === 2 ? "🟢 Верно (2 б.)" : pts === 1 ? "🟠 Частично (1 б.)" : "🔴 Ошибка (0 б.)";
+          preview.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <b style="font-size:15px;">${q.code}</b>
+              <span style="font-size:12.5px; font-weight:800;">${status}</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:700; line-height:1.4;">${q.prompt}</div>
+            <div style="font-size:13px; font-weight:800; color:var(--ok); margin-top:6px;">Верный ответ: ${escHtml(formatRightAnswer(q))}</div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px; line-height:1.4;">${q.explain}</div>
+          `;
+        };
+        grid.appendChild(cell);
+      });
+
+      document.getElementById("student-modal").classList.add("open");
+    }
+
+    function openTaskStatModal(st) {
+      document.getElementById("ts-code").textContent = st.q.code;
+      const pctEl = document.getElementById("ts-pct");
+      pctEl.textContent = `${st.failPct}% с ошибкой`;
+      pctEl.className = "hw-pill " + (st.failPct >= 50 ? "bad" : st.failPct > 0 ? "live" : "done");
+
+      document.getElementById("ts-prompt").innerHTML = st.q.prompt;
+      document.getElementById("ts-answer").textContent = `Верный ответ: ${formatRightAnswer(st.q)}`;
+      document.getElementById("ts-explain").textContent = st.q.explain;
+
+      const wrap = document.getElementById("ts-groups");
+      wrap.innerHTML = "";
+
+      const sections = [
+        { title: `🔴 Ошибка — 0 б. (${st.g0.length})`, cls: "p0", names: st.g0 },
+        { title: `🟠 Частично — 1 б. (${st.g1.length})`, cls: "p1", names: st.g1 },
+        { title: `🟢 Верно — 2 б. (${st.g2.length})`, cls: "p2", names: st.g2 }
+      ];
+
+      sections.forEach(sec => {
+        if (!sec.names.length) return;
+        const box = document.createElement("div");
+        box.className = "card";
+        box.style.padding = "13px 15px";
+        box.innerHTML = `
+          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">${sec.title}</div>
+          <div class="chip-list">${sec.names.map(n => `<span class="name-chip ${sec.cls}">${escHtml(n)}</span>`).join("")}</div>
+        `;
+        wrap.appendChild(box);
+      });
+
+      document.getElementById("task-stat-modal").classList.add("open");
+    }
+
     function renderProfile() {
-      const u = tg?.initDataUnsafe?.user;
-      const name = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : "Ученик";
-      document.getElementById("prof-name").textContent = name;
-      document.getElementById("prof-ava").textContent = name.charAt(0).toUpperCase();
+      const user = getUserIdentity();
+      document.getElementById("prof-name").textContent = user.name;
+      document.getElementById("prof-ava").textContent = user.name.charAt(0).toUpperCase();
+      document.getElementById("prof-name-input").value = state.customName || "";
 
       document.getElementById("st-pts").textContent = state.weeklyPoints;
       const best1 = state.bestScores.hw1;
       document.getElementById("st-best").textContent = best1 ? `${best1.correct}/${best1.total}` : "—";
       document.querySelectorAll(".g-pill").forEach(p => p.classList.toggle("active", Number(p.dataset.goal) === state.weeklyGoal));
 
-      // Мои пробники в профиле
       const doneMocks = MOCKS.filter(m => state.mockOfficial[m.id]);
       const latestEl = document.getElementById("prof-mock-latest");
       const denomEl = document.getElementById("prof-mock-denom");
@@ -1725,7 +2103,7 @@
     }
 
     /* =======================================================
-       4. ЛОГИКА ДОМАШКИ И ТРЕНИРОВКИ В15
+       6. ЛОГИКА ДОМАШКИ И ТРЕНИРОВКИ В15
        ======================================================= */
     function persistSession() {
       if (!session) return;
@@ -1930,7 +2308,7 @@
     }
 
     /* =======================================================
-       5. РЕЖИМ ПРОБНИКА ЦЭ / ЦТ (40 ЗАДАНИЙ + ТАЙМЕР + КАРТА)
+       7. РЕЖИМ ПРОБНИКА ЦЭ / ЦТ (40 ЗАДАНИЙ + ТАЙМЕР + КАРТА)
        ======================================================= */
     function stopMockTimer() {
       if (mockTimerId) { clearInterval(mockTimerId); mockTimerId = null; }
@@ -2013,7 +2391,6 @@
       });
 
       document.getElementById("mock-ans-cnt").textContent = `${answeredCount}/${activeMock.questions.length}`;
-
       const curChip = strip.children[mockSession.idx];
       if (curChip) curChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
@@ -2022,7 +2399,6 @@
       const q = activeMock.questions[mockSession.idx];
       renderMockStrip();
 
-      // Текст к А17–В9
       const pBox = document.getElementById("mock-passage-box");
       if (q.hasText) {
         pBox.style.display = "block";
@@ -2165,11 +2541,7 @@
           rightSet.forEach(x => { if (!userSet.has(x)) diff++; });
           pts = diff === 0 ? 2 : diff === 1 ? 1 : 0;
         }
-        return {
-          pts,
-          userStr: userSet.size ? [...userSet].sort((a, b) => a - b).join("") : "—",
-          rightStr: q.answer.join("")
-        };
+        return { pts, userStr: userSet.size ? [...userSet].sort((a, b) => a - b).join("") : "—", rightStr: q.answer.join("") };
       }
       if (q.type === "digits") {
         const digits = String(rawVal || "").replace(/[^1-9]/g, "").split("");
@@ -2182,11 +2554,7 @@
           rightSet.forEach(x => { if (!userSet.has(x)) diff++; });
           pts = diff === 0 ? 2 : diff === 1 ? 1 : 0;
         }
-        return {
-          pts,
-          userStr: userSet.size ? [...userSet].sort().join("") : "—",
-          rightStr: q.answer
-        };
+        return { pts, userStr: userSet.size ? [...userSet].sort().join("") : "—", rightStr: q.answer };
       }
       if (q.type === "word") {
         const u = normalize(rawVal);
@@ -2236,12 +2604,13 @@
       }
 
       stopMockTimer();
+      const finishedMockId = activeMock.id;
       const todayStr = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
-      const isOfficial = !state.mockOfficial[activeMock.id];
+      const isOfficial = !state.mockOfficial[finishedMockId];
       const evalRes = evaluateMock(activeMock, mockSession.answers, Math.max(1, mockSession.elapsedSec), isOfficial, todayStr);
 
       if (isOfficial) {
-        state.mockOfficial[activeMock.id] = {
+        state.mockOfficial[finishedMockId] = {
           score100: evalRes.score100,
           primary: evalRes.primary,
           maxPrimary: evalRes.maxPrimary,
@@ -2255,10 +2624,15 @@
       }
 
       touchStreak();
-      delete state.mockSessions[activeMock.id];
+      delete state.mockSessions[finishedMockId];
       state.lastOpenMockId = null;
       mockSession = null;
       saveState();
+
+      // Сразу отправляем официальную попытку в облачный рейтинг и анализ
+      if (isOfficial) {
+        uploadOfficialToCloud(finishedMockId);
+      }
 
       showMockResultScreen(evalRes);
     }
@@ -2276,7 +2650,7 @@
       reviewFilter = "all";
 
       const badge = document.getElementById("mres-badge");
-      badge.textContent = data.isOfficial ? "Официальный зачёт • в профиле" : "Тренировочная попытка";
+      badge.textContent = data.isOfficial ? "Зачёт • в рейтинге и профиле" : "Тренировочная попытка";
       badge.className = "hw-pill " + (data.isOfficial ? "done" : "");
 
       document.getElementById("mres-title").textContent = data.title;
@@ -2330,7 +2704,7 @@
       stopMockTimer();
       if (mockSession) {
         state.mockSessions[mockSession.mockId] = mockSession;
-        state.lastOpenMockId = null; // сам вышел в меню — не автозакидываем, но прогресс и таймер сохранены
+        state.lastOpenMockId = null;
         mockSession = null;
         saveState();
       }
@@ -2339,7 +2713,7 @@
     }
 
     /* =======================================================
-       6. СОБЫТИЯ И ЗАПУСК
+       8. СОБЫТИЯ И ЗАПУСК
        ======================================================= */
     document.querySelectorAll(".dock-btn").forEach(btn => {
       btn.onclick = () => {
@@ -2347,9 +2721,23 @@
         if (tab === "view-home") renderHome();
         if (tab === "view-train") renderTrain();
         if (tab === "view-profile") renderProfile();
+        if (tab === "view-rating") loadCloudRating(ratingMockId);
         showView(tab, true);
       };
     });
+
+    document.getElementById("btn-refresh-rating").onclick = () => loadCloudRating(ratingMockId);
+    document.getElementById("seg-top").onclick = () => { ratingSub = "top"; renderRatingUI(); };
+    document.getElementById("seg-analysis").onclick = () => { ratingSub = "analysis"; renderRatingUI(); };
+
+    document.getElementById("btn-save-name").onclick = async () => {
+      const val = document.getElementById("prof-name-input").value.trim();
+      state.customName = val;
+      saveState();
+      renderProfile();
+      await syncAllLocalMocksToCloud();
+      haptic("success");
+    };
 
     document.getElementById("btn-start-train").onclick = () => startTraining(selectedTopic);
     document.getElementById("btn-quiz-back").onclick = exitQuizToHome;
@@ -2372,14 +2760,25 @@
     document.getElementById("btn-res-home").onclick = goHome;
     document.getElementById("btn-mres-close").onclick = goHome;
     document.getElementById("btn-mres-home").onclick = goHome;
-    document.getElementById("btn-mres-profile").onclick = () => { renderProfile(); showView("view-profile", true); };
+    document.getElementById("btn-mres-rating").onclick = () => {
+      if (reviewData?.mockId) ratingMockId = reviewData.mockId;
+      ratingSub = "top";
+      showView("view-rating", true);
+      loadCloudRating(ratingMockId);
+    };
 
-    // События пробника
+    // Модалки
     document.getElementById("btn-mock-back").onclick = exitMockToHome;
     document.getElementById("btn-open-map").onclick = openMapModal;
     document.getElementById("btn-close-map").onclick = () => document.getElementById("map-modal").classList.remove("open");
     document.getElementById("map-modal").onclick = e => { if (e.target.id === "map-modal") e.target.classList.remove("open"); };
     document.getElementById("btn-finish-mock").onclick = () => finishMock(false);
+
+    document.getElementById("btn-close-sm").onclick = () => document.getElementById("student-modal").classList.remove("open");
+    document.getElementById("student-modal").onclick = e => { if (e.target.id === "student-modal") e.target.classList.remove("open"); };
+
+    document.getElementById("btn-close-ts").onclick = () => document.getElementById("task-stat-modal").classList.remove("open");
+    document.getElementById("task-stat-modal").onclick = e => { if (e.target.id === "task-stat-modal") e.target.classList.remove("open"); };
 
     document.getElementById("btn-toggle-passage").onclick = () => {
       passageOpen = !passageOpen;
@@ -2425,7 +2824,7 @@
     });
 
     document.getElementById("btn-reset").onclick = () => {
-      if (!confirm("Сбросить все баллы, стрик, домашки и результаты пробников?")) return;
+      if (!confirm("Сбросить локальные баллы, стрик, домашки и пробники на этом устройстве?")) return;
       stopMockTimer();
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       session = null;
@@ -2447,10 +2846,11 @@
       }
     });
 
-    /* === СТАРТ ПРИЛОЖЕНИЯ (С АВТОВОЗВРАТОМ) === */
+    /* === СТАРТ ПРИЛОЖЕНИЯ === */
     renderHome();
     renderTrain();
     renderProfile();
+    syncAllLocalMocksToCloud();
 
     if (state.lastOpenMockId && state.mockSessions[state.lastOpenMockId]) {
       startMock(state.lastOpenMockId, false);

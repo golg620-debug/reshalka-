@@ -2,26 +2,32 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Решалка • Русский язык</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #f6f6f3;
+      --bg: #f4f5fb;
       --surface: #ffffff;
-      --text: #181a1b;
-      --muted: #767b82;
-      --border: #e8e9e4;
-      --accent: #10a36f;
-      --accent-dark: #0c8a5d;
-      --accent-soft: #e6f7f0;
-      --accent-border: #bfead8;
+      --text: #151724;
+      --muted: #7a8099;
+      --border: rgba(91, 92, 230, 0.09);
+      --accent: #5b5ce6;
+      --accent-2: #7b6dff;
+      --accent-soft: #eef0ff;
+      --accent-border: rgba(91, 92, 230, 0.25);
+      --ok: #159957;
+      --ok-soft: #e9fbf1;
+      --ok-border: #a7e9c7;
       --err: #dc2626;
       --err-soft: #fef2f2;
       --err-border: #fecaca;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow: 0 2px 10px rgba(24, 26, 27, 0.04);
+      --warm-soft: #fff3e6;
+      --warm-text: #d96b16;
+      --shadow: 0 8px 28px rgba(42, 46, 108, 0.06);
+      --shadow-sm: 0 4px 14px rgba(42, 46, 108, 0.05);
+      --safe-top: 12px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -29,18 +35,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 95% 260px at 50% 0%, rgba(123, 109, 255, 0.17) 0%, rgba(244, 245, 251, 0) 74%);
+      background-repeat: no-repeat;
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
     .app {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
       min-height: 100vh;
       display: flex;
@@ -51,669 +59,894 @@
       display: none;
       flex-direction: column;
       gap: 14px;
-      padding: 16px 16px 96px;
+      padding: calc(var(--safe-top) + 12px) 16px calc(108px + var(--safe-bottom));
       flex: 1;
     }
     .view.active { display: flex; }
-    .view.no-nav { padding-bottom: 24px; }
+    .view.no-nav {
+      padding-bottom: calc(28px + var(--safe-bottom));
+    }
 
-    /* Шапка */
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 2px 6px;
+    /* Эффект искр и всплывающее «Верно!» */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
     }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--text);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .correct-toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translate(-50%, -18px) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      background: linear-gradient(135deg, #16a34a 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 800;
-      font-size: 18px;
-      flex-shrink: 0;
+      letter-spacing: 0.2px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.34s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.28s ease;
     }
-    .brand-title {
-      font-size: 18px;
+    .correct-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Верхняя шапка */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 4px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-block;
+    }
+    .subj-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
       font-weight: 700;
-      line-height: 1.2;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
     }
 
     /* Карточки */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      border-radius: 22px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
     .section-title {
       font-size: 17px;
-      font-weight: 700;
-      margin: 6px 2px 2px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      margin: 4px 2px 0;
     }
 
     /* Цель недели */
+    .goal-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
     .goal-label {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
+      margin-bottom: 6px;
     }
-    .goal-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-top: 6px;
-    }
-    .goal-num {
-      font-size: 26px;
+    .goal-big {
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
     }
-    .goal-num span {
+    .goal-big span {
       font-size: 18px;
       font-weight: 600;
       color: var(--muted);
     }
-    .goal-pct {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .bar-track {
-      width: 100%;
-      height: 7px;
-      background: #eceee9;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px 0 8px;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-    .goal-foot {
-      font-size: 12px;
+    .goal-sub {
+      font-size: 12.5px;
       color: var(--muted);
+      margin-top: 4px;
     }
-
-    /* Карточка домашки */
-    .hw-item {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .hw-item.locked {
-      opacity: 0.65;
-    }
-    .hw-top-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0 0 4px;
-    }
-    .hw-top-sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.35;
-      margin: 0;
-    }
-    .hw-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .pill {
+    .streak-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: #f1f2ee;
-      color: var(--muted);
+      gap: 5px;
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm-text);
       font-size: 12px;
-      font-weight: 600;
-    }
-    .pill.green {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+      font-weight: 700;
     }
 
-    .btn-sm {
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 10px;
-      cursor: pointer;
+    /* Кольцо прогресса */
+    .mini-ring-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .btn-sm:active { background: var(--accent-dark); transform: scale(0.98); }
+    .mini-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 72px;
+      height: 72px;
+    }
+    .ring-track {
+      fill: none;
+      stroke: #eaecf7;
+      stroke-width: 7;
+    }
+    .ring-progress {
+      fill: none;
+      stroke: url(#indigoGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .mini-ring-pct {
+      position: absolute;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+    }
 
     /* Кнопки */
     .btn-primary {
       width: 100%;
-      padding: 15px;
+      padding: 15px 18px;
       border: none;
-      border-radius: var(--radius-md);
-      background: var(--accent);
-      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #ffffff;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease;
+      box-shadow: 0 6px 18px rgba(91, 92, 230, 0.28);
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
-    .btn-primary:active { background: var(--accent-dark); transform: scale(0.99); }
+    .btn-primary:active {
+      transform: scale(0.985);
+      opacity: 0.94;
+    }
 
-    .btn-outline {
+    .btn-ghost {
       width: 100%;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      color: var(--text);
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:active { opacity: 0.85; }
+
+    .btn-text {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-outline:active { background: #f1f2ee; }
+
+    /* Карточка домашки */
+    .hw-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .hw-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .hw-badge {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hw-badge.live {
+      background: var(--warm-soft);
+      color: var(--warm-text);
+    }
+    .hw-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+    .hw-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #eceef8;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .hw-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+    .hw-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Тренировка (выбор тем) */
+    .compact-goal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topic-item {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .topic-item.active {
+      border-color: var(--accent);
+      background: #fafaff;
+    }
+    .topic-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .topic-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .radio-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #d1d5e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .topic-item.active .radio-dot {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
 
     /* Экран задания */
-    .quiz-header {
+    .quiz-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .back-link {
+    .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: none;
+      gap: 4px;
       border: none;
-      padding: 6px 4px;
+      background: var(--surface);
       color: var(--text);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
     }
-    .quiz-step {
-      font-size: 14px;
-      font-weight: 600;
+    .quiz-meta {
+      font-size: 13px;
+      font-weight: 700;
       color: var(--muted);
     }
 
-    .tag-mint {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 6px 12px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 12px;
+    /* Сегментный прогресс-бар */
+    .seg-bar {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+    }
+    .seg-dash {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: #e1e4f3;
+      transition: background 0.25s ease;
+    }
+    .seg-dash.done-ok { background: var(--accent); }
+    .seg-dash.done-err { background: #f87171; }
+    .seg-dash.current { background: var(--accent-2); opacity: 0.6; }
+
+    .prompt-text {
+      font-size: 15.5px;
       font-weight: 700;
+      line-height: 1.48;
+      margin: 0;
     }
 
-    .q-prompt {
+    .sentences-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sent-card {
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
       font-size: 15px;
-      line-height: 1.5;
-      font-weight: 600;
-      margin: 0 0 14px;
+      line-height: 1.45;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
+    .sent-card.highlight-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+    .sent-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .sent-card.highlight-ok .sent-num {
+      background: var(--ok);
+      color: #ffffff;
+    }
+    .sent-body { flex: 1; }
+    .sent-check {
+      display: none;
+      color: var(--ok);
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .sent-card.highlight-ok .sent-check { display: inline; }
 
-    .q-list {
+    .input-group {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .q-sent {
-      font-size: 15px;
-      line-height: 1.45;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8f9f6;
-      border: 1px solid #eceee8;
-    }
-
-    .input-label {
-      display: block;
+    .input-lbl {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
-      margin-bottom: 8px;
+      padding-left: 2px;
     }
-    .answer-input {
+    .ans-input {
       width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fafaf8;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 1.5px solid #e2e5f4;
+      background: var(--surface);
       color: var(--text);
       font-size: 16px;
+      font-weight: 500;
       outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
     }
-    .answer-input:focus {
+    .ans-input:focus {
       border-color: var(--accent);
-      background: #fff;
-    }
-    .answer-input:disabled {
-      opacity: 0.7;
     }
 
-    /* Блок проверки */
-    .fb-card {
+    /* Карточка разбора */
+    .fb-box {
       display: none;
-      border-radius: var(--radius-lg);
+      border-radius: 18px;
       padding: 16px;
-      font-size: 14px;
       line-height: 1.5;
+      animation: slideUp 0.25s ease;
     }
-    .fb-card.show { display: block; }
-    .fb-card.ok {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+    .fb-box.show { display: block; }
+    .fb-box.ok {
+      background: var(--ok-soft);
+      border: 1.5px solid var(--ok-border);
     }
-    .fb-card.err {
+    .fb-box.err {
       background: var(--err-soft);
-      border: 1px solid var(--err-border);
+      border: 1.5px solid var(--err-border);
     }
-    .fb-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .fb-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
-    .fb-card.ok .fb-head { color: var(--accent-dark); }
-    .fb-card.err .fb-head { color: var(--err); }
-    .fb-answer {
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
+    .fb-box.ok .fb-title { color: var(--ok); }
+    .fb-box.err .fb-title { color: var(--err); }
     .fb-explain {
-      color: #2c3135;
       font-size: 13.5px;
+      color: #272b38;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Экран результата */
-    .result-head {
+    .res-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 2px;
     }
-    .result-head-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .close-btn {
-      background: none;
+    .res-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       border: none;
-      font-size: 22px;
+      background: var(--surface);
       color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      padding: 4px 8px;
     }
-
-    .ring-wrap {
+    .big-ring-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 10px 10px;
+      text-align: center;
+      padding: 26px 18px;
     }
-    .ring-box {
+    .big-ring-box {
       position: relative;
-      width: 170px;
-      height: 170px;
+      width: 176px;
+      height: 176px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .ring-svg {
+    .big-ring-box svg {
       transform: rotate(-90deg);
-      width: 170px;
-      height: 170px;
+      width: 176px;
+      height: 176px;
     }
-    .ring-bg {
+    .big-ring-track {
       fill: none;
-      stroke: #eceee9;
-      stroke-width: 10;
+      stroke: #eaecf7;
+      stroke-width: 12;
     }
-    .ring-fg {
+    .big-ring-fill {
       fill: none;
-      stroke: var(--accent);
-      stroke-width: 10;
+      stroke: url(#indigoGrad);
+      stroke-width: 12;
       stroke-linecap: round;
-      stroke-dasharray: 440;
-      stroke-dashoffset: 440;
-      transition: stroke-dashoffset 0.7s ease;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .ring-text {
+    .big-ring-center {
       position: absolute;
       text-align: center;
     }
-    .ring-pct {
-      font-size: 36px;
+    .big-pct {
+      font-size: 38px;
       font-weight: 800;
-      line-height: 1.1;
+      letter-spacing: -1px;
+      line-height: 1.05;
     }
-    .ring-sub {
-      font-size: 12px;
+    .big-sub {
+      font-size: 13px;
       color: var(--muted);
+      font-weight: 600;
       margin-top: 4px;
     }
-    .res-msg {
-      margin: 18px 0 12px;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .res-pills {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
+    .res-caption {
+      margin-top: 16px;
+      font-size: 14.5px;
+      font-weight: 700;
     }
 
-    /* Статистика и профиль */
-    .stat-grid {
+    .bento-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
-    .stat-card {
+    .bento-mini {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 18px;
       padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
     }
-    .stat-val {
-      font-size: 24px;
+    .bento-val {
+      font-size: 22px;
       font-weight: 800;
-      margin-bottom: 4px;
+      color: var(--text);
     }
-    .stat-lbl {
+    .bento-val.accent { color: var(--accent); }
+    .bento-lbl {
       font-size: 12px;
       color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
     }
 
-    .profile-row {
+    /* Профиль */
+    .prof-head {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+    .prof-ava {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 22px;
       font-weight: 800;
-      font-size: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .goal-chips {
+    .goal-pills {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
-    .goal-chip {
+    .g-pill {
       flex: 1;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fafaf8;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1.5px solid #e4e7f5;
+      background: #fafbff;
       color: var(--text);
-      font-weight: 600;
       font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .goal-chip.active {
+    .g-pill.active {
       background: var(--accent);
-      color: #fff;
       border-color: var(--accent);
+      color: #fff;
     }
 
-    /* Нижнее меню */
-    .bottom-nav {
+    /* Парящий стеклянный док снизу */
+    .dock-wrap {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      left: 16px;
+      right: 16px;
+      bottom: calc(14px + var(--safe-bottom));
       display: flex;
-      justify-content: space-around;
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-      z-index: 20;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
     }
-    .bottom-nav.hidden { display: none; }
+    .dock-wrap.hidden { display: none; }
 
-    .nav-btn {
-      flex: 1;
-      max-width: 140px;
-      background: none;
+    .dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 6px;
+      box-shadow: 0 10px 32px rgba(36, 40, 102, 0.12);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .dock-btn {
       border: none;
+      background: transparent;
+      border-radius: 22px;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       color: var(--muted);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .nav-btn.active { color: var(--accent); }
-    .nav-btn svg { width: 22px; height: 22px; stroke-width: 2; }
+    .dock-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .dock-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 2;
+    }
   </style>
 </head>
 <body>
+  <!-- SVG градиент для колец -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#5B5CE6" />
+        <stop offset="100%" stop-color="#8472FF" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <canvas id="fx-canvas"></canvas>
+  <div class="correct-toast" id="correct-toast">✨ Верно!</div>
+
   <div class="app">
 
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+    <!-- 01. ГЛАВНАЯ -->
     <section class="view active" id="view-home">
-      <div class="brand-bar">
-        <div class="brand-logo">Р</div>
-        <div>
-          <div class="brand-title">Решалка</div>
-          <div class="brand-sub">Мини-приложение • Русский язык</div>
-        </div>
+      <div class="top-header">
+        <div class="logo-text">Решалка<span class="logo-dot"></span></div>
+        <div class="subj-pill">Русский</div>
       </div>
 
       <div class="card">
-        <div class="goal-label">Цель недели</div>
-        <div class="goal-row">
-          <div class="goal-num"><b id="goal-done">0</b> <span id="goal-target">/ 50</span></div>
-          <div class="goal-pct" id="goal-pct">0%</div>
+        <div class="goal-flex">
+          <div>
+            <div class="goal-label">Цель недели</div>
+            <div class="goal-big"><b id="goal-pts">0</b> <span id="goal-max">/ 50</span></div>
+            <div class="goal-sub" id="goal-left">Осталось 50 баллов</div>
+            <div class="streak-chip" id="streak-chip">🔥 0 дн.</div>
+          </div>
+          <div class="mini-ring-wrap">
+            <svg viewBox="0 0 80 80">
+              <circle class="ring-track" cx="40" cy="40" r="32"></circle>
+              <circle class="ring-progress" id="home-ring" cx="40" cy="40" r="32"></circle>
+            </svg>
+            <div class="mini-ring-pct" id="home-ring-pct">0%</div>
+          </div>
         </div>
-        <div class="bar-track">
-          <div class="bar-fill" id="goal-bar"></div>
-        </div>
-        <div class="goal-foot" id="goal-left">Осталось 50 заданий</div>
+        <button class="btn-primary" id="btn-go-train">Начать тренировку</button>
       </div>
 
       <div class="section-title">Домашние задания</div>
       <div id="hw-list" style="display:flex; flex-direction:column; gap:12px;"></div>
-
-      <div class="card hw-item locked">
-        <div>
-          <div class="hw-top-title">Домашка №2</div>
-          <p class="hw-top-sub">Следующая тема • Скоро откроется</p>
-        </div>
-        <div class="hw-footer">
-          <span class="pill">🔒 В разработке</span>
-        </div>
-      </div>
     </section>
 
-    <!-- ВКЛАДКА 2: СТАТИСТИКА -->
-    <section class="view" id="view-stats">
-      <div class="brand-bar">
+    <!-- 02. ТРЕНИРОВКА -->
+    <section class="view" id="view-train">
+      <div class="top-header">
+        <div class="logo-text">Тренировка</div>
+        <div class="subj-pill">Русский</div>
+      </div>
+
+      <div class="card compact-goal">
         <div>
-          <div class="brand-title">Статистика</div>
-          <div class="brand-sub">Твой прогресс по русскому языку</div>
+          <div class="goal-label" style="margin-bottom:2px;">Цель недели</div>
+          <div class="goal-big" style="font-size:22px;"><b id="tr-goal-pts">0</b> <span id="tr-goal-max" style="font-size:15px;">/ 50</span></div>
+        </div>
+        <div class="mini-ring-wrap" style="width:54px; height:54px;">
+          <svg viewBox="0 0 80 80" style="width:54px; height:54px;">
+            <circle class="ring-track" cx="40" cy="40" r="32"></circle>
+            <circle class="ring-progress" id="tr-ring" cx="40" cy="40" r="32"></circle>
+          </svg>
+          <div class="mini-ring-pct" id="tr-ring-pct" style="font-size:11px;">0%</div>
         </div>
       </div>
 
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-val" id="st-total">0</div>
-          <div class="stat-lbl">Всего решено</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val" id="st-acc">0%</div>
-          <div class="stat-lbl">Общая точность</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val" id="st-streak">0 дн.</div>
-          <div class="stat-lbl">Стрик активности</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val" id="st-best">—</div>
-          <div class="stat-lbl">Лучшая ДЗ №1</div>
-        </div>
-      </div>
+      <div class="section-title">Выбери тему</div>
+      <div class="topic-list" id="topic-list"></div>
 
-      <div class="card">
-        <div class="hw-top-title" style="margin-bottom:6px;">Совет</div>
-        <p class="hw-top-sub">После каждой домашки нажимай «Отработать ошибки» — так ловушки из В15 запоминаются с первого раза.</p>
-      </div>
+      <button class="btn-primary" id="btn-start-train" style="margin-top:4px;">Начать</button>
     </section>
 
-    <!-- ВКЛАДКА 3: ПРОФИЛЬ -->
+    <!-- 03. ПРОФИЛЬ -->
     <section class="view" id="view-profile">
-      <div class="brand-bar">
+      <div class="top-header">
+        <div class="logo-text">Профиль</div>
+        <div class="subj-pill">В15</div>
+      </div>
+
+      <div class="card prof-head">
+        <div class="prof-ava" id="prof-ava">У</div>
         <div>
-          <div class="brand-title">Профиль</div>
-          <div class="brand-sub">Настройки тренажёра</div>
+          <div style="font-size:17px; font-weight:800;" id="prof-name">Ученик</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:2px;">Подготовка по русскому языку</div>
         </div>
       </div>
 
-      <div class="card profile-row">
-        <div class="avatar" id="prof-ava">У</div>
-        <div>
-          <div class="hw-top-title" id="prof-name" style="margin-bottom:2px;">Ученик</div>
-          <div class="hw-top-sub">Подготовка по русскому языку</div>
+      <div class="bento-2">
+        <div class="bento-mini">
+          <div class="bento-val accent" id="st-pts">0</div>
+          <div class="bento-lbl">Набрано баллов</div>
+        </div>
+        <div class="bento-mini">
+          <div class="bento-val" id="st-acc">0%</div>
+          <div class="bento-lbl">Общая точность</div>
+        </div>
+        <div class="bento-mini">
+          <div class="bento-val" id="st-solved">0</div>
+          <div class="bento-lbl">Завершено заданий</div>
+        </div>
+        <div class="bento-mini">
+          <div class="bento-val" id="st-best">—</div>
+          <div class="bento-lbl">Лучшая ДЗ №1</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="hw-top-title">Цель на неделю</div>
-        <p class="hw-top-sub">Сколько заданий хочешь решать за неделю?</p>
-        <div class="goal-chips" id="goal-chips">
-          <button class="goal-chip" data-goal="30">30</button>
-          <button class="goal-chip" data-goal="50">50</button>
-          <button class="goal-chip" data-goal="100">100</button>
+        <div style="font-size:15px; font-weight:800;">Цель на неделю (баллы)</div>
+        <div class="goal-pills" id="goal-pills">
+          <button class="g-pill" data-goal="30">30</button>
+          <button class="g-pill" data-goal="50">50</button>
+          <button class="g-pill" data-goal="100">100</button>
         </div>
       </div>
 
-      <button class="btn-outline" id="btn-reset" style="color: var(--err);">Сбросить весь прогресс</button>
+      <button class="btn-text" id="btn-reset" style="color:var(--err);">Сбросить весь прогресс</button>
     </section>
 
-    <!-- ЭКРАН 4: РЕШЕНИЕ ЗАДАНИЯ -->
+    <!-- 04. ЗАДАНИЕ И РАЗБОР -->
     <section class="view no-nav" id="view-quiz">
-      <div class="quiz-header">
-        <button class="back-link" id="btn-quiz-back">‹ <span id="quiz-title">Домашка №1</span></button>
-        <div class="quiz-step" id="quiz-step">1 / 10</div>
+      <div class="quiz-top">
+        <button class="back-btn" id="btn-quiz-back">‹ <span id="quiz-back-lbl">Домашка №1</span></button>
+        <div class="quiz-meta" id="quiz-meta">В15 • 1 из 25</div>
       </div>
 
-      <div class="bar-track" style="margin:0;">
-        <div class="bar-fill" id="quiz-bar"></div>
-      </div>
-
-      <div class="tag-mint" id="quiz-tag">Задание В15 • Сказуемое</div>
+      <div class="seg-bar" id="seg-bar"></div>
 
       <div class="card">
-        <p class="q-prompt" id="q-prompt"></p>
-        <div class="q-list" id="q-sentences"></div>
+        <p class="prompt-text" id="q-prompt"></p>
       </div>
 
-      <div class="card" id="input-card">
-        <label class="input-label" for="answer-input">Запиши ответ</label>
-        <input class="answer-input" id="answer-input" type="text" placeholder="Например: шумишь" autocomplete="off" />
+      <div class="sentences-wrap" id="q-sentences"></div>
+
+      <div class="input-group" id="input-group">
+        <label class="input-lbl" for="ans-input">Введите ответ</label>
+        <input class="ans-input" id="ans-input" type="text" placeholder="Запишите сказуемое..." autocomplete="off" />
       </div>
 
-      <div class="fb-card" id="fb-card">
-        <div class="fb-head" id="fb-head"></div>
-        <div class="fb-answer" id="fb-answer"></div>
+      <div class="fb-box" id="fb-box">
+        <div class="fb-title" id="fb-title"></div>
         <div class="fb-explain" id="fb-explain"></div>
       </div>
 
       <button class="btn-primary" id="btn-check">Проверить</button>
-      <button class="btn-primary" id="btn-next" style="display:none;">Дальше →</button>
+      <button class="btn-primary" id="btn-next" style="display:none;">Дальше</button>
     </section>
 
-    <!-- ЭКРАН 5: РЕЗУЛЬТАТ -->
+    <!-- 05. РЕЗУЛЬТАТ -->
     <section class="view no-nav" id="view-result">
-      <div class="result-head">
-        <div class="result-head-title" id="res-head">Результат • Домашка №1</div>
-        <button class="close-btn" id="btn-res-close">✕</button>
+      <div class="res-top">
+        <div class="logo-text" style="font-size:21px;">Результат</div>
+        <button class="res-close" id="btn-res-close">✕</button>
       </div>
 
-      <div class="card ring-wrap">
-        <div class="ring-box">
-          <svg class="ring-svg" viewBox="0 0 160 160">
-            <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
-            <circle class="ring-fg" id="res-ring" cx="80" cy="80" r="70"></circle>
+      <div class="card big-ring-card">
+        <div class="big-ring-box">
+          <svg viewBox="0 0 180 180">
+            <circle class="big-ring-track" cx="90" cy="90" r="76"></circle>
+            <circle class="big-ring-fill" id="res-ring" cx="90" cy="90" r="76"></circle>
           </svg>
-          <div class="ring-text">
-            <div class="ring-pct" id="res-pct">0%</div>
-            <div class="ring-sub" id="res-count">0 из 10 верно</div>
+          <div class="big-ring-center">
+            <div class="big-pct" id="res-pct">0%</div>
+            <div class="big-sub" id="res-sub-cnt">0 из 25</div>
           </div>
         </div>
+        <div class="res-caption" id="res-caption"></div>
+      </div>
 
-        <div class="res-msg" id="res-msg"></div>
-
-        <div class="res-pills">
-          <span class="pill" id="res-time">Время: 00:00</span>
-          <span class="pill green" id="res-acc-pill">Точность: 0%</span>
+      <div class="bento-2">
+        <div class="bento-mini">
+          <div class="bento-val" id="res-time">00:00</div>
+          <div class="bento-lbl">Время</div>
+        </div>
+        <div class="bento-mini">
+          <div class="bento-val accent" id="res-added">+0</div>
+          <div class="bento-lbl">Баллов к цели</div>
         </div>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:auto;">
         <button class="btn-primary" id="btn-mistakes" style="display:none;">Отработать ошибки</button>
-        <button class="btn-outline" id="btn-retry">Решить ещё раз</button>
-        <button class="btn-outline" id="btn-to-home">К домашкам</button>
+        <button class="btn-ghost" id="btn-retry">Решить ещё раз</button>
+        <button class="btn-text" id="btn-res-home">На главную</button>
       </div>
     </section>
 
-    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
-    <nav class="bottom-nav" id="bottom-nav">
-      <button class="nav-btn active" data-tab="view-home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-        Главная
+  </div>
+
+  <!-- ПАРЯЩИЙ ДОК -->
+  <div class="dock-wrap" id="dock-wrap">
+    <nav class="dock">
+      <button class="dock-btn active" data-tab="view-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        Домашки
       </button>
-      <button class="nav-btn" data-tab="view-stats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/></svg>
-        Статистика
+      <button class="dock-btn" data-tab="view-train">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Тренировка
       </button>
-      <button class="nav-btn" data-tab="view-profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+      <button class="dock-btn" data-tab="view-profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
+        </svg>
         Профиль
       </button>
     </nav>
@@ -721,165 +954,423 @@
 
   <script>
     const tg = window.Telegram?.WebApp;
+
+    /* === БЕЗОПАСНЫЙ ОТСТУП ПОД ШАПКУ TELEGRAM НА IPHONE === */
+    function updateSafeArea() {
+      const root = document.documentElement;
+      const top1 = tg?.safeAreaInset?.top || 0;
+      const top2 = tg?.contentSafeAreaInset?.top || 0;
+      let totalTop = top1 + top2;
+      if (totalTop < 12) totalTop = 12;
+      root.style.setProperty("--safe-top", totalTop + "px");
+    }
+
     try {
       tg?.ready();
       tg?.expand();
-      tg?.setHeaderColor?.("#f6f6f3");
-      tg?.setBackgroundColor?.("#f6f6f3");
+      tg?.setHeaderColor?.("#f4f5fb");
+      tg?.setBackgroundColor?.("#f4f5fb");
+      updateSafeArea();
+      tg?.onEvent?.("safeAreaChanged", updateSafeArea);
+      tg?.onEvent?.("contentSafeAreaChanged", updateSafeArea);
+      tg?.onEvent?.("viewportChanged", updateSafeArea);
     } catch (e) {}
 
-    // === ДОМАШКИ (новые добавляй сюда) ===
+    /* === БАЗА ИЗ 25 ЗАДАНИЙ В15 === */
+    const TASKS = [
+      {
+        id: 1,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Долгим, наверное, окажется вечер.",
+          "Звени, серебряный колокольчик!",
+          "Зачем, ветер, шумишь?"
+        ],
+        targetIdx: 2,
+        answer: "шумишь",
+        explain: "1) «наверное» — вводное слово, «окажется долгим» — СИС (нераспр.). 2) «серебряный колокольчик» — обращение (нераспр.). 3) «зачем» — обстоятельство цели, предложение распространённое; сказуемое — «шумишь»."
+      },
+      {
+        id: 2,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Дождь перестал моросить к полудню.",
+          "Туристов попросили освободить зал.",
+          "Документы были подписаны директором."
+        ],
+        targetIdx: 1,
+        answer: "попросили",
+        explain: "1) «перестал моросить» — СГС. 2) «попросили» — ПГС (просят одни, освобождают туристы — «освободить» является дополнением). 3) «были подписаны» — СИС."
+      },
+      {
+        id: 3,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Ребята, вы будете рисовать?",
+          "Старый клён зашумел.",
+          "Утром, кажется, распогодится."
+        ],
+        targetIdx: 0,
+        answer: "будете рисовать",
+        explain: "1) «ребята» — обращение, «вы» — подлежащее, «будете рисовать» — ПГС в форме будущего времени (нераспр.). 2) «старый» — определение. 3) «утром» — обстоятельство."
+      },
+      {
+        id: 4,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Я готов помочь вам в любую минуту.",
+          "После уроков друзья пошли погулять в парк.",
+          "Погода в ноябре стала пасмурной."
+        ],
+        targetIdx: 1,
+        answer: "пошли",
+        explain: "1) «готов помочь» — СГС. 2) «пошли» — ПГС (при глаголе движения инфинитив «погулять» является обстоятельством цели). 3) «стала пасмурной» — СИС."
+      },
+      {
+        id: 5,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Брат будет готовиться к экзамену.",
+          "К зиме дни становятся короче.",
+          "Дедушка начал рассказывать интересную историю."
+        ],
+        targetIdx: 1,
+        answer: "становятся короче",
+        explain: "1) «будет готовиться» — ПГС. 2) «становятся короче» — СИС (глагол-связка + сравнительная степень прилагательного). 3) «начал рассказывать» — СГС."
+      },
+      {
+        id: 6,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Ах, время летит!",
+          "Снег и ветер утихли.",
+          "Попутчики, вероятно, скоро вернутся."
+        ],
+        targetIdx: 2,
+        answer: "вернутся",
+        explain: "1) «ах» — междометие (нераспр.). 2) «снег и ветер» — однородные подлежащие (нераспр.). 3) «скоро» — обстоятельство времени (распр.); сказуемое — «вернутся»."
+      },
+      {
+        id: 7,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Тренер посоветовал спортсмену сменить тактику.",
+          "Мама поехала навестить бабушку.",
+          "Я намерен закончить проект до пятницы."
+        ],
+        targetIdx: 2,
+        answer: "намерен закончить",
+        explain: "1) «посоветовал» — ПГС («сменить» — дополнение). 2) «поехала» — ПГС («навестить» — обстоятельство цели). 3) «намерен закончить» — СГС."
+      },
+      {
+        id: 8,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Наш класс будет участвовать в олимпиаде.",
+          "Артём решил поступить на исторический факультет.",
+          "Весь город был охвачен праздничной суетой."
+        ],
+        targetIdx: 0,
+        answer: "будет участвовать",
+        explain: "1) «будет участвовать» — ПГС (сложная форма будущего времени). 2) «решил поступить» — СГС. 3) «был охвачен» — СИС."
+      },
+      {
+        id: 9,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Даже тишина казалась тревожной.",
+          "Над лесом сгущались сумерки.",
+          "Пусть зазвучит любимая мелодия!"
+        ],
+        targetIdx: 0,
+        answer: "казалась тревожной",
+        explain: "1) «даже» — частица, «тишина» — подлежащее, «казалась тревожной» — СИС (нераспр.). 2) «над лесом» — обстоятельство. 3) «любимая» — определение."
+      },
+      {
+        id: 10,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "У мастера возникло желание переделать чертёж.",
+          "Утром снег стал мягким и рыхлым.",
+          "Волонтёры продолжили собирать вещи для приюта."
+        ],
+        targetIdx: 0,
+        answer: "возникло",
+        explain: "1) «возникло» — ПГС (инфинитив «переделать» относится к слову «желание» и является определением). 2) «стал мягким и рыхлым» — СИС. 3) «продолжили собирать» — СГС."
+      },
+      {
+        id: 11,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "По-видимому, встреча отменяется.",
+          "Где, ласточка, пропадаешь?",
+          "Неужели каникулы закончились?"
+        ],
+        targetIdx: 1,
+        answer: "пропадаешь",
+        explain: "1) «по-видимому» — вводное слово (нераспр.). 2) «где» — обстоятельство места, «ласточка» — обращение, сказуемое — «пропадаешь» (распр.). 3) «неужели» — частица (нераспр.)."
+      },
+      {
+        id: 12,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Командир приказал отряду отступить к реке.",
+          "Ученики должны выучить стихотворение наизусть.",
+          "Вода в озере оказалась удивительно тёплой."
+        ],
+        targetIdx: 0,
+        answer: "приказал",
+        explain: "1) «приказал» — ПГС (приказывает командир, а отступает отряд — «отступить» является дополнением). 2) «должны выучить» — СГС. 3) «оказалась тёплой» — СИС."
+      },
+      {
+        id: 13,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "После дождя воздух стал свежим.",
+          "Через час мы будем смотреть фильм.",
+          "Сестра мечтает освоить игру на гитаре."
+        ],
+        targetIdx: 0,
+        answer: "стал свежим",
+        explain: "1) «стал свежим» — СИС (глагол-связка + прилагательное). 2) «будем смотреть» — ПГС (будущее время). 3) «мечтает освоить» — СГС."
+      },
+      {
+        id: 14,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Вдалеке мерцали огоньки.",
+          "Только звёзды, казалось, мерцали.",
+          "Старик медленно кивнул."
+        ],
+        targetIdx: 1,
+        answer: "мерцали",
+        explain: "1) «вдалеке» — обстоятельство (распр.). 2) «только» — частица, «казалось» — вводное слово, основа «звёзды мерцали» (нераспр.). 3) «медленно» — обстоятельство (распр.)."
+      },
+      {
+        id: 15,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Мы зашли погреться в маленькую кофейню.",
+          "Спортсмен сумел побить прошлый рекорд.",
+          "Мост через реку был разрушен ураганом."
+        ],
+        targetIdx: 0,
+        answer: "зашли",
+        explain: "1) «зашли» — ПГС (при глаголе движения инфинитив «погреться» выступает обстоятельством цели). 2) «сумел побить» — СГС. 3) «был разрушен» — СИС."
+      },
+      {
+        id: 16,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Врач велел пациенту соблюдать покой.",
+          "Отец уехал работать в соседний город.",
+          "Девочка стеснялась выступать перед залом."
+        ],
+        targetIdx: 2,
+        answer: "стеснялась выступать",
+        explain: "1) «велел» — ПГС («соблюдать» — дополнение). 2) «уехал» — ПГС («работать» — обст. цели). 3) «стеснялась выступать» — СГС (оба действия выполняет один субъект)."
+      },
+      {
+        id: 17,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Счастливым, безусловно, будет год.",
+          "Ребята шумно обсуждали новость.",
+          "Приближается холодная осень."
+        ],
+        targetIdx: 0,
+        answer: "будет счастливым",
+        altAnswers: ["счастливым будет"],
+        explain: "1) «безусловно» — вводное слово, подлежащее «год», СИС «будет счастливым» (нераспр.). 2) «шумно», «новость» — второстепенные члены. 3) «холодная» — определение."
+      },
+      {
+        id: 18,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Весь вечер гости будут обсуждать поездку.",
+          "Учитель попросил ребят открыть тетради.",
+          "Калитка в старый сад оказалась заперта."
+        ],
+        targetIdx: 2,
+        answer: "оказалась заперта",
+        explain: "1) «будут обсуждать» — ПГС. 2) «попросил» — ПГС («открыть» — дополнение). 3) «оказалась заперта» — СИС (связка + краткое причастие)."
+      },
+      {
+        id: 19,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Лишь дождь стучит.",
+          "Куда, облака, плывёте?",
+          "К счастью, экзамен пройден."
+        ],
+        targetIdx: 1,
+        answer: "плывёте",
+        explain: "1) «лишь» — частица (нераспр.). 2) «куда» — обстоятельство места, «облака» — обращение, сказуемое — «плывёте» (распр.). 3) «к счастью» — вводное, «пройден» — СИС (нераспр.)."
+      },
+      {
+        id: 20,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "У ребят появилась возможность посетить музей.",
+          "Я обязан сдать отчёт к вечеру.",
+          "Берег реки стал пустынным."
+        ],
+        targetIdx: 0,
+        answer: "появилась",
+        explain: "1) «появилась» — ПГС (инфинитив «посетить» зависит от существительного «возможность» и является определением). 2) «обязан сдать» — СГС. 3) «стал пустынным» — СИС."
+      },
+      {
+        id: 21,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Мы с братом будем строить шалаш.",
+          "Туристы остановились передохнуть у родника.",
+          "Птицы перестали петь перед грозой."
+        ],
+        targetIdx: 2,
+        answer: "перестали петь",
+        explain: "1) «будем строить» — ПГС (будущее время). 2) «остановились» — ПГС («передохнуть» — обстоятельство цели). 3) «перестали петь» — СГС (фазисный глагол + инфинитив)."
+      },
+      {
+        id: 22,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Эта книга считается редкой.",
+          "Участники готовы начать дискуссию.",
+          "В старом парке был пруд."
+        ],
+        targetIdx: 2,
+        answer: "был",
+        explain: "1) «считается редкой» — СИС. 2) «готовы начать» — СГС. 3) «был» — ПГС (глагол «быть» употреблён в самостоятельном значении «имелся, находился»)."
+      },
+      {
+        id: 23,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Мои дорогие друзья, вы опоздали!",
+          "Быстро темнеет в декабре.",
+          "Свежий ветер подул."
+        ],
+        targetIdx: 0,
+        answer: "опоздали",
+        explain: "1) «мои дорогие друзья» — распространённое обращение (не член предложения!), основа «вы опоздали» (нераспр.). 2) «быстро», «в декабре» — обстоятельства. 3) «свежий» — определение."
+      },
+      {
+        id: 24,
+        topic: "Виды сказуемых",
+        prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
+        sentences: [
+          "Мальчик пытался починить велосипед.",
+          "Улица оставалась пустынной до рассвета.",
+          "Режиссёр посоветовал актёру сменить интонацию."
+        ],
+        targetIdx: 1,
+        answer: "оставалась пустынной",
+        explain: "1) «пытался починить» — СГС. 2) «оставалась пустынной» — СИС (полузнаменательная связка + прилагательное). 3) «посоветовал» — ПГС («сменить» — дополнение)."
+      },
+      {
+        id: 25,
+        topic: "Распространённость",
+        prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+        sentences: [
+          "Ой, мороз крепчает!",
+          "Мы с другом, вероятно, опоздаем.",
+          "Когда, братец, вернёшься?"
+        ],
+        targetIdx: 2,
+        answer: "вернёшься",
+        explain: "1) «ой» — междометие (нераспр.). 2) «мы с другом» — составное подлежащее, «вероятно» — вводное (нераспр.). 3) «когда» — обстоятельство времени, «братец» — обращение, сказуемое — «вернёшься»."
+      }
+    ];
+
+    const TASKS_BY_ID = Object.fromEntries(TASKS.map(t => [t.id, t]));
+
     const HOMEWORKS = [
       {
         id: "hw1",
         title: "Домашка №1",
         subtitle: "Задание В15 • Сказуемое и распространённость",
-        tag: "Задание В15 • Сказуемое",
-        tasks: [
-          {
-            id: 1,
-            prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
-            sentences: [
-              "Долгим, наверное, окажется вечер.",
-              "Звени, серебряный колокольчик!",
-              "Зачем, ветер, шумишь?"
-            ],
-            answer: "шумишь",
-            explain: "1) «наверное» — вводное слово, «окажется долгим» — СИС (нераспр.). 2) «серебряный колокольчик» — обращение (нераспр.). 3) «зачем» — обстоятельство цели, предложение распространённое; сказуемое — «шумишь»."
-          },
-          {
-            id: 2,
-            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "Дождь перестал моросить к полудню.",
-              "Туристов попросили освободить зал.",
-              "Документы были подписаны директором."
-            ],
-            answer: "попросили",
-            explain: "1) «перестал моросить» — СГС. 2) «попросили» — ПГС (просят одни, освобождают туристы — «освободить» является дополнением). 3) «были подписаны» — СИС."
-          },
-          {
-            id: 3,
-            prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
-            sentences: [
-              "Ребята, вы будете рисовать?",
-              "Старый клён зашумел.",
-              "Утром, кажется, распогодится."
-            ],
-            answer: "будете рисовать",
-            explain: "1) «ребята» — обращение, «вы» — подлежащее, «будете рисовать» — ПГС в форме будущего времени (нераспр.). 2) «старый» — определение. 3) «утром» — обстоятельство."
-          },
-          {
-            id: 4,
-            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "Я готов помочь вам в любую минуту.",
-              "После уроков друзья пошли погулять в парк.",
-              "Погода в ноябре стала пасмурной."
-            ],
-            answer: "пошли",
-            explain: "1) «готов помочь» — СГС. 2) «пошли» — ПГС (при глаголе движения инфинитив «погулять» — обстоятельство цели). 3) «стала пасмурной» — СИС."
-          },
-          {
-            id: 5,
-            prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "Брат будет готовиться к экзамену.",
-              "К зиме дни становятся короче.",
-              "Дедушка начал рассказывать интересную историю."
-            ],
-            answer: "становятся короче",
-            explain: "1) «будет готовиться» — ПГС. 2) «становятся короче» — СИС (глагол-связка + сравнительная степень прилагательного). 3) «начал рассказывать» — СГС."
-          },
-          {
-            id: 6,
-            prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
-            sentences: [
-              "Ах, время летит!",
-              "Снег и ветер утихли.",
-              "Попутчики, вероятно, скоро вернутся."
-            ],
-            answer: "вернутся",
-            explain: "1) «ах» — междометие (нераспр.). 2) «снег и ветер» — однородные подлежащие (нераспр.). 3) «скоро» — обстоятельство времени (распр.); сказуемое — «вернутся»."
-          },
-          {
-            id: 7,
-            prompt: "Определите, в каком из трёх предложений есть составное глагольное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "Тренер посоветовал спортсмену сменить тактику.",
-              "Мама поехала навестить бабушку.",
-              "Я намерен закончить проект до пятницы."
-            ],
-            answer: "намерен закончить",
-            explain: "1) «посоветовал» — ПГС («сменить» — дополнение). 2) «поехала» — ПГС («навестить» — обстоятельство цели). 3) «намерен закончить» — СГС."
-          },
-          {
-            id: 8,
-            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "Наш класс будет участвовать в олимпиаде.",
-              "Артём решил поступить на исторический факультет.",
-              "Весь город был охвачен праздничной суетой."
-            ],
-            answer: "будет участвовать",
-            explain: "1) «будет участвовать» — ПГС (сложное будущее время). 2) «решил поступить» — СГС. 3) «был охвачен» — СИС."
-          },
-          {
-            id: 9,
-            prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
-            sentences: [
-              "Даже тишина казалась тревожной.",
-              "Над лесом сгущались сумерки.",
-              "Пусть зазвучит любимая мелодия!"
-            ],
-            answer: "казалась тревожной",
-            explain: "1) «даже» — частица, «тишина» — подлежащее, «казалась тревожной» — СИС (нераспр.). 2) «над лесом» — обстоятельство. 3) «любимая» — определение."
-          },
-          {
-            id: 10,
-            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
-            sentences: [
-              "У мастера возникло желание переделать чертёж.",
-              "Утром снег стал мягким и рыхлым.",
-              "Волонтёры продолжили собирать вещи для приюта."
-            ],
-            answer: "возникло",
-            explain: "1) «возникло» — ПГС (инфинитив «переделать» относится к слову «желание» и является определением). 2) «стал мягким и рыхлым» — СИС. 3) «продолжили собирать» — СГС."
-          }
-        ]
+        taskIds: TASKS.map(t => t.id)
       }
     ];
 
-    const STORE_KEY = "reshalka_v2_state";
-    const defaultState = {
+    const TOPICS = [
+      { id: "all", name: "Все темы (микс)", desc: "10 случайных заданий В15", count: 10 },
+      { id: "Виды сказуемых", name: "Виды сказуемых", desc: "ПГС, СГС, СИС и ловушки", count: TASKS.filter(t => t.topic === "Виды сказуемых").length },
+      { id: "Распространённость", name: "Распространённость", desc: "Вводные, обращения и частицы", count: TASKS.filter(t => t.topic === "Распространённость").length }
+    ];
+
+    /* === ХРАНИЛИЩЕ СОСТОЯНИЯ === */
+    const STORE_KEY = "reshalka_v3_state";
+    const DEFAULT_STATE = {
       weeklyGoal: 50,
+      weeklyPoints: 0,
       solvedTotal: 0,
       correctTotal: 0,
       streak: 0,
       lastDay: null,
-      bestScores: {}
+      bestScores: {},
+      hwSessions: {},       // сохранённый прогресс незавершённой домашки
+      lastOpenSession: null // автовозврат при повторном открытии приложения
     };
 
     let state = loadState();
-    let activeHw = null;
-    let queue = [];
-    let idx = 0;
-    let sessionCorrect = 0;
-    let wrongTasks = [];
-    let mistakeMode = false;
-    let answered = false;
-    let startTime = 0;
+    let selectedTopic = "all";
+    let session = null;     // активная сессия прямо сейчас
+    let tickStart = 0;
+    let lastWrongIds = [];
+    let lastFinishedMeta = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return { ...defaultState, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            bestScores: parsed.bestScores || {},
+            hwSessions: parsed.hwSessions || {}
+          };
+        }
       } catch (e) {}
-      return { ...defaultState };
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
     function saveState() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
     }
 
     function touchStreak() {
@@ -898,10 +1389,14 @@
       return String(s).trim().toLowerCase().replace(/ё/g, "е").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
     }
 
-    function isRight(userVal, rightVal) {
-      const a = normalize(userVal);
-      const b = normalize(rightVal);
-      return a === b || a.replace(/\s+/g, "") === b.replace(/\s+/g, "");
+    function checkMatch(userVal, task) {
+      const u = normalize(userVal);
+      const uTight = u.replace(/\s+/g, "");
+      const variants = [task.answer, ...(task.altAnswers || [])];
+      return variants.some(v => {
+        const n = normalize(v);
+        return u === n || uTight === n.replace(/\s+/g, "");
+      });
     }
 
     function formatTime(sec) {
@@ -910,60 +1405,206 @@
       return `${m}:${s}`;
     }
 
-    function showView(id, showNav = true) {
+    /* === ЭФФЕКТ ИСКР И ВСПЛЫВАЮЩЕЕ «ВЕРНО!» === */
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let fxRunning = false;
+    let toastTimer = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * window.devicePixelRatio;
+      canvas.height = window.innerHeight * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function launchSparks() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.42;
+      const colors = ["#5B5CE6", "#8472FF", "#10B981", "#34D399", "#F59E0B", "#F472B6"];
+
+      for (let i = 0; i < 46; i++) {
+        const angle = (Math.PI * 2 * i) / 46 + (Math.random() - 0.5) * 0.4;
+        const speed = 3.2 + Math.random() * 6.5;
+        particles.push({
+          x: cx + (Math.random() - 0.5) * 24,
+          y: cy + (Math.random() - 0.5) * 24,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 3 + Math.random() * 4.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.018 + Math.random() * 0.015,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          star: Math.random() > 0.45
+        });
+      }
+
+      if (!fxRunning) {
+        fxRunning = true;
+        requestAnimationFrame(stepSparks);
+      }
+    }
+
+    function stepSparks() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.alpha > 0.02);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.18;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+        p.alpha -= p.decay;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+
+        if (p.star) {
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const a = (k * Math.PI) / 2;
+            ctx.lineTo(Math.cos(a) * p.size * 1.4, Math.sin(a) * p.size * 1.4);
+            ctx.lineTo(Math.cos(a + Math.PI / 4) * p.size * 0.45, Math.sin(a + Math.PI / 4) * p.size * 0.45);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        requestAnimationFrame(stepSparks);
+      } else {
+        fxRunning = false;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function showCorrectToast() {
+      const el = document.getElementById("correct-toast");
+      el.classList.remove("show");
+      void el.offsetWidth;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1150);
+    }
+
+    /* === НАВИГАЦИЯ === */
+    function showView(id, withDock = true) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(id).classList.add("active");
-      document.getElementById("bottom-nav").classList.toggle("hidden", !showNav);
-
-      document.querySelectorAll(".nav-btn").forEach(b => {
+      document.getElementById("dock-wrap").classList.toggle("hidden", !withDock);
+      document.querySelectorAll(".dock-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === id);
       });
       window.scrollTo(0, 0);
     }
 
-    function renderHome() {
-      const done = state.solvedTotal;
-      const target = state.weeklyGoal;
-      const pct = Math.min(100, Math.round((done / target) * 100));
-      const left = Math.max(0, target - done);
+    function setMiniRing(circleId, pctId, pct) {
+      const c = document.getElementById(circleId);
+      const circ = 2 * Math.PI * 32;
+      c.style.strokeDasharray = circ;
+      c.style.strokeDashoffset = circ * (1 - pct / 100);
+      document.getElementById(pctId).textContent = `${pct}%`;
+    }
 
-      document.getElementById("goal-done").textContent = done;
-      document.getElementById("goal-target").textContent = `/ ${target}`;
-      document.getElementById("goal-pct").textContent = `${pct}%`;
-      document.getElementById("goal-bar").style.width = `${pct}%`;
+    /* === РЕНДЕР ГЛАВНОЙ, ТРЕНИРОВКИ, ПРОФИЛЯ === */
+    function renderHome() {
+      const pts = state.weeklyPoints;
+      const goal = state.weeklyGoal;
+      const pct = Math.min(100, Math.round((pts / goal) * 100));
+      const left = Math.max(0, goal - pts);
+
+      document.getElementById("goal-pts").textContent = pts;
+      document.getElementById("goal-max").textContent = `/ ${goal}`;
       document.getElementById("goal-left").textContent =
-        left === 0 ? "Цель недели выполнена!" : `Осталось ${left} заданий`;
+        left === 0 ? "Цель недели выполнена!" : `Осталось ${left} баллов`;
+      document.getElementById("streak-chip").textContent = `🔥 ${state.streak} дн.`;
+      setMiniRing("home-ring", "home-ring-pct", pct);
 
       const list = document.getElementById("hw-list");
       list.innerHTML = "";
+
       HOMEWORKS.forEach(hw => {
+        const savedHw = state.hwSessions[hw.id];
         const best = state.bestScores[hw.id];
+        const total = hw.taskIds.length;
+
+        let doneNow = 0;
+        let badgeText = `В15 • ${total} зад.`;
+        let badgeLive = false;
+        let noteText = "Задания вперемешку • баллы зачислятся после завершения";
+        let btnText = "Начать";
+
+        if (savedHw && savedHw.taskIds?.length) {
+          doneNow = savedHw.results.length;
+          badgeText = `На задании ${Math.min(savedHw.idx + 1, savedHw.taskIds.length)} / ${savedHw.taskIds.length}`;
+          badgeLive = true;
+          noteText = `Пройдено ${doneNow} из ${savedHw.taskIds.length} • баллы начислятся в конце`;
+          btnText = "Продолжить";
+        } else if (best) {
+          doneNow = best.correct;
+          badgeText = `Лучший: ${best.correct}/${best.total}`;
+          noteText = "Пройдено • при новом запуске задания перемешаются";
+          btnText = "Решить ещё раз";
+        }
+
+        const fillPct = Math.round((doneNow / total) * 100);
+
         const card = document.createElement("div");
-        card.className = "card hw-item";
+        card.className = "card";
         card.innerHTML = `
-          <div>
-            <div class="hw-top-title">${hw.title}</div>
-            <p class="hw-top-sub">${hw.subtitle}</p>
+          <div class="hw-head">
+            <h3 class="hw-title">${hw.title}</h3>
+            <span class="hw-badge ${badgeLive ? "live" : ""}">${badgeText}</span>
           </div>
-          <div class="hw-footer">
-            <span class="pill ${best !== undefined ? "green" : ""}">
-              ${best !== undefined ? `Лучший: ${best}/${hw.tasks.length}` : `${hw.tasks.length} заданий`}
-            </span>
-            <button class="btn-sm">Решать →</button>
-          </div>
+          <p class="hw-sub">${hw.subtitle}</p>
+          <div class="hw-bar-track"><div class="hw-bar-fill" style="width:${fillPct}%"></div></div>
+          <div class="hw-note">${noteText}</div>
+          <button class="btn-primary">${btnText}</button>
         `;
-        card.querySelector(".btn-sm").onclick = () => startQuiz(hw, false);
+        card.querySelector(".btn-primary").onclick = () => openHomework(hw.id);
         list.appendChild(card);
       });
     }
 
-    function renderStats() {
-      const acc = state.solvedTotal ? Math.round((state.correctTotal / state.solvedTotal) * 100) : 0;
-      document.getElementById("st-total").textContent = state.solvedTotal;
-      document.getElementById("st-acc").textContent = `${acc}%`;
-      document.getElementById("st-streak").textContent = `${state.streak} дн.`;
-      const best1 = state.bestScores["hw1"];
-      document.getElementById("st-best").textContent = best1 !== undefined ? `${best1}/10` : "—";
+    function renderTrain() {
+      const pct = Math.min(100, Math.round((state.weeklyPoints / state.weeklyGoal) * 100));
+      document.getElementById("tr-goal-pts").textContent = state.weeklyPoints;
+      document.getElementById("tr-goal-max").textContent = `/ ${state.weeklyGoal}`;
+      setMiniRing("tr-ring", "tr-ring-pct", pct);
+
+      const list = document.getElementById("topic-list");
+      list.innerHTML = "";
+      TOPICS.forEach(t => {
+        const active = selectedTopic === t.id;
+        const btn = document.createElement("button");
+        btn.className = "topic-item" + (active ? " active" : "");
+        btn.innerHTML = `
+          <div>
+            <div class="topic-name">${t.name}</div>
+            <div class="topic-count">${t.desc} • ${t.count} зад.</div>
+          </div>
+          <div class="radio-dot">${active ? "✓" : ""}</div>
+        `;
+        btn.onclick = () => {
+          selectedTopic = t.id;
+          renderTrain();
+        };
+        list.appendChild(btn);
+      });
     }
 
     function renderProfile() {
@@ -972,159 +1613,342 @@
       document.getElementById("prof-name").textContent = name;
       document.getElementById("prof-ava").textContent = name.charAt(0).toUpperCase();
 
-      document.querySelectorAll(".goal-chip").forEach(chip => {
-        chip.classList.toggle("active", Number(chip.dataset.goal) === state.weeklyGoal);
+      const acc = state.solvedTotal ? Math.round((state.correctTotal / state.solvedTotal) * 100) : 0;
+      document.getElementById("st-pts").textContent = state.weeklyPoints;
+      document.getElementById("st-acc").textContent = `${acc}%`;
+      document.getElementById("st-solved").textContent = state.solvedTotal;
+
+      const best1 = state.bestScores.hw1;
+      document.getElementById("st-best").textContent = best1 ? `${best1.correct}/${best1.total}` : "—";
+
+      document.querySelectorAll(".g-pill").forEach(p => {
+        p.classList.toggle("active", Number(p.dataset.goal) === state.weeklyGoal);
       });
     }
 
-    function startQuiz(hw, onlyMistakes) {
-      activeHw = hw;
-      mistakeMode = onlyMistakes;
-      queue = onlyMistakes ? [...wrongTasks] : [...hw.tasks];
-      idx = 0;
-      sessionCorrect = 0;
-      wrongTasks = [];
-      startTime = Date.now();
-      showView("view-quiz", false);
-      renderTask();
+    /* === ЛОГИКА СЕССИЙ И АВТОСОХРАНЕНИЯ === */
+    function persistSession() {
+      if (!session) return;
+      if (tickStart > 0) {
+        session.elapsedSec += Math.max(0, Math.round((Date.now() - tickStart) / 1000));
+        tickStart = Date.now();
+      }
+      if (session.mode === "hw") {
+        state.hwSessions[session.hwId] = session;
+      }
+      state.lastOpenSession = session;
+      saveState();
     }
 
-    function renderTask() {
-      answered = false;
-      const task = queue[idx];
-      document.getElementById("quiz-title").textContent = mistakeMode ? "Ошибки" : activeHw.title;
-      document.getElementById("quiz-step").textContent = `${idx + 1} / ${queue.length}`;
-      document.getElementById("quiz-bar").style.width = `${(idx / queue.length) * 100}%`;
-      document.getElementById("quiz-tag").textContent = activeHw.tag;
+    function openHomework(hwId, forceRestart = false) {
+      const hw = HOMEWORKS.find(h => h.id === hwId);
+      if (!hw) return;
+
+      const existing = !forceRestart ? state.hwSessions[hwId] : null;
+      if (existing && existing.taskIds?.length && existing.idx < existing.taskIds.length) {
+        session = existing;
+      } else {
+        session = {
+          mode: "hw",
+          hwId: hw.id,
+          title: hw.title,
+          taskIds: shuffle(hw.taskIds),
+          idx: 0,
+          results: [],      // true / false по порядку пройденных
+          wrongIds: [],
+          elapsedSec: 0,
+          currentAnswer: null // если закрыл после проверки до нажатия "Дальше"
+        };
+      }
+
+      tickStart = Date.now();
+      persistSession();
+      showView("view-quiz", false);
+      renderQuestion();
+    }
+
+    function startTraining(topicId) {
+      const pool = topicId === "all"
+        ? shuffle(TASKS.map(t => t.id)).slice(0, 10)
+        : shuffle(TASKS.filter(t => t.topic === topicId).map(t => t.id));
+
+      session = {
+        mode: "train",
+        topicId,
+        title: "Тренировка",
+        taskIds: pool,
+        idx: 0,
+        results: [],
+        wrongIds: [],
+        elapsedSec: 0,
+        currentAnswer: null
+      };
+
+      tickStart = Date.now();
+      persistSession();
+      showView("view-quiz", false);
+      renderQuestion();
+    }
+
+    function startMistakes(ids) {
+      session = {
+        mode: "mistakes",
+        title: "Ошибки",
+        taskIds: shuffle(ids),
+        idx: 0,
+        results: [],
+        wrongIds: [],
+        elapsedSec: 0,
+        currentAnswer: null
+      };
+
+      tickStart = Date.now();
+      persistSession();
+      showView("view-quiz", false);
+      renderQuestion();
+    }
+
+    function renderSegBar() {
+      const bar = document.getElementById("seg-bar");
+      bar.innerHTML = "";
+      for (let i = 0; i < session.taskIds.length; i++) {
+        const d = document.createElement("div");
+        d.className = "seg-dash";
+        if (i < session.results.length) {
+          d.classList.add(session.results[i] ? "done-ok" : "done-err");
+        } else if (i === session.idx) {
+          d.classList.add("current");
+        }
+        bar.appendChild(d);
+      }
+    }
+
+    function renderQuestion() {
+      const taskId = session.taskIds[session.idx];
+      const task = TASKS_BY_ID[taskId];
+
+      document.getElementById("quiz-back-lbl").textContent = session.title;
+      document.getElementById("quiz-meta").textContent = `В15 • ${session.idx + 1} из ${session.taskIds.length}`;
+      renderSegBar();
+
       document.getElementById("q-prompt").textContent = task.prompt;
 
-      document.getElementById("q-sentences").innerHTML = task.sentences
-        .map((s, i) => `<div class="q-sent">${i + 1}. ${s}</div>`)
-        .join("");
+      const sentWrap = document.getElementById("q-sentences");
+      sentWrap.innerHTML = task.sentences.map((s, i) => `
+        <div class="sent-card" data-idx="${i}">
+          <div class="sent-num">${i + 1}</div>
+          <div class="sent-body">${s}</div>
+          <span class="sent-check">✓</span>
+        </div>
+      `).join("");
 
-      const inp = document.getElementById("answer-input");
+      const inp = document.getElementById("ans-input");
       inp.value = "";
       inp.disabled = false;
-      document.getElementById("input-card").style.display = "block";
 
-      const fb = document.getElementById("fb-card");
-      fb.className = "fb-card";
-
-      document.getElementById("btn-check").style.display = "block";
-      document.getElementById("btn-next").style.display = "none";
+      if (session.currentAnswer) {
+        // Восстановление экрана разбора, если вышли до нажатия «Дальше»
+        showFeedbackUI(task, session.currentAnswer.ok, session.currentAnswer.userVal, false);
+      } else {
+        document.getElementById("input-group").style.display = "flex";
+        document.getElementById("fb-box").className = "fb-box";
+        document.getElementById("btn-check").style.display = "block";
+        document.getElementById("btn-next").style.display = "none";
+      }
     }
 
-    function checkAnswer() {
-      if (answered) return;
-      const inp = document.getElementById("answer-input");
-      if (!inp.value.trim()) return;
-
-      answered = true;
-      const task = queue[idx];
-      const ok = isRight(inp.value, task.answer);
-
-      inp.disabled = true;
-      document.getElementById("input-card").style.display = "none";
+    function showFeedbackUI(task, ok, userVal, animate) {
+      document.getElementById("input-group").style.display = "none";
       document.getElementById("btn-check").style.display = "none";
 
-      state.solvedTotal++;
-      if (ok) {
-        sessionCorrect++;
-        state.correctTotal++;
-        haptic("success");
-      } else {
-        wrongTasks.push(task);
-        haptic("error");
-      }
-      touchStreak();
-      saveState();
+      const targetCard = document.querySelector(`.sent-card[data-idx="${task.targetIdx}"]`);
+      if (targetCard) targetCard.classList.add("highlight-ok");
 
-      const fb = document.getElementById("fb-card");
-      fb.className = "fb-card show " + (ok ? "ok" : "err");
-      document.getElementById("fb-head").textContent = ok ? "✓ Верно!" : "✕ Неверно";
-      document.getElementById("fb-answer").textContent = ok
-        ? `Ваш ответ: ${inp.value.trim()}`
-        : `Правильный ответ: ${task.answer}`;
+      const fb = document.getElementById("fb-box");
+      fb.className = "fb-box show " + (ok ? "ok" : "err");
+      document.getElementById("fb-title").textContent = ok
+        ? `✓ Верно — ${task.answer}`
+        : `✕ Неверно · Правильный ответ: ${task.answer}`;
       document.getElementById("fb-explain").textContent = task.explain;
 
       const nextBtn = document.getElementById("btn-next");
-      nextBtn.textContent = idx + 1 < queue.length ? "Дальше →" : "Показать результат";
+      nextBtn.textContent = session.idx + 1 < session.taskIds.length ? "Дальше" : "Завершить и получить баллы";
       nextBtn.style.display = "block";
+
+      if (animate) {
+        if (ok) {
+          haptic("success");
+          launchSparks();
+          showCorrectToast();
+        } else {
+          haptic("error");
+        }
+      }
     }
 
-    function nextTask() {
-      idx++;
-      if (idx < queue.length) renderTask();
-      else showResult();
+    function submitAnswer() {
+      if (!session || session.currentAnswer) return;
+      const inp = document.getElementById("ans-input");
+      const val = inp.value.trim();
+      if (!val) return;
+
+      inp.blur();
+      const task = TASKS_BY_ID[session.taskIds[session.idx]];
+      const ok = checkMatch(val, task);
+
+      // Записываем только в текущую сессию — общие баллы НЕ трогаем до конца!
+      session.results.push(ok);
+      if (!ok) session.wrongIds.push(task.id);
+      session.currentAnswer = { ok, userVal: val };
+
+      renderSegBar();
+      persistSession();
+      showFeedbackUI(task, ok, val, true);
     }
 
-    function showResult() {
-      const pct = Math.round((sessionCorrect / queue.length) * 100);
-      const elapsed = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+    function nextStep() {
+      if (!session) return;
+      session.currentAnswer = null;
+      session.idx++;
 
-      if (!mistakeMode) {
-        const prev = state.bestScores[activeHw.id] ?? -1;
-        if (sessionCorrect > prev) {
-          state.bestScores[activeHw.id] = sessionCorrect;
-          saveState();
+      if (session.idx < session.taskIds.length) {
+        persistSession();
+        renderQuestion();
+        window.scrollTo(0, 0);
+      } else {
+        finishSession();
+      }
+    }
+
+    function finishSession() {
+      if (tickStart > 0) {
+        session.elapsedSec += Math.max(0, Math.round((Date.now() - tickStart) / 1000));
+        tickStart = 0;
+      }
+
+      const total = session.taskIds.length;
+      const correct = session.results.filter(Boolean).length;
+      const pct = Math.round((correct / total) * 100);
+      const elapsed = Math.max(1, session.elapsedSec);
+
+      // === ЗАЧИСЛЯЕМ БАЛЛЫ ТОЛЬКО ПОСЛЕ ПОЛНОГО ПРОХОЖДЕНИЯ ===
+      let addedPoints = 0;
+      if (session.mode === "hw" || session.mode === "train") {
+        addedPoints = correct;
+        state.weeklyPoints += addedPoints;
+        state.solvedTotal += total;
+        state.correctTotal += correct;
+        touchStreak();
+
+        if (session.mode === "hw") {
+          const prev = state.bestScores[session.hwId];
+          if (!prev || correct > prev.correct) {
+            state.bestScores[session.hwId] = { correct, total };
+          }
+          delete state.hwSessions[session.hwId];
         }
       }
 
-      document.getElementById("res-head").textContent =
-        mistakeMode ? "Результат • Ошибки" : `Результат • ${activeHw.title}`;
+      lastWrongIds = [...session.wrongIds];
+      lastFinishedMeta = { mode: session.mode, hwId: session.hwId, topicId: session.topicId };
+
+      state.lastOpenSession = null;
+      session = null;
+      saveState();
+
+      // Показ экрана результата
       document.getElementById("res-pct").textContent = `${pct}%`;
-      document.getElementById("res-count").textContent = `${sessionCorrect} из ${queue.length} верно`;
-      document.getElementById("res-time").textContent = `Время: ${formatTime(elapsed)}`;
-      document.getElementById("res-acc-pill").textContent = `Точность: ${pct}%`;
-      document.getElementById("res-msg").textContent =
+      document.getElementById("res-sub-cnt").textContent = `${correct} из ${total}`;
+      document.getElementById("res-time").textContent = formatTime(elapsed);
+      document.getElementById("res-added").textContent = `+${addedPoints}`;
+
+      document.getElementById("res-caption").textContent =
         pct === 100
           ? `Идеально! Стрик: ${state.streak} дн.`
-          : pct >= 70
+          : pct >= 75
           ? `Отличный результат! Стрик: ${state.streak} дн.`
-          : `Есть над чем поработать — добей ошибки прямо сейчас.`;
+          : `Хорошая тренировка — добей ошибки, чтобы закрепить правила.`;
 
-      document.getElementById("btn-mistakes").style.display = wrongTasks.length > 0 ? "block" : "none";
+      document.getElementById("btn-mistakes").style.display = lastWrongIds.length > 0 ? "block" : "none";
 
       showView("view-result", false);
 
       const ring = document.getElementById("res-ring");
-      const circumference = 2 * Math.PI * 70;
-      ring.style.strokeDasharray = circumference;
-      ring.style.strokeDashoffset = circumference;
+      const circ = 2 * Math.PI * 76;
+      ring.style.strokeDasharray = circ;
+      ring.style.strokeDashoffset = circ;
       requestAnimationFrame(() => {
-        ring.style.strokeDashoffset = circumference * (1 - pct / 100);
+        ring.style.strokeDashoffset = circ * (1 - pct / 100);
       });
+
+      if (pct >= 70) launchSparks();
     }
 
-    // Навигация
-    document.querySelectorAll(".nav-btn").forEach(btn => {
+    function exitQuizToHome() {
+      if (session) {
+        if (tickStart > 0) {
+          session.elapsedSec += Math.max(0, Math.round((Date.now() - tickStart) / 1000));
+          tickStart = 0;
+        }
+        if (session.mode === "hw") {
+          state.hwSessions[session.hwId] = session;
+        }
+        // Пользователь сам вышел в меню — не автозакидываем обратно, но прогресс домашки сохранён
+        state.lastOpenSession = null;
+        session = null;
+        saveState();
+      }
+      renderHome();
+      showView("view-home", true);
+    }
+
+    /* === СОБЫТИЯ === */
+    document.querySelectorAll(".dock-btn").forEach(btn => {
       btn.onclick = () => {
         const tab = btn.dataset.tab;
         if (tab === "view-home") renderHome();
-        if (tab === "view-stats") renderStats();
+        if (tab === "view-train") renderTrain();
         if (tab === "view-profile") renderProfile();
         showView(tab, true);
       };
     });
 
-    document.getElementById("btn-quiz-back").onclick = () => { renderHome(); showView("view-home", true); };
-    document.getElementById("btn-check").onclick = checkAnswer;
-    document.getElementById("btn-next").onclick = nextTask;
-    document.getElementById("btn-res-close").onclick = () => { renderHome(); showView("view-home", true); };
-    document.getElementById("btn-to-home").onclick = () => { renderHome(); showView("view-home", true); };
-    document.getElementById("btn-retry").onclick = () => startQuiz(activeHw, false);
-    document.getElementById("btn-mistakes").onclick = () => startQuiz(activeHw, true);
+    document.getElementById("btn-go-train").onclick = () => {
+      renderTrain();
+      showView("view-train", true);
+    };
 
-    document.getElementById("answer-input").addEventListener("keydown", e => {
+    document.getElementById("btn-start-train").onclick = () => startTraining(selectedTopic);
+    document.getElementById("btn-quiz-back").onclick = exitQuizToHome;
+    document.getElementById("btn-check").onclick = submitAnswer;
+    document.getElementById("btn-next").onclick = nextStep;
+
+    document.getElementById("ans-input").addEventListener("keydown", e => {
       if (e.key === "Enter") {
-        if (!answered) checkAnswer();
-        else nextTask();
+        if (session && !session.currentAnswer) submitAnswer();
+        else nextStep();
       }
     });
 
-    document.querySelectorAll(".goal-chip").forEach(chip => {
-      chip.onclick = () => {
-        state.weeklyGoal = Number(chip.dataset.goal);
+    document.getElementById("btn-mistakes").onclick = () => {
+      if (lastWrongIds.length) startMistakes(lastWrongIds);
+    };
+
+    document.getElementById("btn-retry").onclick = () => {
+      if (!lastFinishedMeta) return;
+      if (lastFinishedMeta.mode === "hw") openHomework(lastFinishedMeta.hwId, true);
+      else if (lastFinishedMeta.mode === "train") startTraining(lastFinishedMeta.topicId || "all");
+      else if (lastWrongIds.length) startMistakes(lastWrongIds);
+      else { renderHome(); showView("view-home", true); }
+    };
+
+    const goHomeFromRes = () => { renderHome(); showView("view-home", true); };
+    document.getElementById("btn-res-close").onclick = goHomeFromRes;
+    document.getElementById("btn-res-home").onclick = goHomeFromRes;
+
+    document.querySelectorAll(".g-pill").forEach(p => {
+      p.onclick = () => {
+        state.weeklyGoal = Number(p.dataset.goal);
         saveState();
         renderProfile();
         renderHome();
@@ -1132,17 +1956,43 @@
     });
 
     document.getElementById("btn-reset").onclick = () => {
-      state = { ...defaultState };
+      if (!confirm("Точно сбросить все баллы и прогресс?")) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      session = null;
       saveState();
       renderHome();
-      renderStats();
+      renderTrain();
       renderProfile();
       showView("view-home", true);
     };
 
+    // Сохраняем таймер, если пользователь свернул или закрыл Telegram
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && session) {
+        persistSession();
+      } else if (document.visibilityState === "visible" && session) {
+        tickStart = Date.now();
+      }
+    });
+
+    /* === ЗАПУСК ПРИЛОЖЕНИЯ (с автовозвратом на текущее задание) === */
     renderHome();
-    renderStats();
+    renderTrain();
     renderProfile();
+
+    if (
+      state.lastOpenSession &&
+      Array.isArray(state.lastOpenSession.taskIds) &&
+      state.lastOpenSession.idx < state.lastOpenSession.taskIds.length &&
+      TASKS_BY_ID[state.lastOpenSession.taskIds[state.lastOpenSession.idx]]
+    ) {
+      session = state.lastOpenSession;
+      tickStart = Date.now();
+      showView("view-quiz", false);
+      renderQuestion();
+    } else {
+      showView("view-home", true);
+    }
   </script>
 </body>
 </html>

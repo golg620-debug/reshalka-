@@ -94,55 +94,23 @@
     .view.no-nav { padding-bottom: calc(28px + var(--safe-bottom)); }
 
     @keyframes viewBlurIn {
-      from {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateY(10px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; filter: blur(8px); transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
     }
 
     @keyframes flipNextBlur {
-      from {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateX(22px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateX(0) scale(1);
-      }
+      from { opacity: 0; filter: blur(8px); transform: translateX(22px) scale(0.985); }
+      to { opacity: 1; filter: blur(0px); transform: translateX(0) scale(1); }
     }
 
     @keyframes flipPrevBlur {
-      from {
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateX(-22px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateX(0) scale(1);
-      }
+      from { opacity: 0; filter: blur(8px); transform: translateX(-22px) scale(0.985); }
+      to { opacity: 1; filter: blur(0px); transform: translateX(0) scale(1); }
     }
 
     @keyframes softBlurSwap {
-      from {
-        opacity: 0;
-        filter: blur(6px);
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateY(0);
-      }
+      from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+      to { opacity: 1; filter: blur(0px); transform: translateY(0); }
     }
 
     .anim-flip-next { animation: flipNextBlur 0.34s var(--ease-out) both; }
@@ -191,190 +159,98 @@
       gap: 10px;
       padding: 2px 2px 0;
     }
-    .greet-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .greet-user { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .mini-ava {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--white);
-      color: var(--text-dark);
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--white); color: var(--text-dark);
+      font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .greet-txt {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--muted-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 14.5px; font-weight: 700; color: var(--muted-light);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .greet-txt b { color: var(--text-light); font-weight: 800; }
 
     .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      color: var(--text-light);
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--card-dark); border: 1px solid var(--border-dark);
+      color: var(--text-light); font-size: 12.5px; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
     }
     .streak-pill svg { width: 13px; height: 13px; color: var(--accent); }
 
     .top-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 2px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 2px;
     }
     .brand-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      color: var(--text-light);
-      margin: 0;
+      font-size: 24px; font-weight: 800; letter-spacing: -0.4px;
+      color: var(--text-light); margin: 0;
     }
     .subj-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      color: var(--muted-light);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; padding: 6px 13px;
+      border-radius: 999px; background: var(--card-dark);
+      border: 1px solid var(--border-dark); color: var(--muted-light);
+      font-size: 12px; font-weight: 700; white-space: nowrap;
     }
 
-    /* === КАРТОЧКИ (ТЁМНЫЕ + БЕЛЫЕ АКЦЕНТНЫЕ) === */
+    /* === КАРТОЧКИ === */
     .card-dark {
-      background: var(--card-dark);
-      color: var(--text-light);
-      border: 1px solid var(--border-dark);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: var(--shadow-dark);
+      background: var(--card-dark); color: var(--text-light);
+      border: 1px solid var(--border-dark); border-radius: 26px;
+      padding: 18px; box-shadow: var(--shadow-dark);
     }
 
     .card-white {
-      background: var(--white);
-      color: var(--text-dark);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: var(--shadow-hero);
+      background: var(--white); color: var(--text-dark);
+      border-radius: 26px; padding: 18px; box-shadow: var(--shadow-hero);
     }
 
     .section-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--muted-light);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.7px;
+      text-transform: uppercase; color: var(--muted-light);
       margin: 4px 4px -4px;
     }
 
-    /* === КОМПАКТНАЯ КАРТОЧКА «ЦЕЛЬ НЕДЕЛИ» === */
-    .goal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    /* === ЦЕЛЬ НЕДЕЛИ === */
+    .goal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .goal-lbl {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--muted-light);
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.7px;
+      text-transform: uppercase; color: var(--muted-light);
     }
-    .goal-pct {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent);
-    }
+    .goal-pct { font-size: 13px; font-weight: 800; color: var(--accent); }
     .goal-nums-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 6px;
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-top: 6px;
     }
     .goal-nums {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.9px;
-      line-height: 1.05;
-      color: var(--text-light);
+      font-size: 32px; font-weight: 800; letter-spacing: -0.9px;
+      line-height: 1.05; color: var(--text-light);
     }
-    .goal-nums span {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--muted-light);
-    }
-    .goal-unit {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted-light);
-    }
+    .goal-nums span { font-size: 18px; font-weight: 700; color: var(--muted-light); }
+    .goal-unit { font-size: 12.5px; font-weight: 700; color: var(--muted-light); }
     .goal-bar-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--card-dark-2);
-      overflow: hidden;
-      margin-top: 14px;
+      width: 100%; height: 7px; border-radius: 999px;
+      background: var(--card-dark-2); overflow: hidden; margin-top: 14px;
     }
     .goal-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.6s var(--ease-out);
+      height: 100%; width: 0%; border-radius: 999px;
+      background: var(--accent); transition: width 0.6s var(--ease-out);
     }
     .goal-meta {
-      margin-top: 12px;
-      padding-top: 11px;
-      border-top: 1px solid var(--border-dark);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted-light);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border-dark);
+      font-size: 12.5px; font-weight: 600; color: var(--muted-light);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
     }
     .goal-meta b { color: var(--text-light); font-weight: 800; }
 
-    /* === БЕЙДЖИ (ВСЕГДА ОДНА СТРОКА) === */
+    /* === БЕЙДЖИ === */
     .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1.1;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      white-space: nowrap; flex-shrink: 0; line-height: 1.1;
     }
     .pill-dark { background: var(--bg); color: var(--white); }
     .pill-slate { background: var(--card-dark-2); color: var(--text-light); }
@@ -391,17 +267,11 @@
     .bento-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     .stat-box {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark);
-      border-radius: 22px;
-      padding: 15px 12px;
-      text-align: center;
+      background: var(--card-dark); border: 1px solid var(--border-dark);
+      border-radius: 22px; padding: 15px 12px; text-align: center;
     }
     .stat-box.on-white {
-      background: var(--white-soft);
-      border: none;
-      border-radius: 18px;
-      padding: 12px 8px;
+      background: var(--white-soft); border: none; border-radius: 18px; padding: 12px 8px;
     }
     .stat-val { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.1; }
     .stat-val.accent { color: var(--accent); }
@@ -415,32 +285,18 @@
     .stat-box.on-white .stat-lbl { color: var(--muted-dark); }
 
     /* === ПРОБНИКИ И ДОМАШКИ === */
-    .item-kicker {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted-dark);
-      margin-bottom: 4px;
-    }
+    .item-kicker { font-size: 11.5px; font-weight: 700; color: var(--muted-dark); margin-bottom: 4px; }
     .card-dark .item-kicker { color: var(--muted-light); }
-
-    .item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .item-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin: 0; }
+    .item-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .item-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.3px; margin: 0; }
     .item-sub { font-size: 13px; font-weight: 600; color: var(--muted-dark); margin: 0 0 14px; line-height: 1.42; }
     .card-dark .item-sub { color: var(--muted-light); }
-
     .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .bar-track { flex: 1; height: 6px; border-radius: 999px; background: var(--card-dark-2); overflow: hidden; }
     .bar-track.on-white { background: var(--white-line); }
     .bar-fill {
       height: 100%; width: 0%; border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.5s var(--ease-out);
+      background: var(--accent); transition: width 0.5s var(--ease-out);
     }
     .bar-fill.dark { background: var(--bg); }
     .prog-txt { font-size: 12px; font-weight: 800; color: var(--muted-light); flex-shrink: 0; }
@@ -449,19 +305,11 @@
     .btn-row { display: flex; gap: 10px; }
     .btn-row > * { flex: 1; }
 
-    /* === ЗАКРУГЛЁННЫЕ КНОПКИ-ПИЛЮЛИ (999px) === */
+    /* === КНОПКИ-ПИЛЮЛИ === */
     .btn {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 999px;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      width: 100%; padding: 14px 18px; border: none; border-radius: 999px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.16s var(--ease-out), opacity 0.16s ease, background 0.16s ease;
     }
     .btn:active { transform: scale(0.97); }
@@ -469,44 +317,33 @@
 
     .btn-accent { background: var(--accent); color: var(--text-dark); }
     .btn-accent:active { background: var(--accent-press); }
-
     .btn-dark { background: var(--bg); color: var(--white); }
     .btn-white { background: var(--white); color: var(--text-dark); }
     .btn-soft-light { background: var(--white-soft); color: var(--text-dark); }
     .btn-ghost {
-      background: var(--card-dark);
-      border: 1px solid var(--border-dark-strong);
+      background: var(--card-dark); border: 1px solid var(--border-dark-strong);
       color: var(--text-light);
     }
     .btn-danger-ghost {
-      background: transparent;
-      border: 1px solid rgba(248, 113, 113, 0.25);
+      background: transparent; border: 1px solid rgba(248, 113, 113, 0.25);
       color: var(--err);
     }
 
     /* === ТРЕНИРОВКА === */
     .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .topic-card {
-      background: var(--card-dark);
-      border: 1.5px solid var(--border-dark);
-      border-radius: 24px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      color: var(--text-light);
+      background: var(--card-dark); border: 1.5px solid var(--border-dark);
+      border-radius: 24px; padding: 16px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 12px; color: var(--text-light);
       transition: transform 0.16s var(--ease-out), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .topic-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
     .topic-card:active { transform: scale(0.97); }
     .topic-card.active {
-      background: var(--white);
-      border-color: var(--white);
-      color: var(--text-dark);
+      background: var(--white); border-color: var(--white); color: var(--text-dark);
     }
     .topic-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .topic-card.wide .topic-top { width: auto; }
     .topic-icon {
       width: 38px; height: 38px; border-radius: 14px;
       background: var(--card-dark-2); color: var(--accent);
@@ -530,9 +367,8 @@
     .quiz-bar { display: flex; align-items: center; gap: 10px; }
     .circle-btn {
       width: 38px; height: 38px; border-radius: 50%;
-      border: 1px solid var(--border-dark);
-      background: var(--card-dark); color: var(--text-light);
-      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border-dark); background: var(--card-dark);
+      color: var(--text-light); display: flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; font-size: 14px; font-weight: 800;
       transition: transform 0.14s var(--ease-out), background 0.16s ease;
     }
@@ -545,37 +381,41 @@
     }
 
     .quiz-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+      display: flex; flex-direction: column; gap: 11px;
       will-change: transform, opacity, filter;
     }
-
     .prompt-text { font-size: 15.5px; font-weight: 800; line-height: 1.48; margin: 0; }
 
     .sent-list { display: flex; flex-direction: column; gap: 9px; }
     .sent-card {
-      background: var(--card-dark);
-      border: 1.5px solid var(--border-dark);
-      border-radius: 22px;
-      padding: 13px 15px;
+      width: 100%; text-align: left;
+      background: var(--card-dark); border: 1.5px solid var(--border-dark);
+      border-radius: 22px; padding: 13px 15px;
       display: flex; align-items: flex-start; gap: 12px;
       font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--text-light);
-      transition: background 0.28s var(--ease-out), border-color 0.28s ease, color 0.28s ease;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease-out), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .sent-card:active { transform: scale(0.98); }
+    .sent-card.selected {
+      background: var(--white); border-color: var(--white); color: var(--text-dark);
     }
     .sent-card.ok {
-      background: var(--white);
-      border-color: var(--ok);
-      color: var(--text-dark);
+      background: var(--white); border-color: var(--ok); color: var(--text-dark);
+    }
+    .sent-card.err-pick {
+      background: var(--err-soft); border-color: var(--err-border); color: var(--text-light);
     }
     .sent-bubble {
       width: 26px; height: 26px; border-radius: 50%;
       background: var(--card-dark-2); color: var(--muted-light);
       font-size: 12.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-      transition: background 0.28s ease, color 0.28s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
+    .sent-card.selected .sent-bubble { background: var(--bg); color: var(--white); }
     .sent-card.ok .sent-bubble { background: var(--ok-dark); color: var(--white); }
+    .sent-card.err-pick .sent-bubble { background: var(--err); color: var(--white); }
     .sent-body { flex: 1; }
     .sent-check {
       display: none; width: 24px; height: 24px; border-radius: 50%;
@@ -585,28 +425,19 @@
     .sent-card.ok .sent-check { display: flex; }
 
     .ans-input {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-dark-strong);
-      background: var(--card-dark);
-      color: var(--text-light);
-      font-size: 15.5px;
-      font-weight: 700;
-      outline: none;
+      width: 100%; padding: 15px 18px; border-radius: 999px;
+      border: 1.5px solid var(--border-dark-strong); background: var(--card-dark);
+      color: var(--text-light); font-size: 15.5px; font-weight: 700; outline: none;
       transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
     .ans-input::placeholder { color: var(--muted-light); font-weight: 600; }
     .ans-input:focus {
-      border-color: var(--accent);
-      background: var(--card-dark-2);
+      border-color: var(--accent); background: var(--card-dark-2);
       box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.16);
     }
 
     .fb-card {
-      display: none;
-      border-radius: 22px;
-      padding: 15px 16px;
+      display: none; border-radius: 22px; padding: 15px 16px;
       animation: softBlurSwap 0.34s var(--ease-out) both;
     }
     .fb-card.show { display: block; }
@@ -617,22 +448,18 @@
     /* === ЭКРАН ПРОБНИКА === */
     .exam-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .timer-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 999px;
-      background: var(--card-dark); border: 1px solid var(--border-dark);
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 999px; background: var(--card-dark); border: 1px solid var(--border-dark);
       color: var(--text-light); font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums;
     }
     .timer-pill svg { width: 14px; height: 14px; color: var(--accent); }
     .timer-pill.low { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
     .timer-pill.low svg { color: var(--err); }
-
     .map-pill-btn {
       border: none; padding: 8px 14px; border-radius: 999px;
       background: var(--white); color: var(--text-dark);
       font-size: 12.5px; font-weight: 800; cursor: pointer;
-      transition: transform 0.14s ease;
     }
-    .map-pill-btn:active { transform: scale(0.95); }
 
     .q-strip {
       display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px;
@@ -643,7 +470,6 @@
       border: 1px solid var(--border-dark); background: var(--card-dark); color: var(--muted-light);
       font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
       flex-shrink: 0; cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .q-chip.answered { background: var(--card-dark-2); color: var(--text-light); border-color: var(--border-dark-strong); }
     .q-chip.current { background: var(--accent); color: var(--text-dark); border-color: var(--accent); }
@@ -668,103 +494,82 @@
     .passage-body p:last-child { margin-bottom: 0; }
 
     .opt-card {
-      width: 100%; text-align: left;
-      background: var(--card-dark); border: 1.5px solid var(--border-dark);
-      border-radius: 22px; padding: 13px 15px;
+      width: 100%; text-align: left; background: var(--card-dark);
+      border: 1.5px solid var(--border-dark); border-radius: 22px; padding: 13px 15px;
       display: flex; align-items: flex-start; gap: 12px;
       font-size: 14.5px; font-weight: 600; line-height: 1.42; color: var(--text-light); cursor: pointer;
-      transition: transform 0.14s var(--ease-out), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
-    .opt-card:active { transform: scale(0.98); }
-    .opt-card.selected {
-      background: var(--white);
-      border-color: var(--white);
-      color: var(--text-dark);
-    }
+    .opt-card.selected { background: var(--white); border-color: var(--white); color: var(--text-dark); }
     .opt-num {
-      width: 26px; height: 26px; border-radius: 50%;
-      background: var(--card-dark-2); color: var(--muted-light);
-      font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--card-dark-2);
+      color: var(--muted-light); font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .opt-card.selected .opt-num { background: var(--bg); color: var(--white); }
 
     .match-legend {
       background: var(--card-dark); border: 1px solid var(--border-dark);
-      border-radius: 20px; padding: 13px 15px;
-      font-size: 13px; font-weight: 700; color: var(--muted-light);
-      display: flex; flex-direction: column; gap: 6px;
+      border-radius: 20px; padding: 13px 15px; font-size: 13px; font-weight: 700;
+      color: var(--muted-light); display: flex; flex-direction: column; gap: 6px;
     }
     .match-row {
       background: var(--card-dark); border: 1px solid var(--border-dark);
-      border-radius: 22px; padding: 14px 15px;
-      display: flex; flex-direction: column; gap: 10px; color: var(--text-light);
+      border-radius: 22px; padding: 14px 15px; display: flex; flex-direction: column;
+      gap: 10px; color: var(--text-light);
     }
     .match-row-head { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 700; line-height: 1.42; }
     .match-letter {
-      width: 26px; height: 26px; border-radius: 9px;
-      background: var(--accent-soft); color: var(--accent);
-      font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 9px; background: var(--accent-soft);
+      color: var(--accent); font-size: 12.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .match-btns { display: flex; gap: 8px; }
     .match-btn {
       flex: 1; padding: 9px 6px; border-radius: 999px;
-      border: 1px solid var(--border-dark-strong);
-      background: var(--card-dark-2); color: var(--text-light);
-      font-size: 13.5px; font-weight: 800; cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      border: 1px solid var(--border-dark-strong); background: var(--card-dark-2);
+      color: var(--text-light); font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
-    .match-btn:active { transform: scale(0.95); }
     .match-btn.active { background: var(--white); border-color: var(--white); color: var(--text-dark); }
 
     .context-quote {
       margin-top: 10px; padding: 12px 14px; border-radius: 16px;
-      background: var(--white-soft); font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text-dark);
+      background: var(--white-soft); font-size: 14px; font-weight: 600;
+      line-height: 1.5; color: var(--text-dark);
     }
     .input-hint { font-size: 12px; font-weight: 600; color: var(--muted-light); padding-left: 8px; }
 
-    /* === МОДАЛКИ (ПЛАВНЫЙ BLUR + ВЫЕЗД) === */
+    /* === МОДАЛКИ === */
     .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(6, 10, 20, 0.72);
+      position: fixed; inset: 0; background: rgba(6, 10, 20, 0.72);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      z-index: 200;
-      display: flex; align-items: flex-end; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.28s ease;
+      z-index: 200; display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
     }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-sheet {
       width: 100%; max-width: 540px; max-height: 86vh; overflow-y: auto;
       background: var(--bg); color: var(--text-light);
-      border-top: 1px solid var(--border-dark-strong);
-      border-radius: 28px 28px 0 0;
+      border-top: 1px solid var(--border-dark-strong); border-radius: 28px 28px 0 0;
       padding: 20px 16px calc(24px + var(--safe-bottom));
       display: flex; flex-direction: column; gap: 14px;
-      transform: translateY(36px);
-      filter: blur(4px);
+      transform: translateY(36px); filter: blur(4px);
       transition: transform 0.36s var(--ease-out), filter 0.3s ease;
     }
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0);
-      filter: blur(0);
-    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); filter: blur(0); }
 
     .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .map-cell {
       padding: 10px 4px; border-radius: 14px; border: 1px solid var(--border-dark);
       background: var(--card-dark); color: var(--muted-light);
       font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: center;
-      transition: transform 0.12s ease;
     }
-    .map-cell:active { transform: scale(0.94); }
     .map-cell.answered { background: var(--white); color: var(--text-dark); border-color: var(--white); }
     .map-cell.current { background: var(--accent); color: var(--text-dark); border-color: var(--accent); }
     .map-cell.p2 { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
     .map-cell.p1 { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
     .map-cell.p0 { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
 
-    /* === РЕЙТИНГ И АНАЛИЗ (БЕЗ СМАЙЛОВ И ЦВЕТНЫХ КРУЖКОВ) === */
+    /* === РЕЙТИНГ И АНАЛИЗ === */
     .seg-switch {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
       background: var(--card-dark); border: 1px solid var(--border-dark);
@@ -785,48 +590,37 @@
     .podium-wrap.count-1 { grid-template-columns: 1fr; max-width: 220px; margin: 2px auto 0; width: 100%; }
     .podium-wrap.count-2 { grid-template-columns: repeat(2, 1fr); }
     .podium-card {
-      border: 1.5px solid var(--border-dark);
-      background: var(--card-dark); color: var(--text-light);
-      border-radius: 24px; padding: 14px 8px 13px;
+      border: 1.5px solid var(--border-dark); background: var(--card-dark);
+      color: var(--text-light); border-radius: 24px; padding: 14px 8px 13px;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-      cursor: pointer; transition: transform 0.14s var(--ease-out);
+      cursor: pointer;
     }
-    .podium-card:active { transform: scale(0.96); }
     .podium-card.first {
-      background: var(--white); color: var(--text-dark);
-      border-color: var(--white); padding-top: 22px; padding-bottom: 16px;
-      box-shadow: var(--shadow-hero);
+      background: var(--white); color: var(--text-dark); border-color: var(--white);
+      padding-top: 22px; padding-bottom: 16px; box-shadow: var(--shadow-hero);
     }
     .podium-card.me:not(.first) { border-color: var(--accent); }
     .podium-rank {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: var(--card-dark-2); color: var(--text-light);
-      font-size: 13px; font-weight: 800;
+      width: 28px; height: 28px; border-radius: 50%; background: var(--card-dark-2);
+      color: var(--text-light); font-size: 13px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
     }
     .podium-card.first .podium-rank { background: var(--bg); color: var(--white); }
-    .podium-name {
-      font-size: 13px; font-weight: 800; width: 100%;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .podium-name { font-size: 13px; font-weight: 800; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .podium-score { font-size: 21px; font-weight: 800; line-height: 1; color: var(--accent); }
     .podium-card.first .podium-score { color: var(--text-dark); }
     .podium-sub { font-size: 11px; font-weight: 700; color: var(--muted-light); }
     .podium-card.first .podium-sub { color: var(--muted-dark); }
 
     .lb-row {
-      width: 100%; border: 1.5px solid var(--border-dark);
-      background: var(--card-dark); border-radius: 22px; padding: 13px 15px;
-      display: flex; align-items: center; gap: 12px;
+      width: 100%; border: 1.5px solid var(--border-dark); background: var(--card-dark);
+      border-radius: 22px; padding: 13px 15px; display: flex; align-items: center; gap: 12px;
       text-align: left; cursor: pointer; color: var(--text-light);
-      transition: transform 0.14s var(--ease-out), border-color 0.2s ease;
     }
-    .lb-row:active { transform: scale(0.98); }
     .lb-row.me { border-color: var(--accent); }
     .lb-rank {
-      width: 32px; height: 32px; border-radius: 12px;
-      background: var(--card-dark-2); color: var(--muted-light);
-      font-size: 13.5px; font-weight: 800;
+      width: 32px; height: 32px; border-radius: 12px; background: var(--card-dark-2);
+      color: var(--muted-light); font-size: 13.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .lb-info { flex: 1; min-width: 0; }
@@ -836,40 +630,25 @@
     .lb-score span { display: block; font-size: 11px; font-weight: 700; color: var(--muted-light); }
 
     .my-rank-banner {
-      width: 100%; border: none;
-      background: var(--accent); color: var(--text-dark);
-      border-radius: 999px; padding: 13px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 14px; font-weight: 800; cursor: pointer;
-      transition: transform 0.14s ease;
+      width: 100%; border: none; background: var(--accent); color: var(--text-dark);
+      border-radius: 999px; padding: 13px 18px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
-    .my-rank-banner:active { transform: scale(0.98); }
 
     .an-card {
-      width: 100%; border: 1px solid var(--border-dark);
-      background: var(--card-dark); border-radius: 22px; padding: 14px 16px;
-      text-align: left; cursor: pointer; color: var(--text-light);
-      display: flex; flex-direction: column; gap: 10px;
-      transition: transform 0.14s var(--ease-out);
+      width: 100%; border: 1px solid var(--border-dark); background: var(--card-dark);
+      border-radius: 22px; padding: 14px 16px; text-align: left; cursor: pointer;
+      color: var(--text-light); display: flex; flex-direction: column; gap: 10px;
     }
-    .an-card:active { transform: scale(0.98); }
     .an-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .an-left { display: flex; align-items: center; gap: 9px; }
-    .an-pos {
-      font-size: 12.5px; font-weight: 800; color: var(--muted-light); min-width: 22px;
-    }
+    .an-pos { font-size: 12.5px; font-weight: 800; color: var(--muted-light); min-width: 22px; }
     .an-code { font-size: 15.5px; font-weight: 800; color: var(--text-light); }
-    .stack-bar {
-      width: 100%; height: 6px; border-radius: 999px;
-      background: var(--card-dark-2); overflow: hidden; display: flex;
-    }
+    .stack-bar { width: 100%; height: 6px; border-radius: 999px; background: var(--card-dark-2); overflow: hidden; display: flex; }
     .sb-0 { background: #ef4444; height: 100%; }
     .sb-1 { background: #f59e0b; height: 100%; }
     .sb-2 { background: #34d399; height: 100%; }
-    .an-sub {
-      font-size: 12px; font-weight: 600; color: var(--muted-light);
-      display: flex; justify-content: space-between; gap: 8px;
-    }
+    .an-sub { font-size: 12px; font-weight: 600; color: var(--muted-light); display: flex; justify-content: space-between; gap: 8px; }
 
     .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .name-chip { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
@@ -882,17 +661,15 @@
     .filter-pills::-webkit-scrollbar { display: none; }
     .f-pill {
       border: 1px solid var(--border-dark); padding: 8px 14px; border-radius: 999px;
-      background: var(--card-dark); color: var(--muted-light);
-      font-size: 12.5px; font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      background: var(--card-dark); color: var(--muted-light); font-size: 12.5px;
+      font-weight: 800; cursor: pointer; flex-shrink: 0; white-space: nowrap;
     }
     .f-pill.active { background: var(--white); color: var(--text-dark); border-color: var(--white); }
 
     .rev-item {
       background: var(--card-dark); color: var(--text-light);
       border: 1px solid var(--border-dark); border-left-width: 4px;
-      border-radius: 20px; padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 6px;
+      border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
     }
     .rev-item.pts-2 { border-left-color: var(--ok); }
     .rev-item.pts-1 { border-left-color: var(--warn); }
@@ -905,9 +682,8 @@
     /* === ПРОФИЛЬ === */
     .prof-row { display: flex; align-items: center; gap: 14px; }
     .prof-ava {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--white); color: var(--text-dark);
-      font-size: 21px; font-weight: 800;
+      width: 52px; height: 52px; border-radius: 50%; background: var(--white);
+      color: var(--text-dark); font-size: 21px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .name-edit-row { display: flex; gap: 8px; margin-top: 14px; }
@@ -921,37 +697,26 @@
       border: none; border-radius: 999px; padding: 11px 16px;
       background: var(--white); color: var(--text-dark);
       font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
-      transition: transform 0.14s ease;
     }
-    .name-save-btn:active { transform: scale(0.95); }
-
-    .profile-mock-hero {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px;
-    }
+    .profile-mock-hero { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .mock-hist-row {
       width: 100%; border: none; background: var(--white-soft); border-radius: 18px;
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; text-align: left; cursor: pointer; color: var(--text-dark);
-      transition: transform 0.14s ease;
     }
-    .mock-hist-row:active { transform: scale(0.98); }
-
     .goal-pills { display: flex; gap: 8px; margin-top: 12px; }
     .g-pill {
       flex: 1; padding: 11px; border-radius: 999px;
       border: 1px solid var(--border-dark-strong); background: var(--card-dark-2);
       color: var(--text-light); font-size: 14px; font-weight: 800; cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     .g-pill.active { background: var(--white); border-color: var(--white); color: var(--text-dark); }
 
     /* === ЭКРАН РЕЗУЛЬТАТА === */
     .res-header { display: flex; align-items: center; justify-content: space-between; }
     .res-card {
-      background: var(--white); color: var(--text-dark);
-      border-radius: 28px; padding: 24px 18px 20px;
-      box-shadow: var(--shadow-hero);
+      background: var(--white); color: var(--text-dark); border-radius: 28px;
+      padding: 24px 18px 20px; box-shadow: var(--shadow-hero);
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
     }
     .res-headline { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; margin: 0; }
@@ -1042,7 +807,7 @@
     <section class="view" id="view-train">
       <div class="top-header">
         <h1 class="brand-title">Тренировка</h1>
-        <div class="subj-pill">Задание В15</div>
+        <div class="subj-pill">А1 • В15</div>
       </div>
       <div class="topic-grid" id="topic-grid"></div>
       <button class="btn btn-accent" id="btn-start-train" style="margin-top:4px;">Начать тренировку</button>
@@ -1093,7 +858,6 @@
         </div>
       </div>
 
-      <!-- БЕЛАЯ АКЦЕНТНАЯ КАРТОЧКА ПРОБНИКОВ -->
       <div class="card-white">
         <div class="profile-mock-hero">
           <div>
@@ -1138,17 +902,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
         <div class="bar-track" style="height:6px;"><div class="bar-fill" id="quiz-bar"></div></div>
-        <div class="step-pill" id="quiz-step">1 / 25</div>
+        <div class="step-pill" id="quiz-step">1 / 120</div>
       </div>
 
       <div class="quiz-stage" id="quiz-stage">
         <div class="card-white">
-          <span class="pill pill-dark" id="quiz-tag" style="margin-bottom:10px;">В15 • Сказуемое</span>
+          <span class="pill pill-dark" id="quiz-tag" style="margin-bottom:10px;">А1 • Орфография</span>
           <p class="prompt-text" id="q-prompt"></p>
         </div>
 
         <div class="sent-list" id="q-sentences"></div>
-        <input class="ans-input" id="ans-input" type="text" placeholder="Введите сказуемое..." autocomplete="off" />
+        <input class="ans-input" id="ans-input" type="text" placeholder="Введите ответ..." autocomplete="off" />
 
         <div class="fb-card" id="fb-card">
           <span class="pill" id="fb-pill"></span>
@@ -1162,7 +926,7 @@
       </div>
     </section>
 
-    <!-- 06. РЕЗУЛЬТАТ ДОМАШКИ -->
+    <!-- 06. РЕЗУЛЬТАТ ДОМАШКИ / А1 -->
     <section class="view no-nav" id="view-result">
       <div class="res-header">
         <div class="brand-title" style="font-size:20px;">Результат</div>
@@ -1178,7 +942,7 @@
           </svg>
           <div class="big-center">
             <div class="big-pct" id="res-pct">0%</div>
-            <div class="big-sub" id="res-sub-cnt">0 из 25</div>
+            <div class="big-sub" id="res-sub-cnt">0 из 120</div>
           </div>
         </div>
         <div class="res-note" id="res-note"></div>
@@ -1284,7 +1048,7 @@
 
   </div>
 
-  <!-- МОДАЛКА: КАРТА 40 ЗАДАНИЙ -->
+  <!-- МОДАЛКИ -->
   <div class="modal-backdrop" id="map-modal">
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -1297,7 +1061,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: КАРТА ОТВЕТОВ УЧЕНИКА -->
   <div class="modal-backdrop" id="student-modal">
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
@@ -1314,15 +1077,12 @@
         <div class="stat-box"><div class="stat-val err" id="sm-zero">0</div><div class="stat-lbl">Ошибки (0)</div></div>
       </div>
 
-      <div style="font-size:12px; font-weight:600; color:var(--muted-light);">
-        Нажми на любой номер ниже, чтобы посмотреть условие и разбор.
-      </div>
+      <div style="font-size:12px; font-weight:600; color:var(--muted-light);">Нажми на любой номер ниже, чтобы посмотреть условие и разбор.</div>
       <div class="map-grid" id="sm-grid"></div>
       <div class="card-white" id="sm-q-preview" style="display:none; padding:15px;"></div>
     </div>
   </div>
 
-  <!-- МОДАЛКА: ПОДРОБНЫЙ АНАЛИЗ ЗАДАНИЯ -->
   <div class="modal-backdrop" id="task-stat-modal">
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
@@ -1374,9 +1134,7 @@
   </div>
 
   <script>
-    /* === АДРЕС БАЗЫ FIREBASE REALTIME DATABASE === */
     const DB_URL = "https://reshalka-fc391-default-rtdb.firebaseio.com";
-
     const tg = window.Telegram?.WebApp;
 
     function applySafeArea() {
@@ -1401,7 +1159,7 @@
     } catch (e) {}
 
     /* =======================================================
-       1. БАЗА ДОМАШЕК (25 ЗАДАНИЙ В15 — ID НЕ МЕНЯЕМ!)
+       1. БАЗА ДОМАШЕК В15 (25 ЗАДАНИЙ — ID 1..25 НЕ МЕНЯЕМ!)
        ======================================================= */
     const TASKS = [
       { id: 1, topic: "Распространённость", prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.", sentences: ["Долгим, наверное, окажется вечер.", "Звени, серебряный колокольчик!", "Зачем, ветер, шумишь?"], targetIdx: 2, answer: "шумишь", explain: "1) «наверное» — вводное слово, «окажется долгим» — СИС (нераспр.). 2) «серебряный колокольчик» — обращение (нераспр.). 3) «зачем» — обстоятельство цели, предложение распространённое; сказуемое — «шумишь»." },
@@ -1431,13 +1189,209 @@
       { id: 25, topic: "Распространённость", prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.", sentences: ["Ой, мороз крепчает!", "Мы с другом, вероятно, опоздаем.", "Когда, братец, вернёшься?"], targetIdx: 2, answer: "вернёшься", explain: "1) «ой» — междометие (нераспр.). 2) «мы с другом» — составное подлежащее, «вероятно» — вводное (нераспр.). 3) «когда» — обстоятельство времени, «братец» — обращение, сказуемое — «вернёшься»." }
     ];
 
-    const TASKS_BY_ID = Object.fromEntries(TASKS.map(t => [t.id, t]));
+    /* =======================================================
+       1B. 120 ЗАДАНИЙ А1 (ПЕРЕРАБОТАННЫЕ И ПЕРЕМЕШАННЫЕ)
+       ======================================================= */
+    function seededRand(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const A1_BANK = [
+      // Чередования А/О в корне
+      { w: "заг..реть на солнце", l: "А", rule: "чередование -гар-/-гор-, без ударения пишется А (загАр — под ударением)" },
+      { w: "приг..реть ко дну", l: "О", rule: "чередование -гар-/-гор-, без ударения пишется О (нагАр — под ударением)" },
+      { w: "обг..релый пень", l: "Е", rule: "от глагола обгореть (-гар-/-гор-, безударная О переходит в Е)" },
+      { w: "выг..рки угля", l: "А", rule: "исключение из -гар-/-гор-: выгАрки" },
+      { w: "скл..ниться над ручьём", l: "О", rule: "чередование -клан-/-клон-, без ударения — О (поклон — под ударением)" },
+      { w: "пок..рность судьбе", l: "О", rule: "проверочное слово покОрен / корь" },
+      { w: "сосв..таться в гости", l: "А", rule: "проверочное слово свАт" },
+      { w: "распол..гаться на поляне", l: "А", rule: "чередование -лаг-/-лож-: перед суффиксом -а- пишется А" },
+      { w: "предл..жить маршрут", l: "О", rule: "чередование -лаг-/-лож-: нет суффикса -а- после корня, пишется О" },
+      { w: "безотл..гательный шаг", l: "А", rule: "чередование -лаг-/-лож-: после корня есть суффикс -а-, пишется А" },
+      { w: "изл..жить мысль", l: "О", rule: "чередование -лаг-/-лож-: перед Ж без суффикса -а- пишется О" },
+      { w: "выр..стать на глазах", l: "А", rule: "чередование -раст-/-ращ-/-рос-: перед -ст- пишется А" },
+      { w: "зар..сли камыша", l: "О", rule: "чередование -раст-/-ращ-/-рос-: перед -с- пишется О" },
+      { w: "возр..стной порог", l: "А", rule: "чередование -раст-/-ращ-/-рос-: перед -ст- пишется А" },
+      { w: "отр..слевой форум", l: "А", rule: "исключение из -раст-/-ращ-/-рос-: отрАсль" },
+      { w: "юный р..сток", l: "О", rule: "исключение из -раст-/-ращ-/-рос-: рОсток" },
+      { w: "раск..чить мяч", l: "А", rule: "чередование -скак-/-скоч-: перед К пишется А" },
+      { w: "подск..чить со стула", l: "О", rule: "чередование -скак-/-скоч-: перед Ч пишется О" },
+      { w: "прик..снуться к ветке", l: "О", rule: "чередование -кас-/-кос-: нет суффикса -а-, пишется О" },
+      { w: "неприк..сновенный запас", l: "О", rule: "чередование -кас-/-кос-: нет суффикса -а-, пишется О" },
+      { w: "к..сательная линия", l: "А", rule: "чередование -кас-/-кос-: за корнем следует -а-, пишется А" },
+      { w: "обм..кнуть кисть в краску", l: "А", rule: "чередование -мак-/-мок-: «погружать в жидкость» — А" },
+      { w: "пром..кнуть под ливнем", l: "О", rule: "чередование -мак-/-мок-: «пропускать влагу / становиться мокрым» — О" },
+      { w: "выр..внять грядку", l: "О", rule: "чередование -равн-/-ровн-: «сделать ровным/гладким» — О" },
+      { w: "ср..внять показатели", l: "А", rule: "чередование -равн-/-ровн-: «сделать одинаковым» — А" },
+      { w: "пор..вну разделить", l: "О", rule: "исключение из -равн-/-ровн-: порОвну" },
+      { w: "ур..вень подготовки", l: "О", rule: "исключение из -равн-/-ровн-: урОвень" },
+      { w: "р..внина за городом", l: "А", rule: "исключение из -равн-/-ровн-: рАвнина" },
+      { w: "опытный пл..вец", l: "О", rule: "исключение из -плав-/-плов-: плОвец" },
+      { w: "пл..вучий остров", l: "А", rule: "чередование -плав-/-плов-: в корне пишется А" },
+      { w: "оз..рять горизонт", l: "А", rule: "чередование -зар-/-зор-: без ударения пишется А (зОри — под ударением)" },
+      { w: "в..черняя з..ря", l: "О", rule: "чередование -зар-/-зор-: под ударением пишется О" },
+      { w: "тв..рческая мастерская", l: "О", rule: "чередование -твар-/-твор-: без ударения пишется О" },
+      { w: "соцв..тие сирени", l: "Е", rule: "проверочное слово соцвЕтие / цвет" },
+
+      // Проверяемые безударные А/О в корне
+      { w: "нагр..дить за смелость", l: "А", rule: "проверочное слово нагрАда" },
+      { w: "укр..тить бурю", l: "О", rule: "проверочное слово крОток" },
+      { w: "ст..рожить склад", l: "О", rule: "проверочное слово стОрож" },
+      { w: "пощ..дить соперника", l: "А", rule: "проверочное слово пощАда" },
+      { w: "упр..стить формулу", l: "О", rule: "проверочное слово прОст" },
+      { w: "р..систый луг", l: "О", rule: "проверочное слово рОсы" },
+      { w: "в..лнительный вечер", l: "О", rule: "проверочное слово вОлны" },
+      { w: "погл..тить внимание", l: "О", rule: "проверочное слово глОтка / поглощённый" },
+      { w: "разгл..деть детали", l: "Я", rule: "проверочное слово взглЯд" },
+      { w: "зак..лить характер", l: "А", rule: "проверочное слово зАкалка" },
+      { w: "осл..бить хватку", l: "А", rule: "проверочное слово слАб" },
+      { w: "усл..жнить задачу", l: "О", rule: "проверочное слово слОжный" },
+      { w: "разв..лечь гостей", l: "Е", rule: "проверочное слово развлЕчься" },
+      { w: "уб..рать комнату", l: "И", rule: "чередование -бир-/-бер-: есть суффикс -а-, пишется И" },
+      { w: "пот..рять ключ", l: "Е", rule: "проверочное слово потЕря" },
+      { w: "проск..льзнуть мимо", l: "О", rule: "проверочное слово скОльзко" },
+      { w: "взъ..рошенный воробей", l: "Е", rule: "проверочное слово взъЕрошен" },
+      { w: "св..язать посылку", l: "Я", rule: "проверочное слово свЯзка" },
+      { w: "ог..рчение друга", l: "О", rule: "проверочное слово гОре" },
+      { w: "наст..роженно замер", l: "О", rule: "проверочное слово стОрож" },
+      { w: "ув..дать от жары", l: "Я", rule: "проверочное слово увЯнуть" },
+      { w: "прим..рить друзей", l: "И", rule: "проверочное слово мИр" },
+      { w: "прим..рять костюм", l: "Е", rule: "проверочное слово примЕрка" },
+      { w: "скр..пучая дверь", l: "И", rule: "проверочное слово скрИп" },
+      { w: "раск..лить металл", l: "А", rule: "проверочное слово нАкАл" },
+      { w: "обл..гчить работу", l: "Е", rule: "проверочное слово лЁгкий" },
+      { w: "посв..тить фонариком", l: "Е", rule: "проверочное слово свЕт" },
+      { w: "посв..тить книгу другу", l: "Я", rule: "проверочное слово свЯтый" },
+      { w: "укр..пить оборону", l: "Е", rule: "проверочное слово крЕпкий" },
+      { w: "сокр..тить текст", l: "А", rule: "проверочное слово крАткий" },
+      { w: "разр..дить обстановку", l: "Я", rule: "проверочное слово рЯд" },
+      { w: "разр..дить ружьё", l: "Я", rule: "проверочное слово разрЯд" },
+      { w: "ув..днуть на клумбе", l: "Я", rule: "проверочное слово увЯл" },
+      { w: "оч..ровать зрителей", l: "А", rule: "проверочное слово чАры" },
+      { w: "взв..лнованный голос", l: "О", rule: "проверочное слово вОлны" },
+      { w: "нагр..моздить ящики", l: "О", rule: "проверочное слово громОздкий" },
+      { w: "просл..влять подвиг", l: "А", rule: "проверочное слово слАва" },
+      { w: "изб..вить от хлопот", l: "А", rule: "проверочное слово избАвиться" },
+      { w: "взм..хнуть крылом", l: "А", rule: "проверочное слово взмАх" },
+      { w: "покр..шить хлеб", l: "О", rule: "проверочное слово крОшка" },
+
+      // Словарные слова с А / О в корне
+      { w: "новый аб..немент", l: "О", rule: "словарное слово: абонемент" },
+      { w: "яркий аб..жур", l: "А", rule: "словарное слово: абажур" },
+      { w: "морской г..ризонт", l: "О", rule: "словарное слово: горизонт" },
+      { w: "старый к..ридор", l: "О", rule: "словарное слово: коридор" },
+      { w: "надёжная г..рантия", l: "А", rule: "словарное слово: гарантия" },
+      { w: "широкая п..норама", l: "А", rule: "словарное слово: панорама" },
+      { w: "эпоха В..зрождения", l: "О", rule: "словарное слово: Возрождение" },
+      { w: "городской ст..дион", l: "А", rule: "словарное слово: стадион" },
+      { w: "острый к..нфликт", l: "О", rule: "словарное слово: конфликт" },
+      { w: "личный к..мфорт", l: "О", rule: "словарное слово: комфорт" },
+      { w: "музыкальный ф..стиваль", l: "Е", rule: "словарное слово: фестиваль" },
+      { w: "древний м..нумент", l: "О", rule: "словарное слово: монумент" },
+      { w: "богатый к..лорит", l: "О", rule: "словарное слово: колорит" },
+      { w: "театральный п..вильон", l: "А", rule: "словарное слово: павильон" },
+      { w: "честный к..мпромисс", l: "О", rule: "словарное слово: компромисс" },
+      { w: "изящный м..нэж", l: "А", rule: "словарное слово: манеж" },
+      { w: "уютный к..бинет", l: "А", rule: "словарное слово: кабинет" },
+      { w: "красочный к..рн..вал", l: "А", rule: "словарные слова: карнавал" },
+      { w: "строгий р..гламент", l: "Е", rule: "словарное слово: регламент" },
+      { w: "прочный к..ркас", l: "А", rule: "словарное слово: каркас" },
+      { w: "свободный к..ндидат", l: "А", rule: "словарное слово: кандидат" },
+      { w: "важный п..тенциал", l: "О", rule: "словарное слово: потенциал" },
+      { w: "взрывной к..таклизм", l: "А", rule: "словарное слово: катаклизм" },
+      { w: "точный к..мментарий", l: "О", rule: "словарное слово: комментарий" },
+      { w: "свежий к..нтракт", l: "О", rule: "словарное слово: контракт" },
+      { w: "узорный ..рн..мент", l: "О", rule: "словарное слово: орнамент" },
+      { w: "ежедневная г..зета", l: "А", rule: "словарное слово: газета" },
+      { w: "большой м..сштаб", l: "А", rule: "словарное слово: масштаб" },
+      { w: "чугунная ск..ворода", l: "О", rule: "словарное слово: сковорода" },
+      { w: "лёгкий ф..рфор", l: "А", rule: "словарное слово: фарфор" },
+      { w: "малая пл..нета", l: "А", rule: "словарное слово: планета" },
+      { w: "опытный к..питан", l: "А", rule: "словарное слово: капитан" },
+      { w: "сложный к..мбинезон", l: "О", rule: "словарное слово: комбинезон" },
+      { w: "дальний к..нтинент", l: "О", rule: "словарное слово: континент" },
+      { w: "короткий м..нолог", l: "О", rule: "словарное слово: монолог" },
+      { w: "просторная в..ранда", l: "Е", rule: "словарное слово: веранда" },
+      { w: "яркий ..ргумент", l: "А", rule: "словарное слово: аргумент" },
+      { w: "быстрый ..вангард", l: "А", rule: "словарное слово: авангард" },
+      { w: "ценный ..льманах", l: "А", rule: "словарное слово: альманах" },
+      { w: "интересный ..некдот", l: "А", rule: "словарное слово: анекдот" },
+      { w: "добрый ..ппонент", l: "О", rule: "словарное слово: оппонент" },
+      { w: "основной ..риентир", l: "О", rule: "словарное слово: ориентир" },
+      { w: "строгий ..ртодокс", l: "О", rule: "словарное слово: ортодокс" },
+      { w: "смелый ..вантюрист", l: "А", rule: "словарное слово: авантюрист" },
+      { w: "главный ..трибут", l: "А", rule: "словарное слово: атрибут" },
+      { w: "свежий ..ссортимент", l: "А", rule: "словарное слово: ассортимент" }
+    ];
+
+    function build120A1Tasks() {
+      const out = [];
+      for (let idx = 0; idx < 120; idx++) {
+        const rng = seededRand(202601 + idx * 97);
+        const askLetter = idx % 2 === 0 ? "А" : "О";
+
+        const poolMatching = seededShuffle(A1_BANK.filter(x => x.l === askLetter), rng);
+        const poolOther = seededShuffle(A1_BANK.filter(x => x.l !== askLetter), rng);
+
+        const targetCount = 2 + (idx % 2);
+        const chosenTarget = poolMatching.slice(0, targetCount).map(x => ({ ...x, isRight: true }));
+        const chosenDistractors = poolOther.slice(0, 5 - targetCount).map(x => ({ ...x, isRight: false }));
+
+        const combined = seededShuffle([...chosenTarget, ...chosenDistractors], rng);
+        const answerNums = [];
+        const sentences = combined.map((item, i) => {
+          const num = i + 1;
+          if (item.isRight) answerNums.push(num);
+          return item.w;
+        });
+        answerNums.sort((a, b) => a - b);
+
+        const expLines = combined.map((item, i) => `${i + 1}) ${item.w} — ${item.rule}.`).join(" ");
+
+        out.push({
+          id: 1000 + idx + 1,
+          kind: "a1",
+          topic: "А1 • Орфография",
+          prompt: `Пишется ${askLetter} на месте пропуска в словах (укажите номера от 1 до 5):`,
+          sentences,
+          answer: answerNums.join(""),
+          answerNums,
+          explain: `Верные номера: ${answerNums.join(", ")}. ${expLines}`
+        });
+      }
+      return out;
+    }
+
+    const A1_TASKS = build120A1Tasks();
+    const A1_TASKS_BY_ID = Object.fromEntries(A1_TASKS.map(t => [t.id, t]));
 
     const HOMEWORKS = [
+      {
+        id: "hw_a1",
+        title: "А1: Орфография (А / О в корне)",
+        subtitle: "120 перемешанных заданий • чередования и словарные слова",
+        isA1: true,
+        taskIds: A1_TASKS.map(t => t.id)
+      },
       {
         id: "hw1",
         title: "Домашка №1: Сказуемое",
         subtitle: "Задание В15 • 25 заданий",
+        isA1: false,
         taskIds: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]
       }
     ];
@@ -1574,7 +1528,7 @@
     }
 
     /* =======================================================
-       3. СОСТОЯНИЕ И ХРАНИЛИЩЕ (КЛЮЧ ПРЕЖНИЙ!)
+       3. СОСТОЯНИЕ И ХРАНИЛИЩЕ
        ======================================================= */
     const STORE_KEY = "reshalka_ice_v4";
     const DEFAULT_STATE = {
@@ -1596,7 +1550,7 @@
     };
 
     let state = loadState();
-    let selectedTopic = "all";
+    let selectedTopic = "a1_full";
     let session = null;
     let tickStart = 0;
     let lastWrongIds = [];
@@ -1614,6 +1568,12 @@
     let cloudCache = {};
     let cloudLoading = false;
     let cloudError = "";
+
+    const TASKS_BY_ID = Object.fromEntries(TASKS.map(t => [t.id, t]));
+
+    function getTaskById(id) {
+      return A1_TASKS_BY_ID[id] || TASKS_BY_ID[id] || null;
+    }
 
     function loadState() {
       try {
@@ -1681,7 +1641,14 @@
       return String(s || "").trim().toLowerCase().replace(/ё/g, "е").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
     }
 
+    function normalizeDigitsSet(s) {
+      return [...new Set(String(s || "").replace(/[^1-9]/g, "").split(""))].sort().join("");
+    }
+
     function checkMatch(userVal, task) {
+      if (task.kind === "a1") {
+        return normalizeDigitsSet(userVal) === normalizeDigitsSet(task.answer);
+      }
       const u = normalize(userVal);
       const uTight = u.replace(/\s+/g, "");
       const variants = [task.answer, ...(task.altAnswers || [])];
@@ -1807,7 +1774,7 @@
         );
     }
 
-    /* === ИСКРЫ И ПЛАВНЫЙ ТОСТ === */
+    /* === ИСКРЫ И ТОСТ === */
     const canvas = document.getElementById("fx-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -1931,7 +1898,6 @@
       document.getElementById("goal-meta").innerHTML =
         `<span>${leftPts > 0 ? `Осталось ${leftPts} б.` : "Цель выполнена"}</span> • <span>Точность <b>${acc}%</b></span> • <span><b>${state.solvedTotal}</b> решено</span>`;
 
-      // Белая акцентная карточка Пробника
       const mockWrap = document.getElementById("mock-list");
       mockWrap.innerHTML = "";
       MOCKS.forEach(m => {
@@ -1986,14 +1952,13 @@
         mockWrap.appendChild(card);
       });
 
-      // Тёмные карточки домашек
       const list = document.getElementById("hw-list");
       list.innerHTML = "";
       HOMEWORKS.forEach(hw => {
         const savedHw = state.hwSessions[hw.id];
         const best = state.bestScores[hw.id];
         const total = hw.taskIds.length;
-        let doneNow = 0, pillText = `${total} заданий`, pillCls = "pill-slate", btnText = "Начать задание →";
+        let doneNow = 0, pillText = `${total} заданий`, pillCls = hw.isA1 ? "pill-accent" : "pill-slate", btnText = "Начать нарешивание →";
 
         if (savedHw && savedHw.taskIds?.length) {
           doneNow = savedHw.results.length;
@@ -2019,7 +1984,7 @@
             <div class="bar-track"><div class="bar-fill" style="width:${Math.round((doneNow / total) * 100)}%"></div></div>
             <div class="prog-txt">${doneNow} / ${total}</div>
           </div>
-          <button class="btn btn-ghost">${btnText}</button>
+          <button class="btn ${hw.isA1 ? "btn-accent" : "btn-ghost"}">${btnText}</button>
         `;
         card.querySelector("button").onclick = () => openHomework(hw.id);
         list.appendChild(card);
@@ -2027,14 +1992,16 @@
     }
 
     function renderTrain() {
-      const mistakesCount = state.mistakePool.filter(id => TASKS_BY_ID[id]).length;
+      const mistakesCount = state.mistakePool.filter(id => getTaskById(id)).length;
       const topics = [
-        { id: "all", wide: true, name: "Все темы В15", desc: "Микс всех типов заданий • 10 вопросов", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>` },
-        { id: "Виды сказуемых", wide: false, name: "Сказуемые", desc: "ПГС, СГС, СИС • 15 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>` },
-        { id: "Распространённость", wide: false, name: "Основа", desc: "Распространённость • 10 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` },
+        { id: "a1_full", wide: true, name: "А1 • Все 120 заданий", desc: "Полный банк А1 (А/О в корне) • перемешаны", badge: "120", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>` },
+        { id: "a1_mix20", wide: false, name: "А1 • Блиц 20", desc: "Случайная выборка А1", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>` },
+        { id: "Виды сказуемых", wide: false, name: "В15 • Сказуемые", desc: "ПГС, СГС, СИС • 15 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>` },
+        { id: "Распространённость", wide: false, name: "В15 • Основа", desc: "Распространённость • 10 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` },
+        { id: "all", wide: false, name: "В15 • Микс 10", desc: "Сказуемые и основа", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>` },
         { id: "mistakes", wide: true, name: "Работа над ошибками", desc: mistakesCount > 0 ? `Повтор сложных заданий • ${mistakesCount} шт.` : "Ошибок пока нет", badge: mistakesCount > 0 ? String(mistakesCount) : "", disabled: mistakesCount === 0, icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>` }
       ];
-      if (selectedTopic === "mistakes" && mistakesCount === 0) selectedTopic = "all";
+      if (selectedTopic === "mistakes" && mistakesCount === 0) selectedTopic = "a1_full";
 
       const grid = document.getElementById("topic-grid");
       grid.innerHTML = "";
@@ -2071,7 +2038,7 @@
     }
 
     /* =======================================================
-       5. РЕЙТИНГ И АНАЛИЗ (БЕЗ СМАЙЛОВ И ЦВЕТНЫХ КРУЖКОВ)
+       5. РЕЙТИНГ И АНАЛИЗ
        ======================================================= */
     function renderRatingUI(animateSwap = false) {
       const pillsWrap = document.getElementById("rating-mock-pills");
@@ -2080,10 +2047,7 @@
         const b = document.createElement("button");
         b.className = "f-pill" + (ratingMockId === m.id ? " active" : "");
         b.textContent = `${m.title} • ${m.monthLabel}`;
-        b.onclick = () => {
-          ratingMockId = m.id;
-          loadCloudRating(m.id);
-        };
+        b.onclick = () => { ratingMockId = m.id; loadCloudRating(m.id); };
         pillsWrap.appendChild(b);
       });
 
@@ -2095,15 +2059,12 @@
       sumEl.innerHTML = "";
       contEl.innerHTML = "";
 
-      if (animateSwap) {
-        triggerBlurAnim(document.getElementById("rating-body"), "anim-soft-swap");
-      }
+      if (animateSwap) triggerBlurAnim(document.getElementById("rating-body"), "anim-soft-swap");
 
       if (cloudLoading) {
         contEl.innerHTML = `<div class="card-dark" style="text-align:center; font-weight:700; color:var(--muted-light);">Загружаем результаты...</div>`;
         return;
       }
-
       if (cloudError) {
         contEl.innerHTML = `<div class="card-dark" style="text-align:center; font-weight:700; color:var(--err);">${escHtml(cloudError)}</div>`;
         return;
@@ -2175,10 +2136,7 @@
           const myRec = list[myIdx];
           const bar = document.createElement("button");
           bar.className = "my-rank-banner";
-          bar.innerHTML = `
-            <span>#${myIdx + 1} · Ты (${escHtml(myRec.name)})</span>
-            <span>${myRec.score100} б.</span>
-          `;
+          bar.innerHTML = `<span>#${myIdx + 1} · Ты (${escHtml(myRec.name)})</span><span>${myRec.score100} б.</span>`;
           bar.onclick = () => openStudentModal(myRec, mockObj);
           contEl.appendChild(bar);
         }
@@ -2196,11 +2154,7 @@
           const failPct = Math.round((failCount / total) * 100);
           const zeroPct = Math.round((g0.length / total) * 100);
           return { q, g0, g1, g2, total, failCount, failPct, zeroPct };
-        }).sort((a, b) =>
-          (b.failPct - a.failPct) ||
-          (b.zeroPct - a.zeroPct) ||
-          (b.g0.length - a.g0.length)
-        );
+        }).sort((a, b) => (b.failPct - a.failPct) || (b.zeroPct - a.zeroPct) || (b.g0.length - a.g0.length));
 
         const hardest = stats[0];
         sumEl.innerHTML = `
@@ -2297,13 +2251,11 @@
 
       const wrap = document.getElementById("ts-groups");
       wrap.innerHTML = "";
-
       const sections = [
         { title: `Ошибка — 0 б. (${st.g0.length})`, cls: "p0", names: st.g0 },
         { title: `Частично — 1 б. (${st.g1.length})`, cls: "p1", names: st.g1 },
         { title: `Верно — 2 б. (${st.g2.length})`, cls: "p2", names: st.g2 }
       ];
-
       sections.forEach(sec => {
         if (!sec.names.length) return;
         const box = document.createElement("div");
@@ -2377,7 +2329,7 @@
     }
 
     /* =======================================================
-       6. ЛОГИКА ДОМАШКИ И ТРЕНИРОВКИ В15
+       6. ЛОГИКА НАРЕШИВАНИЯ А1 (120 ЗАДАНИЙ) И В15
        ======================================================= */
     function persistSession() {
       if (!session) return;
@@ -2398,7 +2350,18 @@
       if (existing && existing.taskIds?.length && existing.idx < existing.taskIds.length) {
         session = existing;
       } else {
-        session = { mode: "hw", hwId: hw.id, title: hw.title, taskIds: shuffle(hw.taskIds), idx: 0, results: [], wrongIds: [], elapsedSec: 0, currentAnswer: null };
+        session = {
+          mode: "hw",
+          hwId: hw.id,
+          title: hw.title,
+          taskIds: shuffle(hw.taskIds),
+          idx: 0,
+          results: [],
+          wrongIds: [],
+          elapsedSec: 0,
+          currentAnswer: null,
+          pickedNums: []
+        };
       }
       tickStart = Date.now();
       persistSession();
@@ -2409,16 +2372,31 @@
     function startTraining(topicId) {
       let pool = [];
       if (topicId === "mistakes") {
-        pool = shuffle(state.mistakePool.filter(id => TASKS_BY_ID[id]));
+        pool = shuffle(state.mistakePool.filter(id => getTaskById(id)));
         if (!pool.length) return;
         startMistakes(pool);
         return;
+      } else if (topicId === "a1_full") {
+        pool = shuffle(A1_TASKS.map(t => t.id));
+      } else if (topicId === "a1_mix20") {
+        pool = shuffle(A1_TASKS.map(t => t.id)).slice(0, 20);
       } else if (topicId === "all") {
         pool = shuffle(TASKS.map(t => t.id)).slice(0, 10);
       } else {
         pool = shuffle(TASKS.filter(t => t.topic === topicId).map(t => t.id));
       }
-      session = { mode: "train", topicId, title: "Тренировка", taskIds: pool, idx: 0, results: [], wrongIds: [], elapsedSec: 0, currentAnswer: null };
+      session = {
+        mode: "train",
+        topicId,
+        title: "Тренировка",
+        taskIds: pool,
+        idx: 0,
+        results: [],
+        wrongIds: [],
+        elapsedSec: 0,
+        currentAnswer: null,
+        pickedNums: []
+      };
       tickStart = Date.now();
       persistSession();
       showView("view-quiz", false);
@@ -2426,7 +2404,17 @@
     }
 
     function startMistakes(ids) {
-      session = { mode: "mistakes", title: "Ошибки", taskIds: shuffle(ids), idx: 0, results: [], wrongIds: [], elapsedSec: 0, currentAnswer: null };
+      session = {
+        mode: "mistakes",
+        title: "Ошибки",
+        taskIds: shuffle(ids),
+        idx: 0,
+        results: [],
+        wrongIds: [],
+        elapsedSec: 0,
+        currentAnswer: null,
+        pickedNums: []
+      };
       tickStart = Date.now();
       persistSession();
       showView("view-quiz", false);
@@ -2434,23 +2422,68 @@
     }
 
     function renderQuestion(animateFlip = true) {
-      const task = TASKS_BY_ID[session.taskIds[session.idx]];
+      const task = getTaskById(session.taskIds[session.idx]);
+      if (!task) return;
       const total = session.taskIds.length;
+      const isA1 = task.kind === "a1";
+
       document.getElementById("quiz-step").textContent = `${session.idx + 1} / ${total}`;
       document.getElementById("quiz-bar").style.width = `${Math.round((session.results.length / total) * 100)}%`;
-      document.getElementById("quiz-tag").textContent = `В15 • ${task.topic}`;
+      document.getElementById("quiz-tag").textContent = task.topic;
       document.getElementById("q-prompt").textContent = task.prompt;
-      document.getElementById("q-sentences").innerHTML = task.sentences.map((s, i) => `
-        <div class="sent-card" data-idx="${i}">
-          <div class="sent-bubble">${i + 1}</div>
+
+      if (!Array.isArray(session.pickedNums)) session.pickedNums = [];
+
+      const sentWrap = document.getElementById("q-sentences");
+      sentWrap.innerHTML = "";
+      task.sentences.forEach((s, i) => {
+        const num = i + 1;
+        const isPicked = session.pickedNums.includes(num);
+        const btn = document.createElement(isA1 ? "button" : "div");
+        btn.className = "sent-card" + (isA1 && isPicked ? " selected" : "");
+        btn.dataset.idx = String(i);
+        btn.innerHTML = `
+          <div class="sent-bubble">${num}</div>
           <div class="sent-body">${s}</div>
           <div class="sent-check">✓</div>
-        </div>
-      `).join("");
+        `;
+        if (isA1) {
+          btn.type = "button";
+          btn.onclick = () => {
+            if (session.currentAnswer) return;
+            const pos = session.pickedNums.indexOf(num);
+            if (pos >= 0) session.pickedNums.splice(pos, 1);
+            else session.pickedNums.push(num);
+            session.pickedNums.sort((a, b) => a - b);
+            const inp = document.getElementById("ans-input");
+            inp.value = session.pickedNums.join("");
+            persistSession();
+            renderQuestion(false);
+          };
+        }
+        sentWrap.appendChild(btn);
+      });
 
       const inp = document.getElementById("ans-input");
-      inp.value = "";
       inp.disabled = false;
+      if (isA1) {
+        inp.type = "tel";
+        inp.placeholder = "Нажми на варианты выше или введи цифры (например: 134)";
+        inp.value = session.pickedNums.length ? session.pickedNums.join("") : "";
+        inp.oninput = () => {
+          if (session.currentAnswer) return;
+          session.pickedNums = [...new Set(inp.value.replace(/[^1-5]/g, "").split("").map(Number))].sort((a, b) => a - b);
+          sentWrap.querySelectorAll(".sent-card").forEach((el, idx) => {
+            el.classList.toggle("selected", session.pickedNums.includes(idx + 1));
+          });
+          persistSession();
+        };
+      } else {
+        inp.type = "text";
+        inp.placeholder = "Введите сказуемое...";
+        inp.value = "";
+        inp.oninput = null;
+      }
 
       if (session.currentAnswer) {
         showFeedbackUI(task, session.currentAnswer.ok, false);
@@ -2469,8 +2502,20 @@
     function showFeedbackUI(task, ok, animate) {
       document.getElementById("ans-input").style.display = "none";
       document.getElementById("btn-check").style.display = "none";
-      const targetCard = document.querySelector(`.sent-card[data-idx="${task.targetIdx}"]`);
-      if (targetCard) targetCard.classList.add("ok");
+
+      if (task.kind === "a1") {
+        const rightSet = new Set(task.answerNums);
+        const pickedSet = new Set(session.pickedNums || []);
+        document.querySelectorAll("#q-sentences .sent-card").forEach((el, i) => {
+          const num = i + 1;
+          el.classList.remove("selected", "ok", "err-pick");
+          if (rightSet.has(num)) el.classList.add("ok");
+          else if (pickedSet.has(num)) el.classList.add("err-pick");
+        });
+      } else {
+        const targetCard = document.querySelector(`#q-sentences .sent-card[data-idx="${task.targetIdx}"]`);
+        if (targetCard) targetCard.classList.add("ok");
+      }
 
       const fb = document.getElementById("fb-card");
       fb.className = "fb-card show " + (ok ? "ok" : "err");
@@ -2496,7 +2541,8 @@
       if (!val) return;
       inp.blur();
 
-      const task = TASKS_BY_ID[session.taskIds[session.idx]];
+      const task = getTaskById(session.taskIds[session.idx]);
+      if (!task) return;
       const ok = checkMatch(val, task);
       session.results.push(ok);
       if (!ok) session.wrongIds.push(task.id);
@@ -2510,6 +2556,7 @@
     function nextStep() {
       if (!session) return;
       session.currentAnswer = null;
+      session.pickedNums = [];
       session.idx++;
       if (session.idx < session.taskIds.length) {
         persistSession();
@@ -2617,10 +2664,7 @@
         mockSession.elapsedSec += 1;
         updateTimerUI();
         if (mockSession.elapsedSec % 10 === 0) persistMock();
-        if (mockSession.remainingSec <= 0) {
-          stopMockTimer();
-          finishMock(true);
-        }
+        if (mockSession.remainingSec <= 0) { stopMockTimer(); finishMock(true); }
       }, 1000);
     }
 
@@ -2629,20 +2673,15 @@
       if (!m) return;
       activeMock = m;
       const saved = !forceNew ? state.mockSessions[mockId] : null;
-
       if (saved && saved.remainingSec > 0) {
         mockSession = saved;
       } else {
         mockSession = {
-          mockId: m.id,
-          idx: 0,
-          answers: {},
-          remainingSec: m.durationSec,
-          elapsedSec: 0,
+          mockId: m.id, idx: 0, answers: {},
+          remainingSec: m.durationSec, elapsedSec: 0,
           isPractice: Boolean(state.mockOfficial[m.id])
         };
       }
-
       passageOpen = false;
       persistMock();
       showView("view-mock", false);
@@ -2654,7 +2693,6 @@
       const strip = document.getElementById("mock-strip");
       strip.innerHTML = "";
       let answeredCount = 0;
-
       activeMock.questions.forEach((q, i) => {
         const done = isMockQAnswered(q, mockSession.answers[q.code]);
         if (done) answeredCount++;
@@ -2669,7 +2707,6 @@
         };
         strip.appendChild(btn);
       });
-
       document.getElementById("mock-ans-cnt").textContent = `${answeredCount}/${activeMock.questions.length}`;
       const curChip = strip.children[mockSession.idx];
       if (curChip) curChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -2697,14 +2734,9 @@
         q.type === "digits" ? "Часть В • цифры" : "Часть В • слово";
 
       document.getElementById("mock-q-prompt").innerHTML = q.prompt;
-
       const extraEl = document.getElementById("mock-q-extra");
-      if (q.extra) {
-        extraEl.style.display = "block";
-        extraEl.innerHTML = q.extra;
-      } else {
-        extraEl.style.display = "none";
-      }
+      if (q.extra) { extraEl.style.display = "block"; extraEl.innerHTML = q.extra; }
+      else { extraEl.style.display = "none"; }
 
       const body = document.getElementById("mock-q-body");
       body.innerHTML = "";
@@ -2721,8 +2753,7 @@
           btn.onclick = () => {
             const arr = Array.isArray(mockSession.answers[q.code]) ? [...mockSession.answers[q.code]] : [];
             const pos = arr.indexOf(num);
-            if (pos >= 0) arr.splice(pos, 1);
-            else arr.push(num);
+            if (pos >= 0) arr.splice(pos, 1); else arr.push(num);
             arr.sort((a, b) => a - b);
             mockSession.answers[q.code] = arr;
             persistMock();
@@ -2773,8 +2804,7 @@
             b.className = "match-btn" + (mapVal[r.key] === ch ? " active" : "");
             b.textContent = ch;
             b.onclick = () => {
-              const nextMap = { ...(mockSession.answers[q.code] || {}), [r.key]: ch };
-              mockSession.answers[q.code] = nextMap;
+              mockSession.answers[q.code] = { ...(mockSession.answers[q.code] || {}), [r.key]: ch };
               persistMock();
               renderMockQuestion(null);
             };
@@ -2863,9 +2893,7 @@
       const items = mockObj.questions.map(q => {
         const res = scoreMockQuestion(q, answers[q.code]);
         primary += res.pts;
-        if (res.pts === 2) full++;
-        else if (res.pts === 1) part++;
-        else zero++;
+        if (res.pts === 2) full++; else if (res.pts === 1) part++; else zero++;
         return { code: q.code, pts: res.pts, userStr: res.userStr, rightStr: res.rightStr, explain: q.explain };
       });
       const maxPrimary = mockObj.questions.length * 2;
@@ -2894,15 +2922,9 @@
 
       if (isOfficial) {
         state.mockOfficial[finishedMockId] = {
-          score100: evalRes.score100,
-          primary: evalRes.primary,
-          maxPrimary: evalRes.maxPrimary,
-          full: evalRes.full,
-          part: evalRes.part,
-          zero: evalRes.zero,
-          elapsedSec: evalRes.elapsedSec,
-          date: todayStr,
-          answers: mockSession.answers
+          score100: evalRes.score100, primary: evalRes.primary, maxPrimary: evalRes.maxPrimary,
+          full: evalRes.full, part: evalRes.part, zero: evalRes.zero,
+          elapsedSec: evalRes.elapsedSec, date: todayStr, answers: mockSession.answers
         };
       }
 
@@ -2912,10 +2934,7 @@
       mockSession = null;
       saveState();
 
-      if (isOfficial) {
-        uploadOfficialToCloud(finishedMockId);
-      }
-
+      if (isOfficial) uploadOfficialToCloud(finishedMockId);
       showMockResultScreen(evalRes);
     }
 
@@ -2923,25 +2942,21 @@
       const m = MOCKS.find(x => x.id === mockId);
       const saved = state.mockOfficial[mockId];
       if (!m || !saved) return;
-      const evalRes = evaluateMock(m, saved.answers || {}, saved.elapsedSec || 0, true, saved.date || "");
-      showMockResultScreen(evalRes);
+      showMockResultScreen(evaluateMock(m, saved.answers || {}, saved.elapsedSec || 0, true, saved.date || ""));
     }
 
     function showMockResultScreen(data) {
       reviewData = data;
       reviewFilter = "all";
-
       const badge = document.getElementById("mres-badge");
       badge.textContent = data.isOfficial ? "Зачёт • в рейтинге и профиле" : "Тренировочная попытка";
       badge.className = "pill " + (data.isOfficial ? "pill-dark" : "pill-soft-light");
-
       document.getElementById("mres-title").textContent = data.title;
       document.getElementById("mres-score").textContent = data.score100;
       document.getElementById("mres-sub").textContent = `Первичные: ${data.primary} / ${data.maxPrimary} • Время: ${formatTime(data.elapsedSec)}`;
       document.getElementById("mres-full").textContent = data.full;
       document.getElementById("mres-part").textContent = data.part;
       document.getElementById("mres-zero").textContent = data.zero;
-
       document.querySelectorAll("#rev-filters .f-pill").forEach(p => p.classList.toggle("active", p.dataset.f === "all"));
       renderMockReviewList(false);
       showView("view-mock-result", false);
@@ -3011,16 +3026,11 @@
     });
 
     document.getElementById("btn-refresh-rating").onclick = () => loadCloudRating(ratingMockId);
-    document.getElementById("seg-top").onclick = () => {
-      if (ratingSub !== "top") { ratingSub = "top"; renderRatingUI(true); }
-    };
-    document.getElementById("seg-analysis").onclick = () => {
-      if (ratingSub !== "analysis") { ratingSub = "analysis"; renderRatingUI(true); }
-    };
+    document.getElementById("seg-top").onclick = () => { if (ratingSub !== "top") { ratingSub = "top"; renderRatingUI(true); } };
+    document.getElementById("seg-analysis").onclick = () => { if (ratingSub !== "analysis") { ratingSub = "analysis"; renderRatingUI(true); } };
 
     document.getElementById("btn-save-name").onclick = async () => {
-      const val = document.getElementById("prof-name-input").value.trim();
-      state.customName = val;
+      state.customName = document.getElementById("prof-name-input").value.trim();
       saveState();
       renderProfile();
       renderHome();
@@ -3039,7 +3049,7 @@
     document.getElementById("btn-retry").onclick = () => {
       if (!lastFinishedMeta) return;
       if (lastFinishedMeta.mode === "hw") openHomework(lastFinishedMeta.hwId, true);
-      else if (lastFinishedMeta.mode === "train") startTraining(lastFinishedMeta.topicId || "all");
+      else if (lastFinishedMeta.mode === "train") startTraining(lastFinishedMeta.topicId || "a1_full");
       else if (lastWrongIds.length) startMistakes(lastWrongIds);
       else { renderHome(); showView("view-home", true); }
     };
@@ -3134,7 +3144,6 @@
       }
     });
 
-    /* === СТАРТ ПРИЛОЖЕНИЯ === */
     renderHome();
     renderTrain();
     renderProfile();
@@ -3146,7 +3155,7 @@
       state.lastOpenSession &&
       Array.isArray(state.lastOpenSession.taskIds) &&
       state.lastOpenSession.idx < state.lastOpenSession.taskIds.length &&
-      TASKS_BY_ID[state.lastOpenSession.taskIds[state.lastOpenSession.idx]]
+      getTaskById(state.lastOpenSession.taskIds[state.lastOpenSession.idx])
     ) {
       session = state.lastOpenSession;
       tickStart = Date.now();

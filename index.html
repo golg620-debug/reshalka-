@@ -10,15 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f7fd;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --ice: #e7f0fb;
-      --ice-deep: #d6e6fa;
-      --text: #182336;
-      --muted: #7688a3;
-      --accent: #4e88db;
-      --accent-2: #75aef8;
-      --accent-dark: #3d75c7;
+      --ice: #e8edf5;
+      --ice-deep: #d5deeb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --accent-2: #1e293b;
+      --accent-dark: #0f172a;
       --ok: #139a63;
       --ok-soft: #e6f9f0;
       --ok-border: #a9e9cb;
@@ -28,8 +28,8 @@
       --err: #d93848;
       --err-soft: #fef1f2;
       --err-border: #fecad0;
-      --shadow: 0 10px 30px rgba(46, 86, 148, 0.07);
-      --shadow-sm: 0 5px 16px rgba(46, 86, 148, 0.055);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.065);
+      --shadow-sm: 0 5px 16px rgba(15, 23, 42, 0.05);
       --safe-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
       --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
     }
@@ -43,8 +43,8 @@
       font-family: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 95% 280px at 78% 0%, rgba(124, 179, 248, 0.22) 0%, rgba(243, 247, 253, 0) 70%),
-        radial-gradient(ellipse 75% 220px at 15% 12%, rgba(182, 214, 252, 0.18) 0%, rgba(243, 247, 253, 0) 72%);
+        radial-gradient(ellipse 95% 260px at 78% 0%, rgba(15, 23, 42, 0.07) 0%, rgba(244, 246, 250, 0) 70%),
+        radial-gradient(ellipse 75% 220px at 15% 12%, rgba(100, 116, 139, 0.07) 0%, rgba(244, 246, 250, 0) 72%);
       background-repeat: no-repeat;
       color: var(--text);
       -webkit-font-smoothing: antialiased;
@@ -132,7 +132,7 @@
     .snow-badge {
       width: 24px;
       height: 24px;
-      color: var(--accent-2);
+      color: var(--accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -140,8 +140,8 @@
     .subj-pill {
       padding: 7px 14px;
       border-radius: 999px;
-      background: var(--surface);
-      color: var(--accent-dark);
+      background: var(--accent);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 800;
       box-shadow: var(--shadow-sm);
@@ -163,21 +163,21 @@
 
     /* === HERO ЦЕЛЬ НЕДЕЛИ === */
     .hero-card {
-      background: linear-gradient(135deg, #5792e8 0%, #86b9fa 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
       border-radius: 28px;
       padding: 20px;
-      box-shadow: 0 14px 32px rgba(78, 136, 219, 0.28);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
       position: relative;
       overflow: hidden;
     }
     .hero-card::before {
       content: "";
       position: absolute;
-      width: 190px;
-      height: 190px;
+      width: 200px;
+      height: 200px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 70%);
+      background: radial-gradient(circle, rgba(148, 163, 184, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
       top: -70px;
       right: -40px;
       pointer-events: none;
@@ -190,9 +190,9 @@
       position: relative;
       z-index: 1;
     }
-    .hero-lbl { font-size: 13.5px; font-weight: 700; opacity: 0.92; margin-bottom: 4px; }
+    .hero-lbl { font-size: 13.5px; font-weight: 700; opacity: 0.78; margin-bottom: 4px; }
     .hero-nums { font-size: 32px; font-weight: 900; letter-spacing: -0.7px; line-height: 1.05; }
-    .hero-nums span { font-size: 20px; font-weight: 700; opacity: 0.78; }
+    .hero-nums span { font-size: 20px; font-weight: 700; opacity: 0.65; }
     .hero-streak {
       display: inline-flex;
       align-items: center;
@@ -200,7 +200,7 @@
       margin-top: 10px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(8px);
       font-size: 12.5px;
       font-weight: 800;
@@ -216,7 +216,7 @@
       justify-content: center;
     }
     .hero-ring-wrap svg { transform: rotate(-90deg); width: 76px; height: 76px; }
-    .hero-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.26); stroke-width: 7.5; }
+    .hero-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 7.5; }
     .hero-ring-fill { fill: none; stroke: #ffffff; stroke-width: 7.5; stroke-linecap: round; transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
     .hero-ring-pct { position: absolute; font-size: 14.5px; font-weight: 900; color: #ffffff; }
     .hero-bar-track {
@@ -225,7 +225,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.18);
       overflow: hidden;
       margin-top: 16px;
     }
@@ -266,11 +266,11 @@
     .hw-sub { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
     .hw-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .bar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--ice); overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0f172a 0%, #334155 100%); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .hw-prog-txt { font-size: 12.5px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
 
     .mock-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      background: var(--surface);
       border: 1.5px solid var(--ice-deep);
     }
     .btn-row { display: flex; gap: 10px; }
@@ -282,15 +282,15 @@
       padding: 15px 18px;
       border: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, #5d97eb 0%, #447bd0 100%);
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #ffffff;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(74, 129, 214, 0.28);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
       transition: transform 0.14s ease, opacity 0.15s ease;
     }
-    .btn-primary:active { transform: scale(0.98); opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.98); opacity: 0.92; }
 
     .btn-soft {
       width: 100%;
@@ -323,7 +323,7 @@
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
     }
     .topic-card:active { transform: scale(0.98); }
-    .topic-card.active { background: #edf5ff; border-color: var(--accent); }
+    .topic-card.active { background: #f1f5f9; border-color: var(--accent); }
     .topic-top { display: flex; align-items: center; justify-content: space-between; }
     .topic-icon {
       width: 38px; height: 38px; border-radius: 14px;
@@ -357,8 +357,8 @@
     }
     .tag-pill {
       display: inline-block; align-self: flex-start;
-      padding: 6px 13px; border-radius: 999px; background: var(--ice);
-      color: var(--accent-dark); font-size: 12.5px; font-weight: 800;
+      padding: 6px 13px; border-radius: 999px; background: var(--accent);
+      color: #ffffff; font-size: 12.5px; font-weight: 800;
     }
     .prompt-text { font-size: 15.5px; font-weight: 800; line-height: 1.48; margin: 0; }
     .sent-list { display: flex; flex-direction: column; gap: 10px; }
@@ -398,8 +398,8 @@
       box-shadow: var(--shadow-sm);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .ans-input::placeholder { color: #9ba9be; font-weight: 600; }
-    .ans-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(78, 136, 219, 0.14); }
+    .ans-input::placeholder { color: #94a3b8; font-weight: 600; }
+    .ans-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.11); }
 
     .fb-card {
       display: none; border-radius: 24px; padding: 16px 18px;
@@ -430,7 +430,7 @@
     .timer-pill.low { background: var(--err-soft); color: var(--err); }
     .map-pill-btn {
       border: none; padding: 8px 14px; border-radius: 999px;
-      background: var(--ice); color: var(--accent-dark);
+      background: var(--accent); color: #ffffff;
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
@@ -442,7 +442,7 @@
     .q-chip {
       border: 1.5px solid transparent; background: var(--surface); color: var(--muted);
       font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px;
-      flex-shrink: 0; cursor: pointer; box-shadow: 0 3px 10px rgba(46, 86, 148, 0.04);
+      flex-shrink: 0; cursor: pointer; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
     }
     .q-chip.answered { background: var(--ice); color: var(--accent-dark); }
     .q-chip.current { background: var(--accent); color: #ffffff; border-color: var(--accent); }
@@ -470,7 +470,7 @@
       box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 12px;
       font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text); cursor: pointer;
     }
-    .opt-card.selected { background: #edf5ff; border-color: var(--accent); }
+    .opt-card.selected { background: #f1f5f9; border-color: var(--accent); }
     .opt-num {
       width: 26px; height: 26px; border-radius: 50%; background: var(--ice); color: var(--accent-dark);
       font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -505,7 +505,7 @@
 
     /* === МОДАЛКИ (КАРТА, УЧЕНИК, ЗАДАНИЕ) === */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(24, 35, 54, 0.42);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       z-index: 200; display: none; align-items: flex-end; justify-content: center;
     }
@@ -551,9 +551,9 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
     .seg-btn.active {
-      background: linear-gradient(135deg, #5d97eb 0%, #447bd0 100%);
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #ffffff;
-      box-shadow: 0 5px 14px rgba(74, 129, 214, 0.24);
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
     }
 
     .lb-row {
@@ -572,7 +572,7 @@
       transition: transform 0.12s ease;
     }
     .lb-row:active { transform: scale(0.985); }
-    .lb-row.me { border-color: var(--accent); background: #f5f9ff; }
+    .lb-row.me { border-color: var(--accent); background: #f8fafc; }
     .lb-rank {
       width: 34px; height: 34px; border-radius: 12px;
       background: var(--ice); color: var(--accent-dark);
@@ -696,7 +696,7 @@
     .prof-row { display: flex; align-items: center; gap: 14px; }
     .prof-ava {
       width: 56px; height: 56px; border-radius: 20px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
       color: #ffffff; font-size: 24px; font-weight: 900;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
@@ -729,11 +729,11 @@
     .dock-wrap.hidden { display: none; }
     .dock {
       pointer-events: auto; width: 100%; max-width: 440px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.98);
       border-radius: 999px; padding: 5px;
-      box-shadow: 0 12px 32px rgba(46, 86, 148, 0.14);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
     }
     .dock-btn {
@@ -742,7 +742,7 @@
       color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer;
       transition: background 0.22s ease, color 0.22s ease;
     }
-    .dock-btn.active { background: var(--ice); color: var(--accent-dark); }
+    .dock-btn.active { background: var(--accent); color: #ffffff; }
     .dock-btn svg { width: 19px; height: 19px; stroke-width: 2.2; }
   </style>
 </head>
@@ -750,8 +750,8 @@
   <svg width="0" height="0" style="position:absolute;">
     <defs>
       <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#538EE6" />
-        <stop offset="100%" stop-color="#87BDFC" />
+        <stop offset="0%" stop-color="#0F172A" />
+        <stop offset="100%" stop-color="#334155" />
       </linearGradient>
     </defs>
   </svg>
@@ -1052,7 +1052,7 @@
         <div style="font-size:18px; font-weight:900;">Карта заданий</div>
         <button class="circle-btn" id="btn-close-map">✕</button>
       </div>
-      <div style="font-size:12.5px; font-weight:700; color:var(--muted);">Голубым отмечены задания с ответом. Нажми на любой номер для перехода.</div>
+      <div style="font-size:12.5px; font-weight:700; color:var(--muted);">Выделены задания с ответом. Нажми на любой номер для перехода.</div>
       <div class="map-grid" id="map-grid"></div>
       <button class="btn-primary" id="btn-finish-mock">Завершить и проверить пробник</button>
     </div>
@@ -1151,8 +1151,8 @@
     try {
       tg?.ready();
       tg?.expand();
-      tg?.setHeaderColor?.("#f3f7fd");
-      tg?.setBackgroundColor?.("#f3f7fd");
+      tg?.setHeaderColor?.("#f4f6fa");
+      tg?.setBackgroundColor?.("#f4f6fa");
       applySafeArea();
       setTimeout(applySafeArea, 150);
       setTimeout(applySafeArea, 450);
@@ -1369,10 +1369,9 @@
     let reviewData = null;
     let reviewFilter = "all";
 
-    // Состояние вкладки «Рейтинг»
     let ratingMockId = MOCKS[0].id;
     let ratingSub = "top";
-    let cloudCache = {}; // { mockId: [records...] }
+    let cloudCache = {};
     let cloudLoading = false;
     let cloudError = "";
 
@@ -1529,7 +1528,6 @@
         const data = await res.json();
         const me = getUserIdentity();
 
-        // Если локально пробник уже пройден, а в облаке его ещё нет — тихо доотправляем
         if (state.mockOfficial[mockId] && (!data || !data[me.uid])) {
           const ok = await uploadOfficialToCloud(mockId);
           if (ok) {
@@ -1583,7 +1581,7 @@
     function launchSparks(originYRatio = 0.24) {
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight * originYRatio;
-      const palette = ["#5BA0F5", "#8AC4FF", "#34D399", "#6EE7B7", "#FBBF24", "#A78BFA"];
+      const palette = ["#0F172A", "#475569", "#34D399", "#6EE7B7", "#FBBF24", "#60A5FA"];
       for (let i = 0; i < 42; i++) {
         const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
         const distSpeed = 140 + Math.random() * 210;
@@ -1911,7 +1909,6 @@
           contEl.appendChild(row);
         });
       } else {
-        // РЕЖИМ «АНАЛИЗ» — сортировка от самого высокого % ошибок вниз
         const stats = mockObj.questions.map(q => {
           const g0 = [], g1 = [], g2 = [];
           list.forEach(rec => {
@@ -2629,7 +2626,6 @@
       mockSession = null;
       saveState();
 
-      // Сразу отправляем официальную попытку в облачный рейтинг и анализ
       if (isOfficial) {
         uploadOfficialToCloud(finishedMockId);
       }
@@ -2767,7 +2763,6 @@
       loadCloudRating(ratingMockId);
     };
 
-    // Модалки
     document.getElementById("btn-mock-back").onclick = exitMockToHome;
     document.getElementById("btn-open-map").onclick = openMapModal;
     document.getElementById("btn-close-map").onclick = () => document.getElementById("map-modal").classList.remove("open");

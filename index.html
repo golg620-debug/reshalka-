@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Русский язык • Тренажёр</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #111216);
+      --card: var(--tg-theme-secondary-bg-color, #1b1d24);
+      --text: var(--tg-theme-text-color, #f4f4f6);
+      --hint: var(--tg-theme-hint-color, #8e92a4);
+      --accent: var(--tg-theme-button-color, #3b82f6);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --ok: #22c55e;
+      --err: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .screen { display: none; flex-direction: column; gap: 14px; max-width: 600px; margin: 0 auto; }
+    .screen.active { display: flex; }
+
+    .header-title { font-size: 22px; font-weight: 700; margin: 4px 0 0; }
+    .header-sub { font-size: 13px; color: var(--hint); margin: 0 0 6px; }
+
+    .hw-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+    .hw-card:active { transform: scale(0.99); }
+    .hw-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .hw-meta { font-size: 13px; color: var(--hint); }
+    .hw-badge {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .counter { font-size: 14px; font-weight: 600; color: var(--hint); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task-code {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .prompt {
+      font-size: 16px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .sentences {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .sentence {
+      font-size: 15px;
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .feedback.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .result-box {
+      text-align: center;
+      padding: 24px 16px;
+    }
+    .result-score { font-size: 42px; font-weight: 800; margin: 8px 0; }
+    .result-sub { font-size: 14px; color: var(--hint); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- ЭКРАН 1: СПИСОК ДОМАШЕК -->
+  <div class="screen active" id="screen-home">
+    <div>
+      <div class="header-title">Русский язык</div>
+      <div class="header-sub">Выбери домашнее задание для тренировки</div>
+    </div>
+    <div id="hw-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+
+  <!-- ЭКРАН 2: РЕШЕНИЕ ЗАДАНИЙ -->
+  <div class="screen" id="screen-quiz">
+    <div class="top-bar">
+      <button class="back-btn" id="btn-back">← Домашки</button>
+      <div class="counter" id="quiz-counter">1 / 10</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="card">
+      <div class="task-code" id="task-code">В15</div>
+      <p class="prompt" id="task-prompt"></p>
+      <div class="sentences" id="task-sentences"></div>
+      <input type="text" id="answer-input" placeholder="Запиши сказуемое..." autocomplete="off" />
+      <button class="btn" id="btn-check">Проверить</button>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn" id="btn-next" style="display:none;">Дальше</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 3: ИТОГИ ДОМАШКИ -->
+  <div class="screen" id="screen-result">
+    <div class="card result-box">
+      <div class="task-code" style="align-self:center;" id="res-title">Домашка №1</div>
+      <div class="result-score" id="res-score">0 / 10</div>
+      <div class="result-sub" id="res-sub"></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn" id="btn-mistakes" style="display:none;">Отработать ошибки</button>
+        <button class="btn secondary" id="btn-retry">Пройти заново</button>
+        <button class="btn secondary" id="btn-home">К списку домашек</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
+
+    // === СПИСОК ДОМАШЕК (новые добавляй сюда по аналогии) ===
+    const HOMEWORKS = [
+      {
+        id: "hw1",
+        title: "Домашка №1",
+        subtitle: "Задание В15 • Сказуемое и распространённость",
+        tasks: [
+          {
+            id: 1,
+            code: "В15",
+            prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+            sentences: [
+              "Долгим, наверное, окажется вечер.",
+              "Звени, серебряный колокольчик!",
+              "Зачем, ветер, шумишь?"
+            ],
+            answer: "шумишь",
+            explain: "1) «наверное» — вводное слово, «окажется долгим» — СИС, второстепенных членов нет (нераспр.). 2) «серебряный колокольчик» — обращение, не член предложения (нераспр.). 3) «зачем» — обстоятельство цели, поэтому предложение распространённое; сказуемое — «шумишь»."
+          },
+          {
+            id: 2,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "Дождь перестал моросить к полудню.",
+              "Туристов попросили освободить зал.",
+              "Документы были подписаны директором."
+            ],
+            answer: "попросили",
+            explain: "1) «перестал моросить» — СГС. 2) «попросили» — ПГС (просят одни, а освобождают зал туристы — инфинитив «освободить» является дополнением). 3) «были подписаны» — СИС."
+          },
+          {
+            id: 3,
+            code: "В15",
+            prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+            sentences: [
+              "Ребята, вы будете рисовать?",
+              "Старый клён зашумел.",
+              "Утром, кажется, распогодится."
+            ],
+            answer: "будете рисовать",
+            explain: "1) «ребята» — обращение (не член предложения), «вы» — подлежащее, «будете рисовать» — ПГС в форме сложного будущего времени (нераспр.). 2) «старый» — определение (распр.). 3) «утром» — обстоятельство (распр.)."
+          },
+          {
+            id: 4,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "Я готов помочь вам в любую минуту.",
+              "После уроков друзья пошли погулять в парк.",
+              "Погода в ноябре стала пасмурной."
+            ],
+            answer: "пошли",
+            explain: "1) «готов помочь» — СГС. 2) «пошли» — ПГС (при глаголе движения инфинитив «погулять» является обстоятельством цели: пошли с какой целью?). 3) «стала пасмурной» — СИС."
+          },
+          {
+            id: 5,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть составное именное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "Брат будет готовиться к экзамену.",
+              "К зиме дни становятся короче.",
+              "Дедушка начал рассказывать интересную историю."
+            ],
+            answer: "становятся короче",
+            explain: "1) «будет готовиться» — ПГС (будущее время). 2) «становятся короче» — СИС (глагол-связка + прилагательное в сравнительной степени). 3) «начал рассказывать» — СГС."
+          },
+          {
+            id: 6,
+            code: "В15",
+            prompt: "Определите, какое из трёх предложений является распространённым. Найдите в этом предложении сказуемое и запишите его.",
+            sentences: [
+              "Ах, время летит!",
+              "Снег и ветер утихли.",
+              "Попутчики, вероятно, скоро вернутся."
+            ],
+            answer: "вернутся",
+            explain: "1) «ах» — междометие, не член предложения (нераспр.). 2) «снег и ветер» — однородные подлежащие, второстепенных членов нет (нераспр.). 3) «вероятно» — вводное, а «скоро» — обстоятельство времени (распр.); сказуемое — «вернутся»."
+          },
+          {
+            id: 7,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть составное глагольное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "Тренер посоветовал спортсмену сменить тактику.",
+              "Мама поехала навестить бабушку.",
+              "Я намерен закончить проект до пятницы."
+            ],
+            answer: "намерен закончить",
+            explain: "1) «посоветовал» — ПГС («сменить» — дополнение). 2) «поехала» — ПГС («навестить» — обстоятельство цели). 3) «намерен закончить» — СГС (модальное краткое прилагательное + инфинитив)."
+          },
+          {
+            id: 8,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "Наш класс будет участвовать в олимпиаде.",
+              "Артём решил поступить на исторический факультет.",
+              "Весь город был охвачен праздничной суетой."
+            ],
+            answer: "будет участвовать",
+            explain: "1) «будет участвовать» — ПГС (аналитическая форма будущего времени). 2) «решил поступить» — СГС. 3) «был охвачен» — СИС (связка + краткое страдательное причастие)."
+          },
+          {
+            id: 9,
+            code: "В15",
+            prompt: "Определите, какое из трёх предложений является нераспространённым. Найдите в этом предложении сказуемое и запишите его.",
+            sentences: [
+              "Даже тишина казалась тревожной.",
+              "Над лесом сгущались сумерки.",
+              "Пусть зазвучит любимая мелодия!"
+            ],
+            answer: "казалась тревожной",
+            explain: "1) «даже» — частица (не член предложения), «тишина» — подлежащее, «казалась тревожной» — СИС (нераспр.). 2) «над лесом» — обстоятельство (распр.). 3) «любимая» — определение (распр.)."
+          },
+          {
+            id: 10,
+            code: "В15",
+            prompt: "Определите, в каком из трёх предложений есть простое глагольное сказуемое. Запишите это сказуемое.",
+            sentences: [
+              "У мастера возникло желание переделать чертёж.",
+              "Утром снег стал мягким и рыхлым.",
+              "Волонтёры продолжили собирать вещи для приюта."
+            ],
+            answer: "возникло",
+            explain: "1) «возникло» — ПГС (инфинитив «переделать» относится к существительному «желание» и является определением: желание какое?). 2) «стал мягким и рыхлым» — СИС. 3) «продолжили собирать» — СГС."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "rus_hw_progress_v1";
+    let saved = loadSaved();
+    let activeHw = null;
+    let queue = [];
+    let idx = 0;
+    let correctCount = 0;
+    let wrongList = [];
+    let isMistakeMode = false;
+    let answered = false;
+
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+    }
+
+    function haptic(type) {
+      try { tg?.HapticFeedback?.notificationOccurred(type); } catch (e) {}
+    }
+
+    function normalize(str) {
+      return String(str)
+        .trim()
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[.!?,;:]+$/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function checkMatch(userVal, rightVal) {
+      const a = normalize(userVal);
+      const b = normalize(rightVal);
+      return a === b || a.replace(/\s+/g, "") === b.replace(/\s+/g, "");
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function renderHome() {
+      const list = document.getElementById("hw-list");
+      list.innerHTML = "";
+      HOMEWORKS.forEach(hw => {
+        const best = saved[hw.id];
+        const btn = document.createElement("button");
+        btn.className = "hw-card";
+        btn.innerHTML = `
+          <div>
+            <div class="hw-title">${hw.title}</div>
+            <div class="hw-meta">${hw.subtitle}</div>
+          </div>
+          <div class="hw-badge">${best !== undefined ? `${best}/${hw.tasks.length}` : `${hw.tasks.length} зад.`}</div>
+        `;
+        btn.onclick = () => startHomework(hw, false);
+        list.appendChild(btn);
+      });
+      showScreen("screen-home");
+    }
+
+    function startHomework(hw, mistakesOnly) {
+      activeHw = hw;
+      isMistakeMode = mistakesOnly;
+      queue = mistakesOnly ? [...wrongList] : [...hw.tasks];
+      idx = 0;
+      correctCount = 0;
+      wrongList = [];
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const task = queue[idx];
+      document.getElementById("quiz-counter").textContent = `${idx + 1} / ${queue.length}`;
+      document.getElementById("progress-fill").style.width = `${(idx / queue.length) * 100}%`;
+      document.getElementById("task-code").textContent = isMistakeMode ? `${task.code} • Работа над ошибками` : task.code;
+      document.getElementById("task-prompt").textContent = task.prompt;
+
+      const sentWrap = document.getElementById("task-sentences");
+      sentWrap.innerHTML = task.sentences.map(s => `<div class="sentence">${s}</div>`).join("");
+
+      const inp = document.getElementById("answer-input");
+      inp.value = "";
+      inp.disabled = false;
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback";
+      fb.innerHTML = "";
+
+      document.getElementById("btn-check").style.display = "block";
+      document.getElementById("btn-next").style.display = "none";
+    }
+
+    function submitAnswer() {
+      if (answered) return;
+      const inp = document.getElementById("answer-input");
+      if (!inp.value.trim()) return;
+
+      answered = true;
+      inp.disabled = true;
+      document.getElementById("btn-check").style.display = "none";
+
+      const task = queue[idx];
+      const ok = checkMatch(inp.value, task.answer);
+
+      if (ok) {
+        correctCount++;
+        haptic("success");
+      } else {
+        wrongList.push(task);
+        haptic("error");
+      }
+
+      const fb = document.getElementById("feedback");
+      fb.className = "feedback show " + (ok ? "ok" : "err");
+      fb.innerHTML =
+        (ok ? `<b>Верно!</b><br>` : `<b>Неверно.</b> Правильный ответ: <b>${task.answer}</b><br>`) +
+        task.explain;
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = idx + 1 < queue.length ? "Дальше" : "Показать результат";
+      nextBtn.style.display = "block";
+    }
+
+    function nextStep() {
+      idx++;
+      if (idx < queue.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById("progress-fill").style.width = "100%";
+      if (!isMistakeMode) {
+        const prev = saved[activeHw.id] ?? -1;
+        if (correctCount > prev) {
+          saved[activeHw.id] = correctCount;
+          saveProgress();
+        }
+      }
+
+      document.getElementById("res-title").textContent = isMistakeMode ? "Работа над ошибками" : activeHw.title;
+      document.getElementById("res-score").textContent = `${correctCount} / ${queue.length}`;
+
+      const pct = Math.round((correctCount / queue.length) * 100);
+      document.getElementById("res-sub").textContent =
+        wrongList.length === 0
+          ? `Отлично! Выполнено на ${pct}% без единой ошибки.`
+          : `Выполнено на ${pct}%. Ошибок: ${wrongList.length} — можно сразу их добить.`;
+
+      const errBtn = document.getElementById("btn-mistakes");
+      errBtn.style.display = wrongList.length > 0 ? "block" : "none";
+
+      showScreen("screen-result");
+    }
+
+    document.getElementById("btn-back").onclick = renderHome;
+    document.getElementById("btn-check").onclick = submitAnswer;
+    document.getElementById("btn-next").onclick = nextStep;
+    document.getElementById("btn-mistakes").onclick = () => startHomework(activeHw, true);
+    document.getElementById("btn-retry").onclick = () => startHomework(activeHw, false);
+    document.getElementById("btn-home").onclick = renderHome;
+
+    document.getElementById("answer-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        if (!answered) submitAnswer();
+        else nextStep();
+      }
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>

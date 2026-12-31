@@ -7,29 +7,35 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #0f172a;
+      --bg-elev: #182235;
+      --bg-elev-2: #1e293b;
+      --border-dark: rgba(255, 255, 255, 0.10);
       --surface: #ffffff;
-      --ice: #e8edf5;
-      --ice-deep: #d5deeb;
+      --surface-soft: #f3f6fb;
+      --surface-line: #e4eaf3;
       --text: #0f172a;
       --muted: #64748b;
-      --accent: #0f172a;
-      --accent-2: #1e293b;
-      --accent-dark: #0f172a;
-      --ok: #139a63;
-      --ok-soft: #e6f9f0;
-      --ok-border: #a9e9cb;
-      --warn: #d46b14;
-      --warn-soft: #fff4e5;
-      --warn-border: #fbd5a5;
-      --err: #d93848;
-      --err-soft: #fef1f2;
-      --err-border: #fecad0;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.065);
-      --shadow-sm: 0 5px 16px rgba(15, 23, 42, 0.05);
+      --text-dark: #ffffff;
+      --muted-dark: #94a3b8;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --accent-line: #bfdbfe;
+      --ok: #12945d;
+      --ok-soft: #eafaf2;
+      --ok-border: #a7e8c9;
+      --warn: #d97706;
+      --warn-soft: #fff6e6;
+      --warn-border: #fcd9a2;
+      --err: #dc2626;
+      --err-soft: #fef2f2;
+      --err-border: #fecaca;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.22);
+      --shadow-btn: 0 8px 20px rgba(37, 99, 235, 0.30);
       --safe-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
       --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
     }
@@ -40,13 +46,9 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 95% 260px at 78% 0%, rgba(15, 23, 42, 0.07) 0%, rgba(244, 246, 250, 0) 70%),
-        radial-gradient(ellipse 75% 220px at 15% 12%, rgba(100, 116, 139, 0.07) 0%, rgba(244, 246, 250, 0) 72%);
-      background-repeat: no-repeat;
-      color: var(--text);
+      color: var(--text-dark);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -94,154 +96,173 @@
       opacity: 0;
       pointer-events: none;
       z-index: 1000;
-      background: linear-gradient(135deg, rgba(235, 252, 244, 0.96) 0%, rgba(255, 255, 255, 0.98) 100%);
+      background: #ffffff;
       border: 1.5px solid var(--ok-border);
       color: var(--ok);
-      font-size: 16px;
-      font-weight: 900;
+      font-size: 15px;
+      font-weight: 800;
       padding: 10px 22px;
       border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(19, 154, 99, 0.20), 0 0 0 6px rgba(169, 233, 203, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       gap: 7px;
-      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
     }
     .correct-toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
     .correct-toast.hide { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
 
-    /* === ШАПКА === */
+    /* === ШАПКА НА ТЁМНОМ ФОНЕ === */
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 2px;
+      padding: 2px 2px 4px;
     }
     .brand-title {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -0.4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: var(--text-dark);
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 0;
     }
-    .snow-badge {
-      width: 24px;
-      height: 24px;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
     .subj-pill {
       padding: 7px 14px;
       border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-dark);
+      color: var(--text-dark);
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    /* === КАРТОЧКИ === */
+    /* === БЕЛЫЕ КАРТОЧКИ НА ГРАФИТОВОМ ФОНЕ === */
     .card {
       background: var(--surface);
+      color: var(--text);
       border-radius: 26px;
       padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .section-title {
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-      margin: 4px 4px 0;
+      box-shadow: var(--shadow-card);
     }
 
-    /* === HERO ЦЕЛЬ НЕДЕЛИ === */
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      margin: 6px 4px -2px;
+    }
+
+    /* === HERO «ЦЕЛЬ НЕДЕЛИ» (БЕЛАЯ ПЛАШКА НА ТЁМНОМ ФОНЕ) === */
     .hero-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
+      background: var(--surface);
+      color: var(--text);
       border-radius: 28px;
       padding: 20px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(148, 163, 184, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
-      top: -70px;
-      right: -40px;
-      pointer-events: none;
+      box-shadow: var(--shadow-card);
     }
     .hero-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      position: relative;
-      z-index: 1;
     }
-    .hero-lbl { font-size: 13.5px; font-weight: 700; opacity: 0.78; margin-bottom: 4px; }
-    .hero-nums { font-size: 32px; font-weight: 900; letter-spacing: -0.7px; line-height: 1.05; }
-    .hero-nums span { font-size: 20px; font-weight: 700; opacity: 0.65; }
+    .hero-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .hero-nums {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .hero-nums span {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hero-left-txt {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .hero-streak {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      margin-top: 10px;
-      padding: 5px 12px;
+      gap: 4px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      font-size: 12.5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
       font-weight: 800;
-      color: #ffffff;
     }
     .hero-ring-wrap {
       position: relative;
-      width: 76px;
-      height: 76px;
+      width: 72px;
+      height: 72px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .hero-ring-wrap svg { transform: rotate(-90deg); width: 76px; height: 76px; }
-    .hero-ring-track { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-width: 7.5; }
-    .hero-ring-fill { fill: none; stroke: #ffffff; stroke-width: 7.5; stroke-linecap: round; transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-    .hero-ring-pct { position: absolute; font-size: 14.5px; font-weight: 900; color: #ffffff; }
+    .hero-ring-wrap svg { transform: rotate(-90deg); width: 72px; height: 72px; }
+    .hero-ring-track { fill: none; stroke: var(--surface-line); stroke-width: 7.5; }
+    .hero-ring-fill { fill: none; stroke: var(--accent); stroke-width: 7.5; stroke-linecap: round; transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-ring-pct { position: absolute; font-size: 14px; font-weight: 800; color: var(--text); }
     .hero-bar-track {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--surface-soft);
       overflow: hidden;
       margin-top: 16px;
     }
-    .hero-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: #ffffff; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     /* === МИНИ БЕНТО === */
     .bento-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .bento-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .bento-mini {
       background: var(--surface);
-      border-radius: 24px;
+      color: var(--text);
+      border-radius: 22px;
       padding: 15px 12px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
-    .bento-val { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; line-height: 1.1; color: var(--text); }
+    .bento-mini.soft {
+      background: var(--surface-soft);
+      box-shadow: none;
+      border-radius: 18px;
+      padding: 12px 8px;
+    }
+    .bento-val { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; color: var(--text); }
     .bento-val.blue { color: var(--accent); }
     .bento-val.ok { color: var(--ok); }
     .bento-val.warn { color: var(--warn); }
@@ -250,12 +271,12 @@
 
     /* === КАРТОЧКИ ДОМАШЕК И ПРОБНИКОВ === */
     .hw-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-    .hw-title { font-size: 18px; font-weight: 900; margin: 0; }
+    .hw-title { font-size: 17px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.2px; }
     .hw-pill {
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--ice);
-      color: var(--accent-dark);
+      background: var(--surface-soft);
+      color: var(--text);
       font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
@@ -263,48 +284,74 @@
     .hw-pill.live { background: var(--warn-soft); color: var(--warn); }
     .hw-pill.done { background: var(--ok-soft); color: var(--ok); }
     .hw-pill.bad { background: var(--err-soft); color: var(--err); }
-    .hw-sub { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 0 0 14px; line-height: 1.4; }
+    .hw-pill.accent { background: var(--accent-soft); color: var(--accent); }
+    .hw-sub { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 0 0 14px; line-height: 1.42; }
     .hw-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .bar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--ice); overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0f172a 0%, #334155 100%); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+    .bar-track.on-dark { background: var(--bg-elev-2); }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .hw-prog-txt { font-size: 12.5px; font-weight: 800; color: var(--muted); flex-shrink: 0; }
 
-    .mock-card {
-      background: var(--surface);
-      border: 1.5px solid var(--ice-deep);
-    }
     .btn-row { display: flex; gap: 10px; }
     .btn-row > * { flex: 1; }
 
-    /* === КНОПКИ === */
+    /* === ЗАКРУГЛЁННЫЕ КНОПКИ === */
     .btn-primary {
       width: 100%;
       padding: 15px 18px;
       border: none;
       border-radius: 999px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      background: var(--accent);
       color: #ffffff;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); background: var(--accent-dark); }
+
+    .btn-dark {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--bg);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
       transition: transform 0.14s ease, opacity 0.15s ease;
     }
-    .btn-primary:active { transform: scale(0.98); opacity: 0.92; }
+    .btn-dark:active { transform: scale(0.98); opacity: 0.9; }
 
     .btn-soft {
       width: 100%;
       padding: 14px 16px;
       border: none;
       border-radius: 999px;
-      background: var(--ice);
-      color: var(--accent-dark);
+      background: var(--surface-soft);
+      color: var(--text);
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.15s ease;
     }
-    .btn-soft:active { transform: scale(0.98); background: var(--ice-deep); }
+    .btn-soft:active { transform: scale(0.98); background: var(--surface-line); }
+
+    .btn-ghost-dark {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-dark);
+      border-radius: 999px;
+      background: var(--bg-elev);
+      color: var(--text-dark);
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .btn-ghost-dark:active { transform: scale(0.98); background: var(--bg-elev-2); }
 
     /* === ТРЕНИРОВКА === */
     .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -313,7 +360,7 @@
       border: 2px solid transparent;
       border-radius: 24px;
       padding: 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -322,65 +369,91 @@
       color: var(--text);
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
     }
+    .topic-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
     .topic-card:active { transform: scale(0.98); }
-    .topic-card.active { background: #f1f5f9; border-color: var(--accent); }
-    .topic-top { display: flex; align-items: center; justify-content: space-between; }
+    .topic-card.active { background: var(--accent-soft); border-color: var(--accent); }
+    .topic-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .topic-card.wide .topic-top { width: auto; }
     .topic-icon {
-      width: 38px; height: 38px; border-radius: 14px;
-      background: var(--ice); color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 14px;
+      background: var(--surface-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .topic-card.active .topic-icon { background: #ffffff; }
+    .topic-card.active .topic-icon { background: var(--accent); color: #ffffff; }
     .topic-icon svg { width: 20px; height: 20px; stroke-width: 2.2; }
     .topic-check {
-      width: 22px; height: 22px; border-radius: 50%;
+      width: 24px; height: 24px; border-radius: 50%;
       background: var(--accent); color: #ffffff;
-      font-size: 12px; font-weight: 900;
-      display: none; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+      display: none; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .topic-card.active .topic-check { display: flex; }
-    .topic-badge { padding: 3px 9px; border-radius: 999px; background: var(--ice); color: var(--accent-dark); font-size: 12px; font-weight: 800; }
-    .topic-name { font-size: 16px; font-weight: 900; line-height: 1.2; }
-    .topic-desc { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+    .topic-badge { padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; }
+    .topic-name { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .topic-desc { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.32; margin-top: 2px; }
 
-    /* === ЭКРАН ДОМАШКИ === */
+    /* === ЭКРАН ДОМАШКИ И ТРЕНИРОВКИ === */
     .quiz-bar { display: flex; align-items: center; gap: 10px; }
     .circle-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: none;
-      background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elev); color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; font-size: 15px; font-weight: 800;
     }
     .circle-btn svg { width: 19px; height: 19px; stroke-width: 2.4; }
     .step-pill {
-      padding: 6px 12px; border-radius: 999px; background: var(--surface);
-      color: var(--muted); font-size: 12.5px; font-weight: 800; box-shadow: var(--shadow-sm); flex-shrink: 0;
+      padding: 7px 12px; border-radius: 999px;
+      background: var(--bg-elev); border: 1px solid var(--border-dark);
+      color: var(--text-dark); font-size: 12.5px; font-weight: 800; flex-shrink: 0;
     }
     .tag-pill {
       display: inline-block; align-self: flex-start;
-      padding: 6px 13px; border-radius: 999px; background: var(--accent);
-      color: #ffffff; font-size: 12.5px; font-weight: 800;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 12.5px; font-weight: 800;
     }
-    .prompt-text { font-size: 15.5px; font-weight: 800; line-height: 1.48; margin: 0; }
-    .sent-list { display: flex; flex-direction: column; gap: 10px; }
+    .tag-pill.on-dark {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-dark);
+      color: #ffffff;
+    }
+
+    .quiz-sheet {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-text { font-size: 15.5px; font-weight: 800; line-height: 1.48; margin: 0; color: var(--text); }
+    .sent-list { display: flex; flex-direction: column; gap: 9px; }
     .sent-card {
-      background: var(--surface); border: 1.5px solid transparent; border-radius: 22px;
-      padding: 13px 15px; box-shadow: var(--shadow-sm);
-      display: flex; align-items: flex-start; gap: 12px;
-      font-size: 15px; font-weight: 600; line-height: 1.42;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--surface-line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex; align-items: flex-start; gap: 11px;
+      font-size: 14.5px; font-weight: 600; line-height: 1.42; color: var(--text);
       transition: background 0.25s ease, border-color 0.25s ease;
     }
     .sent-card.ok { background: var(--ok-soft); border-color: var(--ok-border); }
     .sent-bubble {
       width: 26px; height: 26px; border-radius: 50%;
-      background: var(--ice); color: var(--accent-dark);
-      font-size: 13px; font-weight: 900;
+      background: #ffffff; color: var(--text);
+      border: 1px solid var(--surface-line);
+      font-size: 13px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
     }
-    .sent-card.ok .sent-bubble { background: var(--ok); color: #ffffff; }
+    .sent-card.ok .sent-bubble { background: var(--ok); color: #ffffff; border-color: var(--ok); }
     .sent-body { flex: 1; }
     .sent-check {
       display: none; width: 24px; height: 24px; border-radius: 50%;
-      background: var(--ok); color: #ffffff; font-size: 13px; font-weight: 900;
+      background: var(--ok); color: #ffffff; font-size: 13px; font-weight: 800;
       align-items: center; justify-content: center; flex-shrink: 0;
     }
     .sent-card.ok .sent-check { display: flex; }
@@ -389,29 +462,33 @@
       width: 100%;
       padding: 15px 18px;
       border-radius: 999px;
-      border: 1.5px solid var(--ice-deep);
-      background: var(--surface);
+      border: 1.5px solid var(--surface-line);
+      background: var(--surface-soft);
       color: var(--text);
       font-size: 16px;
       font-weight: 700;
       outline: none;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
+    .ans-input.standalone { background: var(--surface); box-shadow: var(--shadow-card); }
     .ans-input::placeholder { color: #94a3b8; font-weight: 600; }
-    .ans-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.11); }
+    .ans-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
 
     .fb-card {
-      display: none; border-radius: 24px; padding: 16px 18px;
+      display: none; border-radius: 22px; padding: 15px 16px;
       animation: fbPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .fb-card.show { display: block; }
-    .fb-card.ok { background: var(--surface); border: 1.5px solid var(--ok-border); box-shadow: 0 8px 24px rgba(19, 154, 99, 0.08); }
+    .fb-card.ok { background: var(--ok-soft); border: 1.5px solid var(--ok-border); }
     .fb-card.err { background: var(--err-soft); border: 1.5px solid var(--err-border); }
-    .fb-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
-    .fb-card.ok .fb-pill { background: var(--ok-soft); color: var(--ok); }
+    .fb-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+    .fb-card.ok .fb-pill { background: #ffffff; color: var(--ok); }
     .fb-card.err .fb-pill { background: #ffffff; color: var(--err); }
-    .fb-explain { font-size: 14px; font-weight: 600; line-height: 1.52; color: #29364a; }
+    .fb-explain { font-size: 13.5px; font-weight: 600; line-height: 1.5; color: #1e293b; }
 
     @keyframes fbPop {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -423,14 +500,13 @@
     .timer-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border-radius: 999px;
-      background: var(--surface); color: var(--text);
-      font-size: 14px; font-weight: 900; font-variant-numeric: tabular-nums;
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-elev); border: 1px solid var(--border-dark);
+      color: #ffffff; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
     }
-    .timer-pill.low { background: var(--err-soft); color: var(--err); }
+    .timer-pill.low { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
     .map-pill-btn {
-      border: none; padding: 8px 14px; border-radius: 999px;
-      background: var(--accent); color: #ffffff;
+      border: none; padding: 9px 14px; border-radius: 999px;
+      background: var(--surface); color: var(--text);
       font-size: 13px; font-weight: 800; cursor: pointer;
     }
 
@@ -440,25 +516,25 @@
     }
     .q-strip::-webkit-scrollbar { display: none; }
     .q-chip {
-      border: 1.5px solid transparent; background: var(--surface); color: var(--muted);
-      font-size: 12.5px; font-weight: 800; padding: 7px 11px; border-radius: 999px;
-      flex-shrink: 0; cursor: pointer; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border-dark); background: var(--bg-elev); color: var(--muted-dark);
+      font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px;
+      flex-shrink: 0; cursor: pointer;
     }
-    .q-chip.answered { background: var(--ice); color: var(--accent-dark); }
+    .q-chip.answered { background: var(--surface); color: var(--text); border-color: var(--surface); }
     .q-chip.current { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
     .passage-box {
-      background: var(--surface); border: 1.5px solid var(--ice-deep);
-      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm);
+      background: var(--surface); color: var(--text);
+      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-card);
     }
     .passage-toggle {
-      width: 100%; border: none; background: var(--ice); color: var(--accent-dark);
-      padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+      width: 100%; border: none; background: var(--surface-soft); color: var(--text);
+      padding: 13px 16px; font-size: 13.5px; font-weight: 800;
       display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
     .passage-body {
       display: none; padding: 14px 16px; font-size: 14px; font-weight: 600;
-      line-height: 1.55; color: #253247; max-height: 290px; overflow-y: auto;
+      line-height: 1.55; color: #1e293b; max-height: 290px; overflow-y: auto;
     }
     .passage-body.open { display: block; }
     .passage-body p { margin: 0 0 10px; }
@@ -466,103 +542,147 @@
 
     .opt-card {
       width: 100%; text-align: left; background: var(--surface);
-      border: 1.5px solid transparent; border-radius: 20px; padding: 13px 15px;
-      box-shadow: var(--shadow-sm); display: flex; align-items: flex-start; gap: 12px;
+      border: 2px solid transparent; border-radius: 20px; padding: 13px 15px;
+      box-shadow: var(--shadow-card); display: flex; align-items: flex-start; gap: 12px;
       font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--text); cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .opt-card.selected { background: #f1f5f9; border-color: var(--accent); }
+    .opt-card.selected { background: var(--accent-soft); border-color: var(--accent); }
     .opt-num {
-      width: 26px; height: 26px; border-radius: 50%; background: var(--ice); color: var(--accent-dark);
-      font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--surface-soft); color: var(--text);
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .opt-card.selected .opt-num { background: var(--accent); color: #ffffff; }
 
     .match-legend {
-      background: var(--ice); border-radius: 18px; padding: 12px 14px;
-      font-size: 13.5px; font-weight: 700; color: var(--text); display: flex; flex-direction: column; gap: 6px;
+      background: var(--surface); border-radius: 20px; padding: 13px 15px;
+      font-size: 13.5px; font-weight: 700; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow-card);
     }
     .match-row {
-      background: var(--surface); border-radius: 20px; padding: 13px 14px;
-      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border-radius: 22px; padding: 14px 15px;
+      box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px; color: var(--text);
     }
     .match-row-head { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
     .match-letter {
-      width: 26px; height: 26px; border-radius: 9px; background: var(--ice); color: var(--accent-dark);
-      font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 9px; background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .match-btns { display: flex; gap: 8px; }
     .match-btn {
-      flex: 1; padding: 9px 6px; border-radius: 12px; border: 1.5px solid var(--ice-deep);
-      background: var(--bg); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
+      flex: 1; padding: 9px 6px; border-radius: 999px; border: 1.5px solid var(--surface-line);
+      background: var(--surface-soft); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer;
     }
     .match-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     .context-quote {
       margin-top: 10px; padding: 12px 14px; border-radius: 16px;
-      background: var(--bg); font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #243146;
+      background: var(--surface-soft); font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #1e293b;
     }
-    .input-hint { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-left: 6px; }
+    .input-hint { font-size: 12.5px; font-weight: 600; color: var(--muted-dark); padding-left: 8px; }
 
-    /* === МОДАЛКИ (КАРТА, УЧЕНИК, ЗАДАНИЕ) === */
+    /* === МОДАЛКИ (ТЁМНЫЙ ЛИСТ + БЕЛЫЕ КАРТОЧКИ) === */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(5, 10, 20, 0.70);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       z-index: 200; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto;
-      background: var(--bg); border-radius: 28px 28px 0 0;
-      padding: 18px 16px calc(22px + var(--safe-bottom));
+      width: 100%; max-width: 540px; max-height: 86vh; overflow-y: auto;
+      background: var(--bg); color: var(--text-dark);
+      border-top: 1px solid var(--border-dark);
+      border-radius: 28px 28px 0 0;
+      padding: 20px 16px calc(24px + var(--safe-bottom));
       display: flex; flex-direction: column; gap: 14px; animation: fbPop 0.24s ease;
     }
     .map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .map-cell {
       padding: 10px 4px; border-radius: 14px; border: 1.5px solid transparent;
-      background: var(--surface); color: var(--muted);
-      font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm);
-      text-align: center;
+      background: var(--bg-elev); color: var(--muted-dark);
+      font-size: 13px; font-weight: 800; cursor: pointer; text-align: center;
     }
-    .map-cell.answered { background: var(--ice); color: var(--accent-dark); }
+    .map-cell.answered { background: var(--surface); color: var(--text); }
     .map-cell.current { background: var(--accent); color: #ffffff; }
     .map-cell.p2 { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
     .map-cell.p1 { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
     .map-cell.p0 { background: var(--err-soft); color: var(--err); border-color: var(--err-border); }
 
-    /* === РЕЙТИНГ И АНАЛИЗ === */
+    /* === РЕЙТИНГ, ПОДИУМ И АНАЛИЗ === */
     .seg-switch {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px;
-      background: var(--surface);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-dark);
       padding: 5px;
       border-radius: 999px;
-      box-shadow: var(--shadow-sm);
     }
     .seg-btn {
       border: none;
       background: transparent;
       border-radius: 999px;
       padding: 10px 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--muted-dark);
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
     }
     .seg-btn.active {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #ffffff;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
+      background: var(--surface);
+      color: var(--text);
     }
+
+    .podium-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .podium-wrap.count-1 { grid-template-columns: 1fr; max-width: 220px; margin: 4px auto 0; width: 100%; }
+    .podium-wrap.count-2 { grid-template-columns: repeat(2, 1fr); }
+    .podium-card {
+      border: 2px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 22px;
+      padding: 14px 8px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease;
+    }
+    .podium-card:active { transform: scale(0.97); }
+    .podium-card.first { padding-top: 22px; padding-bottom: 16px; }
+    .podium-card.me { border-color: var(--accent); }
+    .podium-medal {
+      width: 30px; height: 30px; border-radius: 50%;
+      font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .podium-medal.m1 { background: #fef3c7; color: #b45309; }
+    .podium-medal.m2 { background: #e2e8f0; color: #475569; }
+    .podium-medal.m3 { background: #ffedd5; color: #c2410c; }
+    .podium-name {
+      font-size: 13px; font-weight: 800; color: var(--text);
+      width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .podium-score { font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1; }
+    .podium-sub { font-size: 11px; font-weight: 700; color: var(--muted); }
 
     .lb-row {
       width: 100%;
-      border: 1.5px solid transparent;
+      border: 2px solid transparent;
       background: var(--surface);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 13px 15px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -572,27 +692,41 @@
       transition: transform 0.12s ease;
     }
     .lb-row:active { transform: scale(0.985); }
-    .lb-row.me { border-color: var(--accent); background: #f8fafc; }
+    .lb-row.me { border-color: var(--accent); background: var(--accent-soft); }
     .lb-rank {
-      width: 34px; height: 34px; border-radius: 12px;
-      background: var(--ice); color: var(--accent-dark);
-      font-size: 15px; font-weight: 900;
+      width: 32px; height: 32px; border-radius: 12px;
+      background: var(--surface-soft); color: var(--text);
+      font-size: 14px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .lb-rank.r1 { background: #fff3c4; color: #b7791f; }
-    .lb-rank.r2 { background: #edf2f7; color: #4a5568; }
-    .lb-rank.r3 { background: #feebc8; color: #c05621; }
     .lb-info { flex: 1; min-width: 0; }
     .lb-name {
-      font-size: 15.5px; font-weight: 900;
+      font-size: 15px; font-weight: 800;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .lb-meta { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .lb-meta { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
     .lb-score {
-      font-size: 20px; font-weight: 900; color: var(--accent-dark);
+      font-size: 19px; font-weight: 800; color: var(--text);
       flex-shrink: 0; text-align: right;
     }
     .lb-score span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    .my-rank-banner {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+    }
 
     .an-card {
       width: 100%;
@@ -600,7 +734,7 @@
       background: var(--surface);
       border-radius: 22px;
       padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
       text-align: left;
       cursor: pointer;
       color: var(--text);
@@ -613,53 +747,52 @@
     .an-left { display: flex; align-items: center; gap: 9px; }
     .an-pos {
       min-width: 28px; height: 26px; padding: 0 7px; border-radius: 10px;
-      background: var(--ice); color: var(--accent-dark);
-      font-size: 12.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface-soft); color: var(--text);
+      font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
     }
     .an-pos.hot { background: var(--err-soft); color: var(--err); }
-    .an-code { font-size: 16px; font-weight: 900; }
-    .an-pct { font-size: 13.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+    .an-code { font-size: 16px; font-weight: 800; }
+    .an-pct { font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
     .an-pct.hot { background: var(--err-soft); color: var(--err); }
     .an-pct.mid { background: var(--warn-soft); color: var(--warn); }
     .an-pct.ok { background: var(--ok-soft); color: var(--ok); }
 
     .stack-bar {
       width: 100%; height: 9px; border-radius: 999px;
-      background: var(--ice); overflow: hidden; display: flex;
+      background: var(--surface-soft); overflow: hidden; display: flex;
     }
-    .sb-0 { background: #ef5361; height: 100%; }
-    .sb-1 { background: #f4a23e; height: 100%; }
-    .sb-2 { background: #26b879; height: 100%; }
+    .sb-0 { background: #ef4444; height: 100%; }
+    .sb-1 { background: #f59e0b; height: 100%; }
+    .sb-2 { background: #16a34a; height: 100%; }
     .an-sub { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 
     .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .name-chip {
-      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
-    }
+    .name-chip { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
     .name-chip.p0 { background: var(--err-soft); color: var(--err); }
     .name-chip.p1 { background: var(--warn-soft); color: var(--warn); }
     .name-chip.p2 { background: var(--ok-soft); color: var(--ok); }
 
-    /* === РАЗБОР ПРОБНИКА И ПРОФИЛЬ === */
+    /* === ФИЛЬТРЫ И РАЗБОР ПРОБНИКА === */
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
     .f-pill {
-      border: none; padding: 8px 14px; border-radius: 999px;
-      background: var(--surface); color: var(--muted);
-      font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm); flex-shrink: 0;
+      border: 1px solid var(--border-dark); padding: 8px 14px; border-radius: 999px;
+      background: var(--bg-elev); color: var(--muted-dark);
+      font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
-    .f-pill.active { background: var(--accent); color: #ffffff; }
+    .f-pill.active { background: var(--surface); color: var(--text); border-color: var(--surface); }
 
     .rev-item {
-      background: var(--surface); border-radius: 22px; padding: 14px 16px;
-      box-shadow: var(--shadow-sm); border-left: 4px solid var(--ice-deep);
+      background: var(--surface); color: var(--text);
+      border-radius: 22px; padding: 14px 16px;
+      box-shadow: var(--shadow-card); border-left: 5px solid var(--surface-line);
       display: flex; flex-direction: column; gap: 6px;
     }
     .rev-item.pts-2 { border-left-color: var(--ok); }
     .rev-item.pts-1 { border-left-color: var(--warn); }
     .rev-item.pts-0 { border-left-color: var(--err); }
     .rev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .rev-code { font-size: 15px; font-weight: 900; }
+    .rev-code { font-size: 15px; font-weight: 800; }
     .rev-pts { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .pts-2 .rev-pts { background: var(--ok-soft); color: var(--ok); }
     .pts-1 .rev-pts { background: var(--warn-soft); color: var(--warn); }
@@ -674,47 +807,58 @@
     }
     .delta-pill.down { background: var(--err-soft); color: var(--err); }
     .mock-hist-row {
-      width: 100%; border: none; background: var(--bg); border-radius: 18px;
+      width: 100%; border: none; background: var(--surface-soft); border-radius: 18px;
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
       gap: 10px; text-align: left; cursor: pointer; color: var(--text);
     }
 
-    /* === РЕЗУЛЬТАТ === */
-    .res-header { display: flex; align-items: center; justify-content: flex-end; }
-    .res-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 0 4px; }
-    .res-headline { font-size: 26px; font-weight: 900; letter-spacing: -0.4px; margin: 0 0 14px; }
+    /* === ЭКРАН РЕЗУЛЬТАТА (БЕЛАЯ КАРТОЧКА С КОЛЬЦОМ) === */
+    .res-header { display: flex; align-items: center; justify-content: space-between; }
+    .res-card {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 28px;
+      padding: 24px 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .res-headline { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; margin: 0; color: var(--text); }
     .big-ring-wrap { position: relative; width: 176px; height: 176px; display: flex; align-items: center; justify-content: center; }
     .big-ring-wrap svg { transform: rotate(-90deg); width: 176px; height: 176px; }
-    .big-track { fill: none; stroke: var(--ice-deep); stroke-width: 13; }
-    .big-fill { fill: none; stroke: url(#skyGrad); stroke-width: 13; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .big-track { fill: none; stroke: var(--surface-line); stroke-width: 13; }
+    .big-fill { fill: none; stroke: url(#accentGrad); stroke-width: 13; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
     .big-center { position: absolute; text-align: center; }
-    .big-pct { font-size: 40px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+    .big-pct { font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--text); }
     .big-sub { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 6px; }
-    .res-note { font-size: 13.5px; font-weight: 700; color: var(--muted); margin-top: 12px; }
+    .res-note { font-size: 13.5px; font-weight: 700; color: var(--muted); }
 
     /* === ПРОФИЛЬ === */
     .prof-row { display: flex; align-items: center; gap: 14px; }
     .prof-ava {
-      width: 56px; height: 56px; border-radius: 20px;
-      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-      color: #ffffff; font-size: 24px; font-weight: 900;
+      width: 54px; height: 54px; border-radius: 18px;
+      background: var(--bg);
+      color: #ffffff; font-size: 22px; font-weight: 800;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .goal-pills { display: flex; gap: 8px; margin-top: 12px; }
     .g-pill {
       flex: 1; padding: 11px; border-radius: 999px;
-      border: 1.5px solid var(--ice-deep); background: var(--bg);
+      border: 1.5px solid var(--surface-line); background: var(--surface-soft);
       color: var(--text); font-size: 14.5px; font-weight: 800; cursor: pointer;
     }
     .g-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-    .name-edit-row { display: flex; gap: 8px; margin-top: 12px; }
+    .name-edit-row { display: flex; gap: 8px; margin-top: 14px; }
     .name-edit-row input {
-      flex: 1; padding: 11px 14px; border-radius: 999px;
-      border: 1.5px solid var(--ice-deep); background: var(--bg);
+      flex: 1; padding: 11px 15px; border-radius: 999px;
+      border: 1.5px solid var(--surface-line); background: var(--surface-soft);
       font-size: 14px; font-weight: 700; color: var(--text); outline: none;
     }
-    .name-edit-row input:focus { border-color: var(--accent); background: var(--surface); }
+    .name-edit-row input:focus { border-color: var(--accent); background: #ffffff; }
     .name-save-btn {
       border: none; border-radius: 999px; padding: 11px 16px;
       background: var(--accent); color: #ffffff; font-size: 13.5px; font-weight: 800; cursor: pointer;
@@ -729,18 +873,18 @@
     .dock-wrap.hidden { display: none; }
     .dock {
       pointer-events: auto; width: 100%; max-width: 440px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(24, 34, 53, 0.94);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px; padding: 5px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
     }
     .dock-btn {
-      border: none; background: transparent; border-radius: 999px; padding: 7px 4px;
+      border: none; background: transparent; border-radius: 999px; padding: 8px 4px;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer;
-      transition: background 0.22s ease, color 0.22s ease;
+      color: var(--muted-dark); font-size: 10.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .dock-btn.active { background: var(--accent); color: #ffffff; }
     .dock-btn svg { width: 19px; height: 19px; stroke-width: 2.2; }
@@ -749,31 +893,23 @@
 <body>
   <svg width="0" height="0" style="position:absolute;">
     <defs>
-      <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0F172A" />
-        <stop offset="100%" stop-color="#334155" />
+      <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2563EB" />
+        <stop offset="100%" stop-color="#3B82F6" />
       </linearGradient>
     </defs>
   </svg>
 
   <canvas id="fx-canvas"></canvas>
-  <div class="correct-toast" id="correct-toast">✨ Верно! ✨</div>
+  <div class="correct-toast" id="correct-toast">✓ Верно!</div>
 
   <div class="app">
 
     <!-- 01. ГЛАВНАЯ -->
     <section class="view active" id="view-home">
       <div class="top-header">
-        <h1 class="brand-title">
-          Решалка
-          <span class="snow-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
-              <path d="M12 5l2-2m-2 2l-2-2M12 19l2 2m-2-2l-2 2M5 12l-2 2m2-2l-2-2M19 12l2 2m-2-2l2-2"/>
-            </svg>
-          </span>
-        </h1>
-        <div class="subj-pill">Русский</div>
+        <h1 class="brand-title">Решалка</h1>
+        <div class="subj-pill">Русский • ЦЭ/ЦТ</div>
       </div>
 
       <div class="hero-card">
@@ -781,7 +917,10 @@
           <div>
             <div class="hero-lbl">Цель недели</div>
             <div class="hero-nums"><b id="goal-pts">0</b> <span id="goal-max">/ 50</span></div>
-            <div class="hero-streak" id="streak-chip">🔥 0 дн. подряд</div>
+            <div class="hero-meta-row">
+              <span class="hero-left-txt" id="goal-left">Осталось 50 б.</span>
+              <span class="hero-streak" id="streak-chip">🔥 0 дн.</span>
+            </div>
           </div>
           <div class="hero-ring-wrap">
             <svg viewBox="0 0 80 80">
@@ -802,8 +941,8 @@
           <div class="bento-lbl">Точность</div>
         </div>
         <div class="bento-mini">
-          <div class="bento-val" id="home-solved">0</div>
-          <div class="bento-lbl">Решено</div>
+          <div class="bento-val blue" id="home-solved">0</div>
+          <div class="bento-lbl">Решено заданий</div>
         </div>
       </div>
 
@@ -818,7 +957,7 @@
     <section class="view" id="view-train">
       <div class="top-header">
         <h1 class="brand-title">Тренировка</h1>
-        <div class="subj-pill">В15</div>
+        <div class="subj-pill">Задание В15</div>
       </div>
       <div class="topic-grid" id="topic-grid"></div>
       <button class="btn-primary" id="btn-start-train" style="margin-top:6px;">Начать тренировку</button>
@@ -838,8 +977,8 @@
       <div class="filter-pills" id="rating-mock-pills"></div>
 
       <div class="seg-switch">
-        <button class="seg-btn active" id="seg-top" data-sub="top">🏆 Топ учеников</button>
-        <button class="seg-btn" id="seg-analysis" data-sub="analysis">📊 Анализ заданий</button>
+        <button class="seg-btn active" id="seg-top" data-sub="top">Топ учеников</button>
+        <button class="seg-btn" id="seg-analysis" data-sub="analysis">Анализ заданий</button>
       </div>
 
       <div id="rating-summary"></div>
@@ -857,7 +996,7 @@
         <div class="prof-row">
           <div class="prof-ava" id="prof-ava">У</div>
           <div>
-            <div style="font-size:18px; font-weight:900;" id="prof-name">Ученик</div>
+            <div style="font-size:18px; font-weight:800;" id="prof-name">Ученик</div>
             <div style="font-size:13px; font-weight:600; color:var(--muted); margin-top:2px;">Подготовка по русскому языку</div>
           </div>
         </div>
@@ -867,12 +1006,11 @@
         </div>
       </div>
 
-      <!-- МОИ ПРОБНИКИ -->
       <div class="card">
         <div class="profile-mock-hero">
           <div>
-            <div style="font-size:13px; font-weight:800; color:var(--muted);">Мои пробники (зачёт)</div>
-            <div style="font-size:28px; font-weight:900; line-height:1.1; margin-top:4px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Мои пробники (зачёт)</div>
+            <div style="font-size:28px; font-weight:800; line-height:1.1; margin-top:4px;">
               <span id="prof-mock-latest">—</span>
               <span style="font-size:16px; color:var(--muted); font-weight:700;" id="prof-mock-denom"></span>
             </div>
@@ -894,7 +1032,7 @@
       </div>
 
       <div class="card">
-        <div style="font-size:16px; font-weight:900;">Цель на неделю</div>
+        <div style="font-size:16px; font-weight:800;">Цель на неделю</div>
         <div style="font-size:13px; font-weight:600; color:var(--muted); margin-top:2px;">Сколько баллов хочешь набирать?</div>
         <div class="goal-pills" id="goal-pills">
           <button class="g-pill" data-goal="30">30</button>
@@ -903,7 +1041,7 @@
         </div>
       </div>
 
-      <button class="btn-soft" id="btn-reset" style="background:var(--err-soft); color:var(--err);">Сбросить локальный прогресс</button>
+      <button class="btn-ghost-dark" id="btn-reset" style="color:#fca5a5; border-color:rgba(248,113,113,0.28);">Сбросить локальный прогресс</button>
     </section>
 
     <!-- 05. ДОМАШКА И ТРЕНИРОВКА -->
@@ -912,18 +1050,20 @@
         <button class="circle-btn" id="btn-quiz-back" aria-label="Назад">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <div class="bar-track" style="height:9px;"><div class="bar-fill" id="quiz-bar"></div></div>
+        <div class="bar-track on-dark" style="height:8px;"><div class="bar-fill" id="quiz-bar"></div></div>
         <div class="step-pill" id="quiz-step">1 / 25</div>
       </div>
 
-      <div class="tag-pill" id="quiz-tag">В15 • Сказуемое</div>
-      <div class="card"><p class="prompt-text" id="q-prompt"></p></div>
-      <div class="sent-list" id="q-sentences"></div>
-      <input class="ans-input" id="ans-input" type="text" placeholder="Введите сказуемое..." autocomplete="off" />
+      <div class="quiz-sheet">
+        <div class="tag-pill" id="quiz-tag">В15 • Сказуемое</div>
+        <p class="prompt-text" id="q-prompt"></p>
+        <div class="sent-list" id="q-sentences"></div>
+        <input class="ans-input" id="ans-input" type="text" placeholder="Введите сказуемое..." autocomplete="off" />
 
-      <div class="fb-card" id="fb-card">
-        <div class="fb-pill" id="fb-pill"></div>
-        <div class="fb-explain" id="fb-explain"></div>
+        <div class="fb-card" id="fb-card">
+          <div class="fb-pill" id="fb-pill"></div>
+          <div class="fb-explain" id="fb-explain"></div>
+        </div>
       </div>
 
       <button class="btn-primary" id="btn-check">Проверить</button>
@@ -933,11 +1073,13 @@
     <!-- 06. РЕЗУЛЬТАТ ДОМАШКИ -->
     <section class="view no-nav" id="view-result">
       <div class="res-header">
+        <div class="brand-title" style="font-size:18px;">Результат</div>
         <button class="circle-btn" id="btn-res-close" aria-label="Закрыть">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="res-hero">
+
+      <div class="res-card">
         <h2 class="res-headline" id="res-headline">Отлично!</h2>
         <div class="big-ring-wrap">
           <svg viewBox="0 0 180 180">
@@ -950,15 +1092,16 @@
           </div>
         </div>
         <div class="res-note" id="res-note"></div>
+        <div class="bento-2" style="width:100%;">
+          <div class="bento-mini soft"><div class="bento-val" id="res-time">00:00</div><div class="bento-lbl">Время</div></div>
+          <div class="bento-mini soft"><div class="bento-val blue" id="res-added">+0</div><div class="bento-lbl">К цели</div></div>
+        </div>
       </div>
-      <div class="bento-2">
-        <div class="bento-mini"><div class="bento-val" id="res-time">00:00</div><div class="bento-lbl">Время</div></div>
-        <div class="bento-mini"><div class="bento-val blue" id="res-added">+0</div><div class="bento-lbl">К цели</div></div>
-      </div>
+
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:auto;">
         <button class="btn-primary" id="btn-mistakes" style="display:none;">Отработать ошибки</button>
-        <button class="btn-soft" id="btn-retry">Решить ещё раз</button>
-        <button class="btn-soft" id="btn-res-home" style="background:var(--surface);">На главную</button>
+        <button class="btn-primary" id="btn-retry">Решить ещё раз</button>
+        <button class="btn-ghost-dark" id="btn-res-home">На главную</button>
       </div>
     </section>
 
@@ -985,7 +1128,7 @@
       <div class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <span class="tag-pill" id="mock-q-code">А1</span>
-          <span style="font-size:12px; font-weight:800; color:var(--muted);" id="mock-q-part">Часть А • выбор ответов</span>
+          <span style="font-size:12px; font-weight:700; color:var(--muted);" id="mock-q-part">Часть А • выбор ответов</span>
         </div>
         <p class="prompt-text" id="mock-q-prompt"></p>
         <div class="context-quote" id="mock-q-extra" style="display:none;"></div>
@@ -994,7 +1137,7 @@
       <div id="mock-q-body" style="display:flex; flex-direction:column; gap:10px;"></div>
 
       <div class="btn-row" style="margin-top:auto; padding-top:6px;">
-        <button class="btn-soft" id="btn-mock-prev">← Назад</button>
+        <button class="btn-ghost-dark" id="btn-mock-prev">← Назад</button>
         <button class="btn-primary" id="btn-mock-next">Дальше →</button>
       </div>
     </section>
@@ -1002,14 +1145,15 @@
     <!-- 08. РЕЗУЛЬТАТ И РАЗБОР ПРОБНИКА -->
     <section class="view no-nav" id="view-mock-result">
       <div class="res-header">
+        <div class="brand-title" style="font-size:18px;">Итог пробника</div>
         <button class="circle-btn" id="btn-mres-close" aria-label="Закрыть">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div class="res-hero">
-        <span class="hw-pill done" id="mres-badge" style="margin-bottom:10px;">Официальный зачёт</span>
-        <h2 class="res-headline" id="mres-title" style="margin-bottom:14px;">Пробник №1</h2>
+      <div class="res-card">
+        <span class="hw-pill done" id="mres-badge">Официальный зачёт</span>
+        <h2 class="res-headline" id="mres-title">Пробник №1</h2>
         <div class="big-ring-wrap">
           <svg viewBox="0 0 180 180">
             <circle class="big-track" cx="90" cy="90" r="76"></circle>
@@ -1021,17 +1165,17 @@
           </div>
         </div>
         <div class="res-note" id="mres-sub">Первичные: 0 / 80 • Время: 00:00</div>
-      </div>
 
-      <div class="bento-3">
-        <div class="bento-mini"><div class="bento-val ok" id="mres-full">0</div><div class="bento-lbl">Верно (2 б.)</div></div>
-        <div class="bento-mini"><div class="bento-val warn" id="mres-part">0</div><div class="bento-lbl">Частично (1 б.)</div></div>
-        <div class="bento-mini"><div class="bento-val err" id="mres-zero">0</div><div class="bento-lbl">Ошибки (0 б.)</div></div>
+        <div class="bento-3" style="width:100%;">
+          <div class="bento-mini soft"><div class="bento-val ok" id="mres-full">0</div><div class="bento-lbl">Верно (2)</div></div>
+          <div class="bento-mini soft"><div class="bento-val warn" id="mres-part">0</div><div class="bento-lbl">Част. (1)</div></div>
+          <div class="bento-mini soft"><div class="bento-val err" id="mres-zero">0</div><div class="bento-lbl">Ошибки (0)</div></div>
+        </div>
       </div>
 
       <div class="btn-row">
-        <button class="btn-soft" id="btn-mres-home" style="background:var(--surface);">На главную</button>
-        <button class="btn-primary" id="btn-mres-rating">В рейтинг 🏆</button>
+        <button class="btn-ghost-dark" id="btn-mres-home">На главную</button>
+        <button class="btn-primary" id="btn-mres-rating">В рейтинг</button>
       </div>
 
       <div class="section-title">Разбор всех 40 заданий</div>
@@ -1049,10 +1193,10 @@
   <div class="modal-backdrop" id="map-modal">
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <div style="font-size:18px; font-weight:900;">Карта заданий</div>
+        <div style="font-size:18px; font-weight:800;">Карта заданий</div>
         <button class="circle-btn" id="btn-close-map">✕</button>
       </div>
-      <div style="font-size:12.5px; font-weight:700; color:var(--muted);">Выделены задания с ответом. Нажми на любой номер для перехода.</div>
+      <div style="font-size:12.5px; font-weight:600; color:var(--muted-dark);">Белым отмечены задания с ответом. Нажми на любой номер для перехода.</div>
       <div class="map-grid" id="map-grid"></div>
       <button class="btn-primary" id="btn-finish-mock">Завершить и проверить пробник</button>
     </div>
@@ -1063,23 +1207,23 @@
     <div class="modal-sheet">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
         <div>
-          <div style="font-size:19px; font-weight:900;" id="sm-name">Ученик</div>
-          <div style="font-size:12.5px; font-weight:700; color:var(--muted); margin-top:2px;" id="sm-meta"></div>
+          <div style="font-size:19px; font-weight:800;" id="sm-name">Ученик</div>
+          <div style="font-size:12.5px; font-weight:600; color:var(--muted-dark); margin-top:2px;" id="sm-meta"></div>
         </div>
         <button class="circle-btn" id="btn-close-sm">✕</button>
       </div>
 
       <div class="bento-3">
         <div class="bento-mini"><div class="bento-val ok" id="sm-full">0</div><div class="bento-lbl">Верно (2)</div></div>
-        <div class="bento-mini"><div class="bento-val warn" id="sm-part">0</div><div class="bento-lbl">Частично (1)</div></div>
+        <div class="bento-mini"><div class="bento-val warn" id="sm-part">0</div><div class="bento-lbl">Част. (1)</div></div>
         <div class="bento-mini"><div class="bento-val err" id="sm-zero">0</div><div class="bento-lbl">Ошибки (0)</div></div>
       </div>
 
-      <div style="font-size:12.5px; font-weight:700; color:var(--muted);">
-        🟢 2 балла &nbsp;•&nbsp; 🟠 1 балл &nbsp;•&nbsp; 🔴 0 баллов (нажми на номер, чтобы увидеть задание)
+      <div style="font-size:12.5px; font-weight:600; color:var(--muted-dark);">
+        🟢 2 балла &nbsp;•&nbsp; 🟠 1 балл &nbsp;•&nbsp; 🔴 0 баллов (нажми на номер для разбора)
       </div>
       <div class="map-grid" id="sm-grid"></div>
-      <div class="card" id="sm-q-preview" style="display:none; padding:14px;"></div>
+      <div class="card" id="sm-q-preview" style="display:none; padding:15px;"></div>
     </div>
   </div>
 
@@ -1093,7 +1237,7 @@
         </div>
         <button class="circle-btn" id="btn-close-ts">✕</button>
       </div>
-      <div class="card" style="padding:14px;">
+      <div class="card" style="padding:15px;">
         <div style="font-size:14px; font-weight:800; line-height:1.45;" id="ts-prompt"></div>
         <div style="font-size:13px; font-weight:800; color:var(--ok); margin-top:8px;" id="ts-answer"></div>
         <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px; line-height:1.45;" id="ts-explain"></div>
@@ -1151,8 +1295,8 @@
     try {
       tg?.ready();
       tg?.expand();
-      tg?.setHeaderColor?.("#f4f6fa");
-      tg?.setBackgroundColor?.("#f4f6fa");
+      tg?.setHeaderColor?.("#0f172a");
+      tg?.setBackgroundColor?.("#0f172a");
       applySafeArea();
       setTimeout(applySafeArea, 150);
       setTimeout(applySafeArea, 450);
@@ -1560,7 +1704,7 @@
         );
     }
 
-    /* === ИСКРЫ И ПЛАВНОЕ «✨ ВЕРНО!» === */
+    /* === ИСКРЫ И ПЛАВНОЕ «✓ ВЕРНО!» === */
     const canvas = document.getElementById("fx-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -1581,22 +1725,21 @@
     function launchSparks(originYRatio = 0.24) {
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight * originYRatio;
-      const palette = ["#0F172A", "#475569", "#34D399", "#6EE7B7", "#FBBF24", "#60A5FA"];
-      for (let i = 0; i < 42; i++) {
-        const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
-        const distSpeed = 140 + Math.random() * 210;
+      const palette = ["#2563EB", "#3B82F6", "#22C55E", "#FFFFFF", "#F59E0B"];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.35;
+        const distSpeed = 135 + Math.random() * 200;
         particles.push({
-          x: cx + (Math.random() - 0.5) * 32,
+          x: cx + (Math.random() - 0.5) * 28,
           y: cy + (Math.random() - 0.5) * 14,
           vx: Math.cos(angle) * distSpeed,
-          vy: Math.sin(angle) * distSpeed - 35,
-          size: 3.5 + Math.random() * 4.5,
+          vy: Math.sin(angle) * distSpeed - 30,
+          size: 3 + Math.random() * 4,
           color: palette[Math.floor(Math.random() * palette.length)],
           age: 0,
-          life: 0.85 + Math.random() * 0.55,
+          life: 0.78 + Math.random() * 0.45,
           rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 4.2,
-          kind: Math.random() > 0.38 ? "star" : "dot"
+          vRot: (Math.random() - 0.5) * 4
         });
       }
       if (!fxRunning) {
@@ -1622,29 +1765,14 @@
         p.y += p.vy * dt;
         p.rot += p.vRot * dt;
         const alpha = Math.min(1, t * 7) * (1 - Math.pow(t, 2.2));
-        const scale = 0.6 + 0.4 * Math.sin(Math.min(1, t * 3) * (Math.PI / 2)) * (1 - t * 0.35);
         ctx.save();
         ctx.globalAlpha = Math.max(0, alpha);
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.scale(scale, scale);
         ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
-        if (p.kind === "star") {
-          ctx.beginPath();
-          for (let k = 0; k < 4; k++) {
-            const a = (k * Math.PI) / 2;
-            ctx.lineTo(Math.cos(a) * p.size * 1.45, Math.sin(a) * p.size * 1.45);
-            ctx.lineTo(Math.cos(a + Math.PI / 4) * p.size * 0.36, Math.sin(a + Math.PI / 4) * p.size * 0.36);
-          }
-          ctx.closePath();
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.62, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
       if (particles.length > 0) requestAnimationFrame(stepSparks);
@@ -1658,8 +1786,8 @@
       el.classList.remove("show", "hide");
       void el.offsetWidth;
       el.classList.add("show");
-      toastTimer1 = setTimeout(() => { el.classList.remove("show"); el.classList.add("hide"); }, 1250);
-      toastTimer2 = setTimeout(() => { el.classList.remove("hide"); }, 1750);
+      toastTimer1 = setTimeout(() => { el.classList.remove("show"); el.classList.add("hide"); }, 1200);
+      toastTimer2 = setTimeout(() => { el.classList.remove("hide"); }, 1650);
     }
 
     /* === НАВИГАЦИЯ === */
@@ -1688,10 +1816,12 @@
       const pts = state.weeklyPoints;
       const goal = state.weeklyGoal;
       const pct = Math.min(100, Math.round((pts / goal) * 100));
+      const leftPts = Math.max(0, goal - pts);
 
       document.getElementById("goal-pts").textContent = pts;
       document.getElementById("goal-max").textContent = `/ ${goal}`;
-      document.getElementById("streak-chip").textContent = `🔥 ${state.streak} дн. подряд`;
+      document.getElementById("goal-left").textContent = leftPts > 0 ? `Осталось ${leftPts} б.` : "Цель выполнена!";
+      document.getElementById("streak-chip").textContent = `🔥 ${state.streak} дн.`;
       document.getElementById("hero-ring-pct").textContent = `${pct}%`;
       document.getElementById("hero-bar").style.width = `${pct}%`;
 
@@ -1710,7 +1840,7 @@
         const saved = state.mockSessions[m.id];
         const official = state.mockOfficial[m.id];
         const card = document.createElement("div");
-        card.className = "card mock-card";
+        card.className = "card";
 
         if (saved) {
           const cnt = countMockAnswered(saved.answers, m.questions);
@@ -1736,7 +1866,7 @@
             <p class="hw-sub">Первая попытка в рейтинге и профиле (${official.primary}/${official.maxPrimary} перв. • ${official.date})</p>
             <div class="btn-row">
               <button class="btn-soft" data-act="rev">Разбор</button>
-              <button class="btn-primary" data-act="retry">Тренироваться</button>
+              <button class="btn-dark" data-act="retry">Тренироваться</button>
             </div>
           `;
           card.querySelector('[data-act="rev"]').onclick = () => openSavedMockReview(m.id);
@@ -1745,7 +1875,7 @@
           card.innerHTML = `
             <div class="hw-top">
               <h3 class="hw-title">${m.title} • ${m.monthLabel}</h3>
-              <span class="hw-pill">40 зад. • 120 мин</span>
+              <span class="hw-pill accent">40 зад. • 120 мин</span>
             </div>
             <p class="hw-sub">${m.subtitle}. Первая попытка пойдёт в рейтинг и анализ.</p>
             <button class="btn-primary">Начать пробник →</button>
@@ -1761,17 +1891,19 @@
         const savedHw = state.hwSessions[hw.id];
         const best = state.bestScores[hw.id];
         const total = hw.taskIds.length;
-        let doneNow = 0, pillText = `В15 • ${total} заданий`, pillLive = false, btnText = "Начать →";
+        let doneNow = 0, pillText = `В15 • ${total} заданий`, pillCls = "", btnText = "Начать →", btnCls = "btn-primary";
 
         if (savedHw && savedHw.taskIds?.length) {
           doneNow = savedHw.results.length;
           pillText = `Задание ${Math.min(savedHw.idx + 1, total)} из ${total}`;
-          pillLive = true;
+          pillCls = "live";
           btnText = "Продолжить →";
         } else if (best) {
           doneNow = best.correct;
           pillText = `Лучший: ${best.correct}/${best.total}`;
-          btnText = "Решить ещё раз →";
+          pillCls = "done";
+          btnText = "Решить ещё раз";
+          btnCls = "btn-dark";
         }
 
         const card = document.createElement("div");
@@ -1779,16 +1911,16 @@
         card.innerHTML = `
           <div class="hw-top">
             <h3 class="hw-title">${hw.title}</h3>
-            <span class="hw-pill ${pillLive ? "live" : ""}">${pillText}</span>
+            <span class="hw-pill ${pillCls}">${pillText}</span>
           </div>
           <p class="hw-sub">${hw.subtitle}</p>
           <div class="hw-prog-row">
             <div class="bar-track"><div class="bar-fill" style="width:${Math.round((doneNow / total) * 100)}%"></div></div>
             <div class="hw-prog-txt">${doneNow} / ${total}</div>
           </div>
-          <button class="btn-primary">${btnText}</button>
+          <button class="${btnCls}">${btnText}</button>
         `;
-        card.querySelector(".btn-primary").onclick = () => openHomework(hw.id);
+        card.querySelector("button").onclick = () => openHomework(hw.id);
         list.appendChild(card);
       });
     }
@@ -1796,10 +1928,10 @@
     function renderTrain() {
       const mistakesCount = state.mistakePool.filter(id => TASKS_BY_ID[id]).length;
       const topics = [
-        { id: "all", name: "Все темы", desc: "Микс В15 • 10 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>` },
-        { id: "Виды сказуемых", name: "Сказуемые", desc: "ПГС, СГС, СИС • 15 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>` },
-        { id: "Распространённость", name: "Основа", desc: "Распространённость • 10 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` },
-        { id: "mistakes", name: "Ошибки", desc: mistakesCount > 0 ? `Повтор сложных • ${mistakesCount}` : "Ошибок пока нет", badge: mistakesCount > 0 ? String(mistakesCount) : "", disabled: mistakesCount === 0, icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>` }
+        { id: "all", wide: true, name: "Все темы В15", desc: "Микс всех типов заданий • 10 вопросов", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>` },
+        { id: "Виды сказуемых", wide: false, name: "Сказуемые", desc: "ПГС, СГС, СИС • 15 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>` },
+        { id: "Распространённость", wide: false, name: "Основа", desc: "Распространённость • 10 зад.", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>` },
+        { id: "mistakes", wide: true, name: "Работа над ошибками", desc: mistakesCount > 0 ? `Повтор сложных заданий • ${mistakesCount} шт.` : "Ошибок пока нет — так держать!", badge: mistakesCount > 0 ? String(mistakesCount) : "", disabled: mistakesCount === 0, icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>` }
       ];
       if (selectedTopic === "mistakes" && mistakesCount === 0) selectedTopic = "all";
 
@@ -1808,25 +1940,37 @@
       topics.forEach(t => {
         const active = selectedTopic === t.id;
         const btn = document.createElement("button");
-        btn.className = "topic-card" + (active ? " active" : "");
-        if (t.disabled) btn.style.opacity = "0.55";
-        btn.innerHTML = `
-          <div class="topic-top">
+        btn.className = "topic-card" + (t.wide ? " wide" : "") + (active ? " active" : "");
+        if (t.disabled) btn.style.opacity = "0.52";
+
+        if (t.wide) {
+          btn.innerHTML = `
             <div class="topic-icon">${t.icon}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="topic-name">${t.name}</div>
+              <div class="topic-desc">${t.desc}</div>
+            </div>
             ${active ? `<div class="topic-check">✓</div>` : (t.badge ? `<span class="topic-badge">${t.badge}</span>` : "")}
-          </div>
-          <div>
-            <div class="topic-name">${t.name}</div>
-            <div class="topic-desc">${t.desc}</div>
-          </div>
-        `;
+          `;
+        } else {
+          btn.innerHTML = `
+            <div class="topic-top">
+              <div class="topic-icon">${t.icon}</div>
+              ${active ? `<div class="topic-check">✓</div>` : (t.badge ? `<span class="topic-badge">${t.badge}</span>` : "")}
+            </div>
+            <div>
+              <div class="topic-name">${t.name}</div>
+              <div class="topic-desc">${t.desc}</div>
+            </div>
+          `;
+        }
         btn.onclick = () => { if (!t.disabled) { selectedTopic = t.id; renderTrain(); } };
         grid.appendChild(btn);
       });
     }
 
     /* =======================================================
-       5. РЕЙТИНГ (ТОП + ПРОСМОТР УЧЕНИКА + ЖИВОЙ АНАЛИЗ)
+       5. РЕЙТИНГ (ПОДИУМ + ТОП + ПРОСМОТР УЧЕНИКА + АНАЛИЗ)
        ======================================================= */
     function renderRatingUI() {
       const pillsWrap = document.getElementById("rating-mock-pills");
@@ -1867,7 +2011,7 @@
       if (list.length === 0) {
         contEl.innerHTML = `
           <div class="card" style="text-align:center;">
-            <div style="font-size:16px; font-weight:900; margin-bottom:6px;">Пока никто не сдал этот пробник</div>
+            <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Пока никто не сдал этот пробник</div>
             <div style="font-size:13.5px; font-weight:600; color:var(--muted);">Как только кто-то завершит «${escHtml(mockObj.title)}», его результат сразу появится здесь и попадёт в анализ.</div>
           </div>
         `;
@@ -1878,27 +2022,44 @@
 
       if (ratingSub === "top") {
         const myIdx = list.findIndex(r => r.uid === me.uid);
-        sumEl.innerHTML = `
-          <div class="bento-2">
-            <div class="bento-mini">
-              <div class="bento-val blue">${avg100}</div>
-              <div class="bento-lbl">Средний балл (${list.length} чел.)</div>
-            </div>
-            <div class="bento-mini">
-              <div class="bento-val">${myIdx >= 0 ? `#${myIdx + 1}` : "—"}</div>
-              <div class="bento-lbl">Твоё место</div>
-            </div>
-          </div>
-        `;
 
-        list.forEach((rec, i) => {
+        // Подиум топ-3 (порядок: 2 — 1 — 3)
+        const top3 = list.slice(0, 3);
+        const podiumOrder = top3.length === 3
+          ? [{ rec: top3[1], rank: 2 }, { rec: top3[0], rank: 1 }, { rec: top3[2], rank: 3 }]
+          : top3.map((rec, i) => ({ rec, rank: i + 1 }));
+
+        const podiumWrap = document.createElement("div");
+        podiumWrap.className = `podium-wrap count-${top3.length}`;
+        podiumOrder.forEach(({ rec, rank }) => {
           const isMe = rec.uid === me.uid;
-          const rankClass = i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : "";
-          const rankLabel = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+          const card = document.createElement("button");
+          card.className = "podium-card" + (rank === 1 ? " first" : "") + (isMe ? " me" : "");
+          card.innerHTML = `
+            <div class="podium-medal m${rank}">${rank}</div>
+            <div class="podium-name">${escHtml(rec.name)}</div>
+            <div class="podium-score">${rec.score100}</div>
+            <div class="podium-sub">${rec.primary}/${rec.maxPrimary || 80} перв.</div>
+          `;
+          card.onclick = () => openStudentModal(rec, mockObj);
+          podiumWrap.appendChild(card);
+        });
+        sumEl.appendChild(podiumWrap);
+
+        // Компактная сводка под подиумом
+        const metaRow = document.createElement("div");
+        metaRow.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:8px 6px 0; font-size:12.5px; font-weight:700; color:var(--muted-dark);";
+        metaRow.innerHTML = `<span>Сдали: ${list.length} чел.</span><span>Средний балл: ${avg100}</span>`;
+        sumEl.appendChild(metaRow);
+
+        // Остальные места (с 4-го и ниже)
+        list.slice(3).forEach((rec, idx) => {
+          const rank = idx + 4;
+          const isMe = rec.uid === me.uid;
           const row = document.createElement("button");
           row.className = "lb-row" + (isMe ? " me" : "");
           row.innerHTML = `
-            <div class="lb-rank ${rankClass}">${rankLabel}</div>
+            <div class="lb-rank">${rank}</div>
             <div class="lb-info">
               <div class="lb-name">${escHtml(rec.name)}${isMe ? " (ты)" : ""}</div>
               <div class="lb-meta">🟢 ${rec.full ?? 0} &nbsp;🟠 ${rec.part ?? 0} &nbsp;🔴 ${rec.zero ?? 0} &nbsp;•&nbsp; ⏱ ${formatTime(rec.elapsedSec || 0)}</div>
@@ -1908,6 +2069,19 @@
           row.onclick = () => openStudentModal(rec, mockObj);
           contEl.appendChild(row);
         });
+
+        // Синяя плашка «Твоё место» внизу
+        if (myIdx >= 0) {
+          const myRec = list[myIdx];
+          const bar = document.createElement("button");
+          bar.className = "my-rank-banner";
+          bar.innerHTML = `
+            <span>#${myIdx + 1} &nbsp;•&nbsp; Ты (${escHtml(myRec.name)})</span>
+            <span>${myRec.score100} б.</span>
+          `;
+          bar.onclick = () => openStudentModal(myRec, mockObj);
+          contEl.appendChild(bar);
+        }
       } else {
         const stats = mockObj.questions.map(q => {
           const g0 = [], g1 = [], g2 = [];
@@ -1930,13 +2104,13 @@
 
         const hardest = stats[0];
         sumEl.innerHTML = `
-          <div class="card" style="padding:15px 17px;">
-            <div style="font-size:12.5px; font-weight:800; color:var(--muted);">Главный пробел группы (${list.length} сдавших)</div>
+          <div class="card" style="padding:16px 18px;">
+            <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px;">Главный пробел группы (${list.length} сдавших)</div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px;">
-              <div style="font-size:21px; font-weight:900;">1 место: ${hardest.q.code}</div>
+              <div style="font-size:20px; font-weight:800;">1 место: ${hardest.q.code}</div>
               <span class="an-pct ${hardest.failPct >= 50 ? "hot" : hardest.failPct > 0 ? "mid" : "ok"}">${hardest.failPct}% с ошибкой</span>
             </div>
-            <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px;">Нажми на любое задание ниже, чтобы увидеть, кто именно ошибся и какое правило повторить.</div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px;">Нажми на любое задание, чтобы увидеть, кто ошибся и какое правило повторить.</div>
           </div>
         `;
 
@@ -2090,7 +2264,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="hw-pill done">${r.score100} / 100</span>
-              <span style="color:var(--muted); font-weight:900;">›</span>
+              <span style="color:var(--muted); font-weight:800;">›</span>
             </div>
           `;
           row.onclick = () => openSavedMockReview(m.id);
@@ -2449,7 +2623,7 @@
         });
       } else if (q.type === "word" || q.type === "digits") {
         const inp = document.createElement("input");
-        inp.className = "ans-input";
+        inp.className = "ans-input standalone";
         inp.type = q.type === "digits" ? "tel" : "text";
         inp.autocomplete = "off";
         inp.placeholder = q.type === "digits" ? "Введите цифры (например: 24)" : "Введите слово...";
@@ -2503,7 +2677,7 @@
 
       const prevBtn = document.getElementById("btn-mock-prev");
       const nextBtn = document.getElementById("btn-mock-next");
-      prevBtn.style.opacity = mockSession.idx === 0 ? "0.45" : "1";
+      prevBtn.style.opacity = mockSession.idx === 0 ? "0.4" : "1";
       prevBtn.disabled = mockSession.idx === 0;
       nextBtn.textContent = mockSession.idx + 1 < activeMock.questions.length ? "Дальше →" : "Завершить пробник";
     }
@@ -2647,7 +2821,7 @@
 
       const badge = document.getElementById("mres-badge");
       badge.textContent = data.isOfficial ? "Зачёт • в рейтинге и профиле" : "Тренировочная попытка";
-      badge.className = "hw-pill " + (data.isOfficial ? "done" : "");
+      badge.className = "hw-pill " + (data.isOfficial ? "done" : "accent");
 
       document.getElementById("mres-title").textContent = data.title;
       document.getElementById("mres-score").textContent = data.score100;
